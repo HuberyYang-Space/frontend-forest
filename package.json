@@ -14,9 +14,6 @@
   "bugs": {
     "url": "https://github.com/Hub-yang/frontend-forest.git/issues"
   },
-  "engines": {
-    "node": "^26.13.0"
-  },
   "scripts": {
     "dev": "vite --open",
     "build": "vue-tsc && vite build",
