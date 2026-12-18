@@ -18,6 +18,12 @@
 
 2026-11-12 的 FF-03 历史版本按四类发布 411 项资源：框架与生态 273 项、打包/构建工具 36 项、CSS 相关 51 项、测试与代码质量 51 项。版本、维护状态、语言入口、采用证据、图标来源及暂缓项见 [FF-03 核验记录](ff-03-resource-audit.md)，实施过程见 [FF-03 计划](plans/2026-11-12-ff-03-resource-audit-and-expansion.md)。
 
+## 开发环境复核
+
+2026-12-18，`dev` 快进至 `main` 已发布的 `c03b4aa`，两处 Node.js LTS 配置改动与该提交一致。[Deploy #38](https://github.com/HuberyYang-Space/frontend-forest/actions/runs/48496339271) 的冻结安装、构建、Linux 发布测试和部署均通过。
+
+本机旧工作树遗留的依赖链接导致测试找不到 `vue` 和 `typescript`，增量安装后构建仍找不到 `@vue/shared`。移出旧 `node_modules` 后执行 `pnpm install --frozen-lockfile --ignore-scripts`，1,823 个链接均有效，锁文件未变。macOS 上使用 Node.js 26.15.1 和 pnpm 12.18.0，`node --test tests/*.test.mjs` 通过 19 项，`eslint .`、`vue-tsc` 和 `pnpm build --outDir <临时目录>` 通过，生成 456 个文件。沙箱内默认监听仍可遇到 `EMFILE`，启用 `CHOKIDAR_USEPOLLING=true` 后构建通过。
+
 ## 接手基线
 
 2026-11-10 核对了 `dev` 分支的 `4643e35`。
