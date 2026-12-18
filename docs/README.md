@@ -4,7 +4,7 @@
 
 ## 珊瑚海驿站
 
-[融合定稿](designs/2026-12-18/harbor/index.html)和[分阶段验收](plans/2026-12-18-coral-harbor.md)记录本轮重构的交互、实现和测试结果。运行 `pnpm dev` 预览，执行 `pnpm build` 后可用本机 Chrome 运行 `pnpm test:browser`。FF-07 和 FF-10 继续暂缓。
+[融合定稿](designs/2026-12-18/harbor/index.html)和[分阶段验收](plans/2026-12-18-coral-harbor.md)记录本轮重构的交互、实现和测试结果。2026-12-18，`6fb231a` 已通过[生产发布验收](plans/2026-12-18-coral-harbor.md#生产发布验收)。运行 `pnpm dev` 预览，执行 `pnpm build` 后可用本机 Chrome 运行 `pnpm test:browser`。FF-07 和 FF-10 继续暂缓。
 
 ## 待办追踪
 

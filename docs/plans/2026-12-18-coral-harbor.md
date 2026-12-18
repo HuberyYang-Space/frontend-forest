@@ -86,3 +86,12 @@ d55ca6b9d02bf0f407aa24e177e69a29cbfe3cbbc81181e4423cdfb7c8a8e27b  coral/bay.css
 - macOS，Node 26.15.1、pnpm 12.18.0、Chrome 159。执行 `pnpm install --offline --frozen-lockfile --ignore-scripts`，`node --test tests/*.test.mjs`，`eslint .`，`vue-tsc`，`CHOKIDAR_USEPOLLING=true pnpm build --outDir <临时目录>/new --emptyOutDir`，`node tests/browser/harbor.mjs <临时目录>/new`，`git diff --check`。9 个设计文件的 SHA-256 保持一致，14 项单测通过，生产包 453 个文件，发布脚本的 `check_site` 检查通过。开发模式也验证了首批 46 张卡、15 个互动目标和站内搜索。未覆盖写入部署目录或原子切换。
 - 直接在本机执行 `pnpm build` 和 `pnpm test:browser` 可复跑离线回归。测试使用本机安装的 Chrome，拦截页面网络，覆盖反向和连续 30 次点按、滚轮打断、边切换边下潜、离屏暂停，以及上述玩法、分类、搜索和媒体场景。像素对照、性能诊断、真实服务抽样和录制是本轮独立检查，不随该命令自动运行。
 - 本地验收时的待验范围为 iOS Safari、Android 真机及其他浏览器、持续弱网播放、Linux 发布流程和现网。发布结果另记。
+
+## 生产发布验收
+
+2026-12-18，提交 `6fb231a` 快进同步至 dev 和 main，原子推送后 [Deploy #39](https://github.com/HuberyYang-Space/frontend-forest/actions/runs/50258225818) 成功，发布编号 `50258225818-1`。
+
+- 本地重新执行 `pnpm install --offline --frozen-lockfile --ignore-scripts`、`pnpm test`（14/14）、`pnpm lint`、`CHOKIDAR_USEPOLLING=true pnpm build --outDir <临时目录>/dist` 和 `pnpm test:browser <临时目录>/dist`，均通过。用仅含定稿和 public 资源的 Git 归档验证桌面与模拟手机的交互，9 项定稿摘要一致。
+- Actions 冻结安装、构建、Linux 发布测试（9/9）、上传和目录交换均成功。核对交换记录和发布前后首页摘要，源站 453 个文件的路径和 SHA-256 逐一与本地产物相符。公网首页 SHA-256 为 `1a554d433704bfe349fe24f9caf770399fb8d052082fca02955a35f3703701ad`。
+- 从公开地址打开独立 Chrome，1440×900 和模拟触控 390×844 均显示 15 个目标、16 个分类与 46 张首批卡片。昼夜切换、下潜、切换分类和列表、站内搜索均通过。目录落点偏差和横向溢出为 0px。桌面打开播放器后 3 组歌单均返回 200，共 37 首，封面和歌词 200，音频 206，静音首曲进度达到 2.1 秒。手机真机、其他浏览器和长时间传输仍不在本次证据范围内。
+- 按用户要求，验收后删除本次发布的旧站回滚副本、交换记录和上传目录。复查编号无残留，现网 453 个文件未变，公网首页与本地生成物仍一致。若需恢复上版，应从先前代码重新构建部署。未清理其他历史发布。删除已合并的本地临时分支、前三轮候选文件及预览，保留确认稿和正式验收资料。仅文档补录使用 `[skip ci]`，无需重复发布。
