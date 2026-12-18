@@ -26,6 +26,16 @@
 
 ## 开发环境复核
 
+### 2026-12-18 · 珊瑚海上线后的依赖清理
+
+- 移除 `unplugin-vue-components`、Vite 注册与生成的 `components.d.ts`。业务组件均显式导入，路由组件由 Vue Router 提供。单独移除后 453 个构建文件逐字节相同。保留仍在使用的 Vue API 自动导入、Sass、Axios 和开发调试工具。
+- 升级 12 项直接依赖及 pnpm 12.29.0，按上游范围刷新传递依赖。应用锁文件的包版本条目从 702 降至 642，移除已失效的 `semver@6.3.1` 信任豁免。Vue Router 显式保留不区分大小写的既有行为。CI 改用 `pnpm/setup@v3.2.0`，继续使用 Node LTS。
+- 本轮对照 npm 的 latest 标签和发布时间。保留 24 小时冷却期，Vue 3.5.47、Vue Router 5.7.2、@vitejs/plugin-vue 6.1.1 和 playwright-core 1.66.0 分别低于 3.5.48、5.7.5、6.1.2 和 1.66.1。按确认保留 TypeScript 6.0.3。Sass Embedded 2.1.0 试装时触发 Vite 8.4.4 的 `^1.70.0` 同伴依赖冲突，采用 1.109.0。
+- macOS、Node 26.15.1 从空目录执行 `pnpm install --frozen-lockfile --offline`，1,699 个链接均有效。通过 `pnpm peers check`、`pnpm dedupe --check`、`pnpm test`（14/14）、`pnpm lint`、`CHOKIDAR_USEPOLLING=true pnpm build --outDir <临时目录>`、`pnpm test:browser <临时目录>`、提交消息正反例及开发模式搜索和 404 返回。
+- Chrome 1440×900 和模拟触控 390×844 的昼夜、目录稳定画面与升级前逐像素一致。404 在进度条结束后同帧复测，RGB 单通道最大差值为 1，旧版本重复采样也有同量级波动。四份构建 CSS 摘要保持一致。
+
+### 重构前基线
+
 2026-12-18，`dev` 快进至 `main` 已发布的 `c03b4aa`，两处 Node.js LTS 配置改动与该提交一致。[Deploy #38](https://github.com/HuberyYang-Space/frontend-forest/actions/runs/48496339271) 的冻结安装、构建、Linux 发布测试和部署均通过。
 
 本机旧工作树遗留的依赖链接导致测试找不到 `vue` 和 `typescript`，增量安装后构建仍找不到 `@vue/shared`。移出旧 `node_modules` 后执行 `pnpm install --frozen-lockfile --ignore-scripts`，1,823 个链接均有效，锁文件未变。macOS 上使用 Node.js 26.15.1 和 pnpm 12.18.0，`node --test tests/*.test.mjs` 通过 19 项，`eslint .`、`vue-tsc` 和 `pnpm build --outDir <临时目录>` 通过，生成 456 个文件。沙箱内默认监听仍可遇到 `EMFILE`，启用 `CHOKIDAR_USEPOLLING=true` 后构建通过。
