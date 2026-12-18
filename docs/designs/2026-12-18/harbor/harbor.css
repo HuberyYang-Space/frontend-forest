@@ -1,0 +1,256 @@
+body.island {
+  --ink: #17324b;
+  --fir: #1fba82;
+  --tip: #89ed79;
+  --leaf: #28bf96;
+  --sky1: #59c8f0;
+  --sky2: #a8ebf9;
+  --sky3: #fff5c4;
+  --peak: #86cace;
+  --hill: #4daea9;
+  --grass: #36b484;
+  --lime: #b0e961;
+  --sea1: #72ebdc;
+  --sea2: #209ac1;
+  --crest: #1cbdbb;
+  --trough: #098cb2;
+  --deep1: #0ba5c5;
+  --deep2: #8de7ed;
+  --deep3: #cbf3ee;
+  --paper: #cdf3ee;
+  --window: #97eaff;
+  --reef: #217689;
+  --rock: #28999b;
+  --sail: #fffae4;
+  --canvas: #fa795a;
+  --hull: #fd8b55;
+  --mist1: #9571ae;
+  --mist2: #ffb16a;
+  --header: #fffef8;
+}
+body.island.night {
+  --header: #152544;
+  --fir: #126966;
+  --tip: #39b990;
+  --leaf: #258587;
+  --sky1: #121c4b;
+  --sky2: #404985;
+  --sky3: #c797c7;
+  --peak: #495e93;
+  --hill: #2c4e73;
+  --grass: #155c67;
+  --lime: #2eb292;
+  --sea1: #46bfb9;
+  --sea2: #192c66;
+  --crest: #1b7095;
+  --trough: #152050;
+  --deep1: #1d4272;
+  --deep2: #163853;
+  --deep3: #28495b;
+  --paper: #193346;
+  --window: #ffcb5c;
+  --reef: #13244a;
+  --rock: #22476c;
+  --sail: #9c87cf;
+  --canvas: #ffdf9c;
+  --hull: #da6b60;
+}
+body.island header {
+  background: var(--header);
+  transition: background-color 1.4s;
+}
+.island .bar :is(.brand, nav a, .menu),
+body.island .intro p,
+.island footer {
+  transition: color 1.1s;
+}
+body.night .bar :is(.brand, nav a, .menu),
+body.night footer {
+  color: #fffae5;
+}
+body.island .bar .bayMenu {
+  background: #aff1ca;
+  min-width: 130px;
+  transition:
+    background-color 0.82s,
+    transform 0.22s,
+    box-shadow 0.22s;
+}
+body.night .bar .bayMenu {
+  background: #ffde86;
+}
+body.island .bar .bayMenu strong {
+  min-width: 26px;
+  text-align: center;
+}
+.island .wordmark h1 span {
+  text-shadow:
+    0 0.075em 0 #17324b,
+    0 0.03em 0 #17324b;
+  transition:
+    color 1.1s,
+    translate 0.34s;
+}
+.island .wordmark h1 span:nth-child(n + 3) {
+  color: #ffdf60;
+}
+.island.night .wordmark h1 span:nth-child(n + 3) {
+  color: #ffda85;
+}
+.island .wordmark h1::before,
+.island .wordmark h1::after {
+  display: none;
+}
+.island .wordmark h1 {
+  font-size: min(8.5vw, 14svh);
+  transform: rotate(-3deg);
+}
+body.island .wordmark {
+  top: 16.5%;
+}
+body.island .wordmark p {
+  letter-spacing: 0.18em;
+  transition:
+    color 1s,
+    text-shadow 0.9s;
+  font-size: clamp(16px, min(1.5vw, 2.5svh), 27px);
+}
+body.island .wordmark #enter {
+  background: #ffdb5b;
+  transition:
+    background-color 0.8s,
+    transform 0.26s,
+    box-shadow 0.27s;
+}
+body.night .wordmark #enter {
+  background: #ffcb63;
+}
+.vista stop {
+  transition: stop-color 1.48s cubic-bezier(0.46, 0, 0.22, 1);
+}
+.vista :is(path, rect, circle, ellipse) {
+  transition: fill 1.38s cubic-bezier(0.42, 0, 0.23, 1);
+}
+.vista .moonface,
+.vista .sun,
+.vista .starlight,
+.vista .cirrus,
+.vista .flock {
+  transition: none;
+}
+.vista .moonface {
+  animation: none;
+}
+.vista .dusk,
+.vista .nightPart,
+.vista .reflection,
+.vista .shooting {
+  opacity: 0;
+}
+.vista .beam,
+.vista .light {
+  transition: opacity 1.18s ease;
+}
+.night.shining .beam {
+  opacity: 0.84;
+}
+.night .bubbles {
+  filter: drop-shadow(0 0 6px #7ffffd);
+}
+.vista .piece .turn {
+  transform-origin: 0 0;
+}
+.night .vista path[fill='#ffe59d'],
+.night .vista path[fill='#ffe58b'] {
+  fill: #bca383;
+}
+.night .vista path[fill='#41dc88'] {
+  fill: #1ba98b;
+}
+.night .vista path[fill='#ff6554'] {
+  fill: #d66160;
+}
+.night [data-toy='cloud'] path[fill='#fffef5'] {
+  fill: #c4d2fd;
+}
+.night [data-toy='cloud'] path[fill='#c7e5ff'] {
+  fill: #8a98dc;
+}
+.night .vista path[fill='#ff7c80'] {
+  fill: #e669a1;
+}
+.night .vista #fish path[fill='#ff915b'] {
+  fill: #f6b762;
+}
+.night .vista .lit .halo {
+  opacity: 0.7;
+}
+.night .vista .pilotHat {
+  filter: drop-shadow(0 0 12px #ffed96);
+}
+body.night .heading .choose,
+.night footer .return {
+  color: #fffbe6;
+}
+body.night .heading .choose svg {
+  color: inherit;
+}
+.island .intro h1,
+.island .heading .choose {
+  transition: color 0.9s;
+}
+@media (max-aspect-ratio: 1/1) {
+  body.island .wordmark {
+    top: 16%;
+  }
+  .island .wordmark h1 {
+    font-size: min(15.65vw, 10.1svh);
+  }
+}
+@media (max-width: 658px) {
+  .island .bar .search {
+    width: 37px;
+    padding: 0;
+    justify-content: center;
+  }
+  .bar .search span,
+  .bar .search kbd {
+    display: none;
+  }
+  body.island .bar .bayMenu {
+    min-width: 0;
+  }
+  .bar .bayMenu span {
+    display: none;
+  }
+  .night header .bar .search,
+  .night header .bar .sound {
+    color: #fffce6;
+  }
+  body.island .wordmark p {
+    font-size: clamp(13px, 3.84vw, 16px);
+  }
+}
+@media (min-width: 621px) and (max-width: 658px) {
+  .night header .bar .search,
+  .night header .bar .sound {
+    color: var(--ink);
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  body.island .wordmark {
+    top: 8%;
+  }
+  .island .wordmark h1 {
+    font-size: 12.7svh;
+  }
+  body.island .wordmark p {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vista * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

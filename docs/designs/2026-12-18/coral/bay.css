@@ -1,0 +1,819 @@
+body.island {
+  --sky1: #68cfff;
+  --sky2: #9ee7ff;
+  --sky3: #fff5c8;
+  --peak: #77cccf;
+  --hill: #46b4b1;
+  --grass: #23bb85;
+  --lime: #a5ed69;
+  --sea1: #52e5e9;
+  --sea2: #1496c9;
+  --wave: #1bbdd6;
+  --deep1: #27cce6;
+  --deep2: #8be2f9;
+  --deep3: #c9f5ff;
+  --paper: #c6f3ff;
+  --glow: #fff89c;
+  --sky-ink: #24264b;
+  --river-ink: #183459;
+  transition: background-color 0.7s;
+}
+body.island.night {
+  --sky1: #30296b;
+  --sky2: #7556bd;
+  --sky3: #ffa1ac;
+  --peak: #7058a7;
+  --hill: #544285;
+  --grass: #157995;
+  --lime: #46dabe;
+  --sea1: #40dfd9;
+  --sea2: #3348b4;
+  --wave: #1469ab;
+  --deep1: #264c9d;
+  --deep2: #45348e;
+  --deep3: #837acf;
+  --paper: #cbc3ff;
+  --sky-ink: #fffbed;
+  --river-ink: #fffbea;
+}
+body.island.night .land p,
+body.night .heading .choose,
+body.night .heading .choose svg,
+body.island.night .wordmark p {
+  color: var(--river-ink);
+  text-shadow: 0 2px 0 #38296780;
+}
+body.island.night .heading .choose {
+  text-shadow: 0 2px 0 #2c295d;
+}
+body.island.night .intro i {
+  background: #fff;
+}
+body.island .wordmark p {
+  color: var(--sky-ink);
+  transition: color 0.4s;
+}
+body.island .land,
+.wordmark,
+.vista,
+.fx,
+.journey,
+.toy,
+.toy * {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#enter,
+.wordmark h1 span {
+  pointer-events: auto;
+}
+.wordmark h1 span,
+.toy .tap {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  scroll-margin-block: calc(var(--bar) + 16px) 48px;
+}
+.wordmark h1 span {
+  transition:
+    translate 0.28s cubic-bezier(0.15, 0.86, 0.23, 1.7),
+    color 0.23s;
+  border-radius: 15%;
+}
+.vista stop {
+  transition: stop-color 0.72s ease;
+}
+.vista path {
+  transition: fill 0.62s ease;
+}
+.toy .tap {
+  fill: transparent;
+  pointer-events: all;
+}
+.toy {
+  outline: 0;
+  scroll-margin-block: calc(var(--bar) + 20px) 40px;
+}
+.toy:focus-visible .tap,
+.toy.ping .tap {
+  stroke: white;
+  stroke-width: 4px;
+  stroke-dasharray: 9 9;
+  fill: #fffb991a;
+  filter: drop-shadow(0 2px 0 #2c274b);
+}
+.toy.ping .tap {
+  animation: dash 1.6s linear infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: 72;
+  }
+}
+.toy .pose {
+  transition: transform 0.32s cubic-bezier(0.18, 0.85, 0.22, 1.62);
+}
+@media (hover: hover) and (pointer: fine) {
+  .toy:hover .pose {
+    transform: translateY(-5px) rotate(4deg) scale(1.085);
+  }
+  .wordmark h1 span:hover {
+    translate: 0 -0.1em;
+    color: #ffb2cd;
+  }
+}
+.toy:active .pose {
+  transform: scale(0.9);
+  transition-duration: 0.09s;
+}
+.float:not(.anchored) {
+  animation: sway var(--beat) ease-in-out infinite var(--start);
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(2.5deg);
+  }
+}
+.eyes {
+  transition: translate 0.19s;
+}
+.pilot {
+  transition: translate 0.3s;
+}
+.tassel,
+.arms,
+.tendrils,
+.fluke,
+.moonface {
+  animation: wiggle 3.2s ease-in-out infinite alternate;
+}
+.fluke {
+  transform-origin: 80px 15px;
+}
+.tassel {
+  transform-origin: 0 62px;
+}
+@keyframes wiggle {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+.rays {
+  animation: circle 47s linear infinite;
+}
+@keyframes circle {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cirrus {
+  animation: wind 17s ease-in-out infinite alternate;
+  transition: opacity 0.75s;
+}
+.flock {
+  animation: flock 8.8s ease-in-out infinite alternate;
+}
+.foam {
+  animation: ripple 5.7s ease-in-out infinite alternate;
+}
+.bubbles {
+  animation: bubbles 6.8s ease-in-out infinite alternate;
+}
+.drifters {
+  animation: fish 8.4s ease-in-out infinite alternate;
+}
+.smallschool {
+  animation: fish 9.1s ease-in-out -6s infinite alternate;
+}
+@keyframes wind {
+  from {
+    transform: translateX(-36px);
+  }
+  to {
+    transform: translateX(44px);
+  }
+}
+@keyframes flock {
+  from {
+    transform: translate(0, -10px);
+  }
+  to {
+    transform: translate(68px, 16px);
+  }
+}
+@keyframes ripple {
+  from {
+    opacity: 0.9;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 0.52;
+    transform: translateX(14px);
+  }
+}
+@keyframes bubbles {
+  from {
+    transform: translate(4px, 14px);
+    opacity: 0.72;
+  }
+  to {
+    transform: translate(-8px, -16px);
+    opacity: 1;
+  }
+}
+@keyframes fish {
+  from {
+    transform: translate(22px, -9px);
+  }
+  to {
+    transform: translate(-76px, 17px);
+  }
+}
+.twinkle {
+  animation: shimmer 2.2s ease-in-out infinite alternate;
+}
+.s1 {
+  animation-delay: -0.85s;
+}
+.s2 {
+  animation-delay: -1.65s;
+}
+@keyframes shimmer {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sun,
+.moonface,
+.starlight,
+.rainbow,
+.pilotHat,
+.beam,
+.light,
+.searchlight,
+.shades,
+.loot,
+.pearl,
+.valve,
+.lid,
+.halo {
+  transition:
+    opacity 0.43s,
+    transform 0.61s cubic-bezier(0.19, 0.9, 0.16, 1.25);
+}
+.night .sun,
+.moonface,
+.starlight,
+.pilotHat,
+.beam,
+.light,
+.searchlight,
+.shades,
+.loot,
+.rainbow,
+.halo {
+  opacity: 0;
+}
+.night .cirrus {
+  opacity: 0.21;
+}
+.night .starlight,
+.night .moonface,
+.rain .rainbow,
+.shining .beam,
+.shining .light,
+.cool .shades,
+.sonar .searchlight,
+.treasure .loot,
+.won .pilotHat,
+.lit .halo {
+  opacity: 1;
+}
+.shining .beam {
+  animation: beam 4.5s infinite alternate ease-in-out;
+  transform-origin: 0 -70px;
+}
+@keyframes beam {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+.rainbow {
+  transform: scale(0.35) translateY(70px);
+}
+.rain .rainbow {
+  transform: scale(1) translateY(0);
+}
+.shades {
+  transform: translateY(-60px) rotate(15deg);
+}
+.cool .shades {
+  transform: translateY(0);
+}
+.pearl {
+  transform: scale(0.25);
+  opacity: 0;
+}
+.valve {
+  transform: translateY(11px) scaleY(0.74);
+}
+.unsealed .pearl {
+  opacity: 1;
+  transform: translateY(-17px);
+}
+.unsealed .valve {
+  transform: translateY(-12px);
+}
+.treasure .lid {
+  transform: translateY(-51px) rotate(-5deg) scaleY(0.56);
+}
+.loot {
+  transform: translateY(30px) scale(0.54);
+}
+.treasure .loot {
+  transform: translateY(-2px);
+}
+.illuminated [data-toy='deep'] .pose,
+.ready [data-toy='deep'] .pose {
+  filter: drop-shadow(0 0 17px #fff59c);
+}
+.illuminated [data-toy='deep'] .pose {
+  animation: hues 5.4s infinite linear;
+}
+@keyframes hues {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 16px #ffe986) hue-rotate(0);
+  }
+  50% {
+    filter: drop-shadow(0 0 34px #8effeb) hue-rotate(180deg);
+  }
+}
+.pilotHat {
+  transform: translateY(-48px) rotate(12deg);
+}
+.won .pilotHat {
+  transform: translateY(0) rotate(-6deg);
+}
+.parked .vista *,
+.paused .vista *,
+.parked #enter svg,
+.paused #enter svg {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vista *,
+  .vista {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wordmark h1 span:hover {
+    translate: none;
+  }
+}
+.fx {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  z-index: 4;
+}
+.fx i,
+.fx svg,
+.fx b {
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.fx i {
+  border-radius: 50%;
+  background: var(--tone);
+  border: 2px solid var(--ink);
+}
+.fx i.bubble {
+  background: #abf4ff50;
+  border: 2px solid #fffcec;
+  box-shadow: inset 2px 2px 0 #fff7;
+}
+.fx i.ring {
+  background: transparent;
+  border: 2px solid #fffbe7;
+  box-shadow: 0 0 3px #164a9755;
+}
+.fx i.star {
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 35% 63%, 0 50%, 36% 37%);
+  border: 0;
+}
+.fx i.drop {
+  width: 5px;
+  border: 0;
+  background: #3278e9;
+}
+.fx i.nut {
+  background: #ce7d37;
+  border: 3px solid var(--ink);
+  box-shadow: inset 3px -5px #9a5929;
+}
+.fx i.coin {
+  background: #ffdf43;
+  box-shadow: inset 0 0 0 3px #ffab40;
+}
+.fx i.note {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  background: none;
+  border: none;
+  color: var(--tone);
+  -webkit-text-stroke: 1px var(--ink);
+}
+.fx i.meteor {
+  background: linear-gradient(90deg, #fff1a7, transparent);
+  border: 0;
+  box-shadow: -5px 0 8px #fff7a0;
+}
+#message {
+  position: fixed;
+  top: calc(var(--bar) + 12px);
+  left: 50%;
+  z-index: 15;
+  translate: -50% 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 32px;
+  padding: 9px 20px;
+  background: #fff9dc;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 750;
+  box-shadow: 0 4px var(--ink);
+  max-width: 90vw;
+  width: max-content;
+  text-align: center;
+  pointer-events: none;
+  transition:
+    opacity 0.22s,
+    translate 0.34s cubic-bezier(0.19, 0.9, 0.26, 1.24);
+}
+#message:empty {
+  opacity: 0;
+  translate: -50% 8px;
+}
+.bayMenu,
+.tunes,
+.restart {
+  border: var(--edge);
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 30px;
+  box-shadow: 0 2px 0 var(--ink);
+  background: #abf5d4;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 750;
+  flex: none;
+}
+.bayMenu {
+  margin-left: auto;
+  gap: 8px;
+}
+.bayMenu em {
+  display: none;
+}
+.island .bar .search {
+  margin-left: 0;
+}
+[data-bay='hunt'] .bayMenu {
+  background: #fff0ac;
+}
+.bayMenu strong {
+  line-height: 1;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .bayMenu:hover,
+  .restart:hover,
+  .tunes:hover,
+  .tips button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px var(--ink);
+  }
+}
+#logbook {
+  width: min(420px, 92vw);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 7px 0 var(--ink);
+  background: #fffaf0;
+  max-height: 86svh;
+}
+#logbook .paper {
+  padding: 25px 24px 24px;
+  text-align: left;
+}
+#logbook h2 {
+  font-size: 23px;
+  font-weight: 900;
+}
+#logbook .close {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  border: var(--edge);
+  background: #fff;
+  position: absolute;
+  top: 18px;
+  right: 20px;
+}
+#logbook p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 9px;
+  color: #54546e;
+}
+#logbook .shipLog {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.tips {
+  display: grid;
+  gap: 12px;
+  margin: 17px 0 21px;
+}
+.tips button {
+  text-align: left;
+  justify-content: start;
+  border: var(--edge);
+  padding: 10px 12px;
+  border-radius: 15px;
+  gap: 12px;
+  background: white;
+  box-shadow: 0 2px var(--ink);
+}
+.tips .postage {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffeb9f;
+  flex: none;
+}
+.tips button:nth-child(2) .postage {
+  background: #a4f5df;
+}
+.tips button:nth-child(3) .postage {
+  background: #ffd0e2;
+}
+.tips button:nth-child(4) .postage {
+  background: #d7ceff;
+}
+.tips span {
+  font-weight: 800;
+  font-size: 15px;
+}
+.tips small {
+  display: block;
+  color: #555677;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.tips b {
+  margin-left: auto;
+  font-size: 16px;
+}
+.tips [data-done='true'] {
+  background: #ddfaed;
+}
+#logbook .extras {
+  display: flex;
+  gap: 10px;
+}
+.restart {
+  flex: 1;
+  background: #ffda4f;
+}
+.tunes {
+  background: white;
+  flex: 1;
+}
+.tunes[aria-pressed='true'] {
+  background: #a0f3d4;
+}
+#logbook .clear {
+  display: flex;
+  margin: 16px auto 0;
+  color: #505372;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1130px) {
+  nav {
+    margin-left: 8px;
+    gap: 20px;
+  }
+  .bar {
+    gap: 13px;
+  }
+  .island .search {
+    width: 198px;
+  }
+}
+@media (max-width: 960px) {
+  nav {
+    display: none;
+  }
+  .bar .menu {
+    display: flex;
+  }
+}
+@media (max-width: 675px) {
+  .bar {
+    gap: 6px;
+  }
+  .bar .bayMenu {
+    padding: 0 12px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .island .bar .search {
+    width: 163px;
+    gap: 6px;
+  }
+}
+@media (max-width: 620px) {
+  .island .bar .search {
+    width: 38px;
+  }
+  .bayMenu {
+    height: 35px;
+    gap: 5px;
+  }
+  .bayMenu svg {
+    width: 17px;
+  }
+  [data-bay='hunt'] .bayMenu span {
+    display: none;
+  }
+  #message {
+    font-size: 12px;
+    top: calc(var(--bar) + 5px);
+    padding: 6px 12px;
+    max-width: 96vw;
+  }
+}
+@media (max-width: 390px) {
+  .bar {
+    gap: 3px;
+  }
+  .bar .bayMenu {
+    padding: 0 9px;
+  }
+  .bar .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .bar .brand svg {
+    width: 26px;
+  }
+  header .bar .search,
+  header .bar .sound,
+  header .bar .menu {
+    width: 34px;
+  }
+  .island .bar .search {
+    width: 34px;
+  }
+  #logbook .paper {
+    padding: 22px 16px 18px;
+  }
+  #logbook .close {
+    top: 15px;
+    right: 16px;
+  }
+  #logbook .tunes,
+  #logbook .restart {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+}
+@media (max-width: 351px) {
+  .bar .bayMenu span {
+    display: none;
+  }
+  .bar .bayMenu em {
+    display: inline;
+    font-style: normal;
+  }
+  .island .bar .search,
+  header .bar .sound,
+  .bar .menu {
+    width: 32px;
+  }
+}
+
+.island main {
+  pointer-events: none;
+}
+.island main .layout,
+.island main footer {
+  pointer-events: auto;
+}
+@media (max-aspect-ratio: 1/1) {
+  body.island .intro h1 {
+    font-size: min(6.3vw, 5.1svh);
+  }
+  body.island .intro > div {
+    padding-left: 0;
+  }
+  .island .intro h1 span {
+    margin-left: 5px;
+  }
+}
+@media (max-width: 370px) {
+  body.island .wordmark #enter {
+    padding: 0 1.35em;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .wordmark p {
+    font-size: 14px;
+  }
+}
+
+body.song .wordmark h1 span:nth-child(1) {
+  color: #ffa5c5;
+}
+body.song .wordmark h1 span:nth-child(2) {
+  color: #d1ccff;
+}
+body.song .wordmark h1 span:nth-child(3) {
+  color: #78f6c0;
+}
+body.song .wordmark h1 span:nth-child(4) {
+  color: #ffe85a;
+}
+
+.coronation .pilotHat {
+  opacity: 0;
+  transform: translateY(-35px);
+}
+.calmCompanion {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .calmCompanion {
+    display: block;
+  }
+}
+
+/* 特效不占卡片和分类栏的点击区域。 */
+#visiting {
+  position: absolute;
+  right: 20px;
+  top: -24px;
+  display: block;
+  width: 43px;
+  height: 33px;
+  opacity: 0;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  z-index: 1;
+}
+.rows #visiting {
+  right: 72px;
+  width: 34px;
+  top: -20px;
+}
+.island article:has(#visiting) {
+  z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  #visiting {
+    display: none;
+  }
+}
+
+.wordmark {
+  z-index: 5;
+}

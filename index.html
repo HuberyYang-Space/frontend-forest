@@ -5,33 +5,9 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>前端森林</title>
-    <style>
-      #load_screen {
-        height: 100vh;
-        width: 100vw;
-        overflow: hidden;
-        background-image: url('/loading.gif');
-        background-repeat: no-repeat;
-        background-size: 160px 120px;
-        background-position: center center;
-      }
-    </style>
   </head>
-
   <body>
-    <div id="app" hidden></div>
-    <!-- 加载占位 -->
-    <div id="load_screen"></div>
+    <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
-    <script>
-      window.addEventListener(
-        'load',
-        () => {
-          document.getElementById('load_screen')?.remove()
-          document.getElementById('app')?.removeAttribute('hidden')
-        },
-        { once: true },
-      )
-    </script>
   </body>
 </html>

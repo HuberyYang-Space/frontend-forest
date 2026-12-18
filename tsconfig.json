@@ -12,6 +12,7 @@
     "types": [
       "vite/client"
     ],
+    "allowImportingTsExtensions": true,
     "allowJs": true,
     "strict": true,
     "strictNullChecks": true,

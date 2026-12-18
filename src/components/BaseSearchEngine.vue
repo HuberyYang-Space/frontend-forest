@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import type { ButtonInstance, InputInstance } from 'element-plus'
-import { ArrowLeftBold, ArrowRightBold, CaretBottom, Search } from '@element-plus/icons-vue'
+import ForestDialog from './ForestDialog.vue'
+import ForestIcon from './ForestIcon.vue'
+import ForestImage from './ForestImage.vue'
 
 const searchProviders = [
   {
     label: '百度',
     icon: '/images/search-icons/baidu.webp',
-    url: 'http://www.baidu.com/baidu',
-    queryParam: 'word',
+    url: 'https://www.baidu.com/s',
+    queryParam: 'wd',
   },
   {
     label: '谷歌',
@@ -22,325 +23,179 @@ const searchProviders = [
     queryParam: 'q',
   },
 ] as const
-
-// 旧版 Safari 可能在组合结束后才派发输入法按键。
-const imeKeyCode = 229
-
-const providerIndex = ref(0)
-const provider = computed(() => searchProviders[providerIndex.value])
+const dialog = useTemplateRef<InstanceType<typeof ForestDialog>>('dialog')
+const input = useTemplateRef<HTMLInputElement>('input')
+const hits = useTemplateRef<HTMLElement>('hits')
+const source = ref(0)
 const keyword = ref('')
-const isOpen = ref(false)
-const isChooserOpen = ref(false)
-const isComposing = ref(false)
-const showSearchIcon = ref(false)
-const input = useTemplateRef<InputInstance>('input')
-const toggleButton = useTemplateRef<ButtonInstance>('toggleButton')
-const providerButton = useTemplateRef<HTMLButtonElement>('providerButton')
-const chooser = useTemplateRef<HTMLElement>('chooser')
-let iconTimer: number | undefined
-
-async function toggleSearch() {
-  isOpen.value = !isOpen.value
-  if (isOpen.value) {
-    await nextTick()
-    input.value?.focus()
+const entries = shallowRef<typeof import('virtual:forest-search').default>()
+const failed = ref(false)
+const composing = ref(false)
+const limit = ref(24)
+const matches = computed(() => {
+  const q = keyword.value.trim().toLowerCase()
+  const data = entries.value || []
+  return q
+    ? data.filter(([t, d]) => t.toLowerCase().includes(q) || d.toLowerCase().includes(q))
+    : data.slice(0, 5)
+})
+watch([keyword, source], () => {
+  limit.value = 24
+  hits.value?.scrollTo(0, 0)
+})
+async function load() {
+  failed.value = false
+  try {
+    entries.value = (await import('virtual:forest-search')).default
   }
-  else {
-    isComposing.value = false
-    toggleButton.value?.ref?.focus()
+  catch {
+    failed.value = true
   }
 }
-
-function onWindowKeyDown(event: KeyboardEvent) {
-  if (event.key !== 'Enter' || isOpen.value || event.defaultPrevented
-    || event.repeat || event.isComposing || event.keyCode === imeKeyCode
-    || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
-    || document.activeElement !== document.body) {
+function open() {
+  if (document.querySelector('dialog[open]'))
     return
-  }
-
-  event.preventDefault()
-  void toggleSearch()
-}
-
-function onSearchKeyDown(event: KeyboardEvent) {
-  if (event.defaultPrevented || event.isComposing || event.keyCode === imeKeyCode || isComposing.value)
-    return
-
-  if (event.key === 'Enter' && event.repeat)
-    event.preventDefault()
-
-  if (event.key === 'Tab' && event.target === input.value?.input && !event.shiftKey
-    && !event.altKey && !event.ctrlKey && !event.metaKey) {
-    event.preventDefault()
-    if (!event.repeat)
-      providerIndex.value = (providerIndex.value + 1) % searchProviders.length
-  }
-
-  if (event.key === 'Escape' && isOpen.value) {
-    event.preventDefault()
-    void toggleSearch()
-  }
-}
-
-async function openChooser() {
-  isChooserOpen.value = true
-  await nextTick()
-  chooser.value?.querySelectorAll('button')[providerIndex.value]?.focus()
-}
-
-async function closeChooser(index?: number) {
-  isChooserOpen.value = false
-  if (index !== undefined)
-    providerIndex.value = index
-  await nextTick()
-  if (index === undefined)
-    providerButton.value?.focus()
-  else
-    input.value?.focus()
-}
-
-function onChooserTab(event: KeyboardEvent) {
-  const buttons = Array.from(chooser.value?.querySelectorAll('button') ?? [])
-  const current = buttons.findIndex(button => button === event.target)
-  const direction = event.shiftKey
-    ? -1
-    : 1
-  buttons[(current + direction + buttons.length) % buttons.length]?.focus()
-}
-
-function hideUnavailableIcon(event: Event) {
-  if (event.currentTarget instanceof HTMLImageElement)
-    event.currentTarget.hidden = true
-}
-
-function submitSearch() {
-  const query = keyword.value.trim()
-  if (!query || isComposing.value)
-    return
-
-  const { url, queryParam } = provider.value
-  const target = new URL(url)
-  target.searchParams.set(queryParam, query)
-  window.open(target.href, '_blank', 'noopener')
   keyword.value = ''
+  source.value = 0
+  composing.value = false
+  dialog.value?.open()
+  input.value?.focus()
+  if (!entries.value)
+    void load()
 }
-
-onMounted(() => {
-  window.addEventListener('keydown', onWindowKeyDown)
-  iconTimer = window.setInterval(() => {
-    showSearchIcon.value = !showSearchIcon.value
-  }, 2000)
-})
-onUnmounted(() => {
-  window.removeEventListener('keydown', onWindowKeyDown)
-  window.clearInterval(iconTimer)
-})
+function choose(i: number) {
+  source.value = i
+  input.value?.focus()
+}
+function more() {
+  if (hits.value && hits.value.scrollTop + hits.value.clientHeight >= hits.value.scrollHeight - 120)
+    limit.value += 24
+}
+function submit() {
+  const q = keyword.value.trim()
+  if (!q || composing.value)
+    return
+  const provider = searchProviders[source.value - 1]
+  if (!provider) {
+    hits.value?.querySelector('a')?.click()
+    return
+  }
+  const target = new URL(provider.url)
+  target.searchParams.set(provider.queryParam, q)
+  window.open(target.href, '_blank', 'noopener')
+}
+function shortcut(e: KeyboardEvent) {
+  if (
+    e.defaultPrevented
+    || e.repeat
+    || e.isComposing
+    || e.keyCode === 229
+    || e.ctrlKey
+    || e.metaKey
+    || e.altKey
+    || e.shiftKey
+    || document.querySelector('dialog[open]')
+  ) {
+    return
+  }
+  if (
+    e.target instanceof HTMLElement
+    && (e.target.isContentEditable || e.target.matches('input,textarea,select'))
+  ) {
+    return
+  }
+  if (e.key === '/' || (e.key === 'Enter' && e.target === document.body)) {
+    e.preventDefault()
+    open()
+  }
+}
+function guard(e: KeyboardEvent) {
+  if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229 || composing.value || e.repeat))
+    e.preventDefault()
+}
+onMounted(() => window.addEventListener('keydown', shortcut))
+onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
+defineExpose({ open })
 </script>
 
 <template>
-  <div class="search_main" :class="{ 'is-open': isOpen }" @keydown="onSearchKeyDown">
-    <form
-      id="forest-search"
-      role="search"
-      aria-label="外部搜索"
-      @submit.prevent="submitSearch"
-      @compositionstart="isComposing = true"
-      @compositionend="isComposing = false"
-    >
-      <el-input
+  <ForestDialog ref="dialog" title="搜索">
+    <div class="providers">
+      <button :aria-pressed="source === 0" @click="choose(0)">
+        站内
+      </button>
+      <button
+        v-for="(item, i) in searchProviders"
+        :key="item.label"
+        :aria-pressed="source === i + 1"
+        @click="choose(i + 1)"
+      >
+        {{ item.label }}
+      </button>
+    </div>
+    <form @submit.prevent="submit">
+      <ForestIcon v-if="!source" name="search" /><img
+        v-else
+        width="18"
+        height="18"
+        alt=""
+        :src="searchProviders[source - 1].icon"
+      >
+      <input
         ref="input"
         v-model="keyword"
-        type="text"
-        name="word"
-        aria-label="搜索关键词"
-        aria-describedby="forest-search-keys"
-        placeholder="输入并搜索"
-        enterkeyhint="search"
-        :tabindex="isOpen ? 0 : -1"
+        autocomplete="off"
+        aria-label="关键词"
+        :placeholder="source ? '输入网页搜索关键词' : '输入名称或描述'"
+        @compositionstart="composing = true"
+        @compositionend="composing = false"
+        @keydown="guard"
       >
-        <template #prepend>
-          <button
-            ref="providerButton"
-            type="button"
-            class="search_icon"
-            :aria-label="`搜索引擎：${provider.label}`"
-            aria-haspopup="dialog"
-            :aria-expanded="isChooserOpen"
-            :tabindex="isOpen ? 0 : -1"
-            @click="openChooser"
-          >
-            <img :key="provider.label" class="search-icon-img" :src="provider.icon" alt="" draggable="false" @error="hideUnavailableIcon">
-            <el-icon>
-              <CaretBottom />
-            </el-icon>
-          </button>
-        </template>
-        <template #append>
-          <el-button
-            ref="toggleButton"
-            native-type="button"
-            :icon="isOpen ? ArrowLeftBold : (showSearchIcon ? Search : ArrowRightBold)"
-            :aria-label="isOpen ? '收起搜索' : '展开搜索'"
-            :aria-expanded="isOpen"
-            aria-controls="forest-search"
-            @click="toggleSearch"
-          />
-        </template>
-      </el-input>
-      <span id="forest-search-keys" hidden>Tab 切换引擎，Shift+Tab 返回引擎按钮，Esc 收起搜索</span>
+      <button aria-label="搜索">
+        <ForestIcon name="arrow" />
+      </button>
     </form>
-
-    <Teleport to="body">
-      <Transition name="modal">
-        <div
-          v-if="isChooserOpen"
-          class="modal-mask"
-          @click.self="closeChooser()"
-          @keydown.esc.stop.prevent="closeChooser()"
-          @keydown.tab.prevent="onChooserTab"
-        >
-          <div ref="chooser" class="search_box" role="dialog" aria-modal="true" aria-label="选择搜索引擎">
-            <button v-for="(engine, index) in searchProviders" :key="engine.label" type="button" @click="closeChooser(index)">
-              <img class="icon-img" :src="engine.icon" alt="" draggable="false" @error="hideUnavailableIcon">
-              <span>{{ engine.label }}</span>
-            </button>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
-  </div>
+    <div ref="hits" class="hits" @scroll.passive="more">
+      <p v-if="source">
+        按回车打开{{ searchProviders[source - 1].label }}搜索
+      </p>
+      <button v-else-if="failed" @click="load">
+        索引加载失败，点击重试
+      </button>
+      <p v-else-if="!entries" role="status">
+        加载资源索引…
+      </p>
+      <p v-else-if="!matches.length" role="status">
+        没有匹配的资源，试试其他关键词
+      </p>
+      <template v-else>
+        <a
+          v-for="[name, , img, url, label] in matches.slice(0, limit)"
+          :key="url + name"
+          :href="url"
+          target="_blank"
+          rel="noopener"
+        ><ForestImage :src="img" />{{ name }}<small>{{ label }}</small><ForestIcon name="arrow" :size="16" /></a>
+      </template>
+    </div>
+  </ForestDialog>
 </template>
 
-<style scoped lang="scss">
-$search-height: 48px;
-$engine-size: 78px;
-
-.search_main {
-  --search-width: min(500px, calc(100% - 20px));
-
-  position: fixed;
-  top: 70px;
-  left: calc(47px - var(--search-width));
-  z-index: 999;
-  width: var(--search-width);
-  transition: left 0.35s ease-in-out;
-
-  &.is-open {
-    left: 10px;
+<style scoped>
+.providers {
+  flex-wrap: wrap;
+}
+.hits a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 430px) {
+  .island .providers {
+    gap: 6px;
   }
-
-  &:not(.is-open) {
-    :deep(.el-input-group__prepend),
-    :deep(.el-input__wrapper) {
-      pointer-events: none;
-    }
-  }
-
-  :deep(.el-input-group) {
-    height: 50px;
-    box-shadow: 0 2px 10px rgb(0 0 0 / 30%);
-  }
-
-  :deep(.el-input-group__append),
-  :deep(.el-input-group__prepend) {
-    border-radius: 0;
-  }
-
-  :deep(.el-input-group__prepend) {
-    padding: 0;
-  }
-}
-
-.search-icon-img {
-  width: calc($search-height * 0.485);
-  height: calc($search-height * 0.485);
-  margin-right: calc($search-height * 0.1);
-  border-radius: 4px;
-  object-fit: cover;
-  user-select: none;
-}
-
-.search_icon {
-  display: flex;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  padding: 0 20px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
-.search_box {
-  position: fixed;
-  top: 130px;
-  left: 10px;
-  display: flex;
-  width: calc(3 * $engine-size);
-  max-width: calc(100% - 20px);
-  background-color: #fff;
-
-  button {
-    display: flex;
-    box-sizing: border-box;
-    height: $engine-size;
-    flex: 1 1 $engine-size;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    overflow: hidden;
-    padding: calc($search-height * 0.31) 4px calc($search-height * 0.22);
-    border: 1px solid rgb(243 243 243);
-    border-left: 0;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-    font: inherit;
-
-    &:first-child {
-      border-left: 1px solid rgb(243 243 243);
-    }
-
-    &:hover {
-      background-color: rgb(243 243 243);
-    }
-  }
-}
-
-.icon-img {
-  width: calc($search-height * 0.543);
-  height: calc($search-height * 0.543);
-  margin-bottom: calc($search-height * 0.18);
-  object-fit: cover;
-}
-
-.search_icon,
-.search_box button {
-  &:focus-visible {
-    outline: 2px solid var(--el-color-primary, #409eff);
-    outline-offset: -2px;
-  }
-}
-
-.modal-mask {
-  position: fixed;
-  z-index: 9998;
-  inset: 0;
-  background-color: rgb(0 0 0 / 60%);
-  transition: opacity 0.3s ease;
-}
-
-.modal-enter-from,
-.modal-leave-to {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .search_main,
-  .modal-mask {
-    transition: none;
+  .island .providers button {
+    padding: 8px;
+    flex: 1;
+    white-space: nowrap;
   }
 }
 </style>

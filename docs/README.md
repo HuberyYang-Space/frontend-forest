@@ -2,6 +2,10 @@
 
 前端森林是面向日常开发的前端资源导航，收录框架、工具及其官方文档，方便按需查找和打开。项目由 Codex 协作维护，方案、决策、进度和会话交接统一记录在 `docs/`。
 
+## 珊瑚海驿站
+
+[融合定稿](designs/2026-12-18/harbor/index.html)和[分阶段验收](plans/2026-12-18-coral-harbor.md)记录本轮重构的交互、实现和测试结果。运行 `pnpm dev` 预览，执行 `pnpm build` 后可用本机 Chrome 运行 `pnpm test:browser`。FF-07 和 FF-10 继续暂缓。
+
 ## 待办追踪
 
 [项目待办](TODO.md)集中追踪依赖升级、项目审查和资源链接更新。每项通过固定编号关联后续方案、进度和验收记录。
@@ -14,7 +18,9 @@
 
 ## 当前资源目录
 
-2026-11-13，线上目录已细分为 16 类，仍为 411 项、471 个语言入口。名称及数量见[分类元数据](../src/data/resource-categories.ts)，正文见[分类资源目录](../src/data/resource-categories/)。使用 Element Plus 标签页，只挂载当前分类；分类数据动态加载，图标通过 ElImage 按视口加载。[FF-05 验收记录](plans/2026-11-13-ff-05-category-tabs-and-lazy-loading.md#实施与验收)记录分包、异步状态、浏览器及发布包证据。[生产发布验收](plans/2026-11-13-ff-05-category-tabs-and-lazy-loading.md#生产发布验收)记录提交、Actions、现网及回滚核对。
+本次重构保留 16 类、411 项和 471 个语言入口。名称及数量见[分类元数据](../src/data/resource-categories.ts)，正文见[分类资源目录](../src/data/resource-categories/)。目录只挂载当前分类，保留分包和重试，使用原生按钮、图片懒加载及卡片和列表两种视图。Element Plus 和 ElImage 补丁已移除。
+
+以下为历史发布记录。[FF-05 验收记录](plans/2026-11-13-ff-05-category-tabs-and-lazy-loading.md#实施与验收)记录分包、异步状态、浏览器及发布包证据。[生产发布验收](plans/2026-11-13-ff-05-category-tabs-and-lazy-loading.md#生产发布验收)记录提交、Actions、现网及回滚核对。
 
 2026-11-12 的 FF-03 历史版本按四类发布 411 项资源：框架与生态 273 项、打包/构建工具 36 项、CSS 相关 51 项、测试与代码质量 51 项。版本、维护状态、语言入口、采用证据、图标来源及暂缓项见 [FF-03 核验记录](ff-03-resource-audit.md)，实施过程见 [FF-03 计划](plans/2026-11-12-ff-03-resource-audit-and-expansion.md)。
 

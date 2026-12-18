@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import { usePageTitle } from '~/composables/usePageTitle'
 
 const today = new Date()
@@ -10,11 +9,9 @@ usePageTitle('ヾ(^▽^*)))欢迎回来!', '(｡í _ ì｡)不要走呀')
 </script>
 
 <template>
-  <el-config-provider :locale="zhCn">
-    <div :class="{ grayAll: isGrayTime }">
-      <router-view />
-    </div>
-  </el-config-provider>
+  <div :class="{ grayAll: isGrayTime }">
+    <router-view />
+  </div>
 </template>
 
 <style lang="scss">

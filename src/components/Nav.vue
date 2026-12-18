@@ -1,25 +1,16 @@
 <script setup lang="ts">
-import { useNavFixed } from '~/composables/useNavFixed'
+import ForestIcon from './ForestIcon.vue'
 
-const nav = useTemplateRef<HTMLElement>('navEl')
-const { isFixed, navLinks, selectedId } = useNavFixed(nav)
+const links = [
+  ['博客', 'https://blog.huberyyang.site'],
+  ['GitHub', 'https://github.com/Hub-yang'],
+  ['主页', 'https://react.huberyyang.site'],
+  ['音乐', 'https://music.huberyyang.site'],
+]
 </script>
 
 <template>
-  <nav ref="navEl" class="nav" :class="{ active: isFixed }">
-    <div class="container">
-      <h1 class="logo">
-        <a href="#">前端森林</a>
-      </h1>
-      <ul>
-        <li v-for="{ id, href, label } in navLinks" :key="id">
-          <a :href :class="{ current: selectedId === id }" target="_blank" rel="noopener" @click="selectedId = id">{{ label }}</a>
-        </li>
-      </ul>
-    </div>
+  <nav>
+    <a v-for="[label, href] in links" :key="label" :href target="_blank" rel="noopener">{{ label }}<ForestIcon name="arrow" :size="13" /></a>
   </nav>
 </template>
-
-<style lang="scss" scoped>
-@use '~/styles/nav.scss';
-</style>

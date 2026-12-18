@@ -20,17 +20,15 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser/harbor.mjs",
     "lint:fix": "eslint --fix",
     "taze": "npx taze major -r",
     "prepare": "husky",
     "commitlint": "commitlint --edit"
   },
   "dependencies": {
-    "@element-plus/icons-vue": "^2.3.1",
     "aplayer": "^1.10.1",
     "axios": "1.21.0",
-    "element-plus": "^2.14.8",
-    "nanoid": "^6.0.2",
     "nprogress": "^0.2.0",
     "vue": "^3.5.45",
     "vue-router": "^5.4.0"
@@ -46,6 +44,7 @@
     "eslint-plugin-format": "^2.0.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
+    "playwright-core": "1.66.0",
     "sass-embedded": "^1.108.1",
     "typescript": "~6.0.3",
     "unplugin-auto-import": "^21.1.0",

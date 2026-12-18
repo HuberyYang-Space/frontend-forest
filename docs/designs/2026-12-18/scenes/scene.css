@@ -1,0 +1,300 @@
+body.island {
+  --bar: 70px;
+  --paper: #b9efff;
+  --sub: #414969;
+  --night: #24264e;
+  background: var(--paper);
+  overflow-x: clip;
+}
+body[data-scene='rail'] {
+  --paper: #cec4ff;
+}
+body[data-scene='orbit'] {
+  --paper: #d5c8ff;
+}
+body.island header {
+  z-index: 18;
+  border-bottom: 3px solid var(--ink);
+}
+body #hero {
+  height: calc(100svh - var(--bar));
+  display: block;
+  background: none;
+  overflow: visible;
+  color: var(--ink);
+  isolation: auto;
+}
+.journey {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 200%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.vista {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.journey:after {
+  content: '';
+  position: absolute;
+  inset: 85% 0 0;
+  background: linear-gradient(transparent, var(--paper));
+}
+.wordmark {
+  position: absolute;
+  top: 15%;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+.island .wordmark h1 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: min(9.3vw, 16svh);
+  line-height: 1.22;
+  letter-spacing: 0;
+  transform: rotate(-4deg);
+  font-weight: 1000;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  isolation: isolate;
+}
+.island .wordmark h1 span {
+  font: inherit;
+  color: white;
+  transform: rotate(-5deg);
+  letter-spacing: 0.018em;
+  margin: 0;
+  -webkit-text-stroke: 0.105em var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.075em 0 var(--ink),
+    0 0.03em 0 var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.island .wordmark h1 span:nth-child(2) {
+  transform: rotate(4deg) translateY(-0.035em);
+}
+.island .wordmark h1 span:nth-child(3) {
+  transform: rotate(-3deg) translateY(0.01em);
+  color: #ffe559;
+}
+.island .wordmark h1 span:nth-child(4) {
+  transform: rotate(6deg);
+  color: #ffe559;
+}
+.wordmark h1:after,
+.wordmark h1:before {
+  content: '';
+  position: absolute;
+  width: 0.42em;
+  height: 0.5em;
+  right: -0.42em;
+  top: 0;
+  background: center/contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 52'%3E%3Cpath d='M22 3Q25 22 41 26Q25 30 22 49Q18 30 3 26Q18 22 22 3Z' fill='%23ffe559' stroke='%2324264e' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.wordmark h1:before {
+  left: -0.48em;
+  top: 0.58em;
+  width: 0.34em;
+  transform: rotate(-15deg);
+}
+.wordmark p {
+  font-size: clamp(16px, min(1.63vw, 2.7svh), 30px);
+  letter-spacing: 0.26em;
+  font-weight: 800;
+  margin: 4.8svh 0 3.9svh;
+  text-shadow: 0 2px 0 #fff7;
+}
+.island .wordmark #enter {
+  position: static;
+  padding: 0 2em;
+  height: clamp(48px, 6.6svh, 72px);
+  display: flex;
+  gap: 14px;
+  font-size: clamp(16px, 1.42vw, 25px);
+  background: #ffda3d;
+  box-shadow:
+    0 6px 0 var(--ink),
+    inset 0 4px #ffef91;
+  border: 3px solid var(--ink);
+  font-weight: 800;
+  transition:
+    transform 0.24s,
+    box-shadow 0.24s;
+}
+#enter svg {
+  animation: nudge 1.6s ease-in-out infinite;
+}
+@keyframes nudge {
+  50% {
+    translate: 0 3px;
+  }
+}
+@media (hover: hover) {
+  .island .wordmark #enter:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 10px 0 var(--ink),
+      inset 0 4px #fff59a;
+  }
+}
+.island .wordmark #enter:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+[data-scene='orbit'] .wordmark {
+  right: 42%;
+  top: 18%;
+  color: white;
+}
+[data-scene='orbit'] .wordmark p {
+  text-shadow: 0 2px 0 #363477;
+}
+[data-scene='rail'] .wordmark {
+  top: 9%;
+}
+body.island .land {
+  background: none;
+  overflow: visible;
+}
+body.island .intro {
+  height: clamp(175px, 26svh, 360px);
+  padding: 0 0 24px;
+}
+body.island .intro h1 {
+  font-size: clamp(36px, min(4vw, 6svh), 74px);
+}
+body.island .intro:before,
+body.island .intro:after {
+  display: none;
+}
+body.island .intro > div {
+  padding-left: 5%;
+}
+body.island .intro p {
+  margin-top: 18px;
+}
+body.island main {
+  position: relative;
+}
+body.island .layout {
+  position: relative;
+}
+body.island .heading {
+  position: relative;
+}
+body:not([data-scene='ocean']) .intro p,
+body:not([data-scene='ocean']) .heading .choose,
+body:not([data-scene='ocean']) .choose svg {
+  color: white;
+  text-shadow: 0 2px 0 #413580;
+}
+body.island .heading .total {
+  background: #fffae9;
+}
+.drifter {
+  animation: bob var(--time) infinite alternate ease-in-out;
+}
+@keyframes bob {
+  to {
+    transform: translateY(var(--lift));
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .island .wordmark h1 {
+    font-size: min(15.4vw, 11svh);
+  }
+  body.island .wordmark {
+    top: 14%;
+  }
+  body[data-scene='orbit'] .wordmark {
+    top: 8%;
+    right: 0;
+  }
+  body[data-scene='rail'] .wordmark {
+    top: 13%;
+  }
+  body.island .intro > div {
+    padding-left: 1%;
+  }
+  body.island .intro h1 {
+    font-size: 6vw;
+  }
+  body.island .intro {
+    height: calc(23svh + 12px);
+  }
+  body.island .intro p {
+    margin-top: 14px;
+  }
+  .wordmark p {
+    margin: 3.5svh 0 3.1svh;
+  }
+}
+@media (max-width: 620px) {
+  body.island {
+    --bar: 58px;
+  }
+  body.island .intro h1 {
+    font-size: 6.8vw;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  body.island {
+    --bar: 50px;
+  }
+  body.island .wordmark {
+    top: 7%;
+  }
+  body[data-scene='orbit'] .wordmark {
+    top: 16%;
+  }
+  .island .wordmark h1 {
+    font-size: 13svh;
+  }
+  .wordmark p {
+    font-size: 13px;
+    margin: 3.1svh 0 2svh;
+  }
+  body.island .wordmark #enter {
+    height: 36px;
+    font-size: 13px;
+  }
+  body.island .intro {
+    height: 138px;
+  }
+  body.island .intro h1 {
+    font-size: 30px;
+  }
+  body.island .intro p {
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vista *,
+  .drifter {
+    animation: none !important;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 13/10) {
+  .island .wordmark h1 {
+    font-size: 9vw;
+  }
+  body[data-scene='orbit'] .wordmark {
+    top: 15%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vista [data-move]:not([data-move='0,0']) {
+    will-change: transform;
+  }
+}
