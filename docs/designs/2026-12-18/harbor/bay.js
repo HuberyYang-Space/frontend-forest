@@ -74,10 +74,8 @@
   title.innerHTML = `<h1 aria-label="前端森林">${[...'前端森林']
     .map((c, i) => `<span role="button" tabindex="0" aria-label="弹奏${c}字" data-key="${i}">${c}</span>`)
     .join('')}</h1><p>前端资源一站式导航</p>`
-  enter.firstChild.nodeValue = '潜入资源海 '
   title.append(enter)
   hero.replaceChildren(title, scene)
-  $('.intro h1').innerHTML = '海底资源库<span>!</span>'
   $('.search').setAttribute('aria-label', '搜索资源或网页')
   $('.search').insertAdjacentHTML(
     'beforebegin',
@@ -1327,14 +1325,6 @@
   book.addEventListener('keydown', (e) => {
     if (e.key === '/')
       e.stopPropagation()
-  })
-  addEventListener('message', (e) => {
-    if (e.source !== parent || parent === window)
-      return
-    if (e.data === 'bay-replay')
-      replay()
-    if (e.data === 'bay-reset')
-      replay(true)
   })
   function aim(node) {
     const target = node.closest('[data-toy],[data-key]')

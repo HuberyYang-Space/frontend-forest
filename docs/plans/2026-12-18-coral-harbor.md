@@ -14,19 +14,7 @@
 
 ## P0 基线
 
-Node 26.15.1，原项目 `node --test tests/*.test.mjs` 19/19，`vue-tsc` 与 `CHOKIDAR_USEPOLLING=true vite build` 通过。以下文件相对于 docs/designs/2026-12-18，使用 `shasum -a 256` 核对。
-
-```
-0b25814e5a4565a190235841f3d9dbfda997aa530a45114656bb3885dc67cc8d  harbor/art.js
-972992e563dedb9d89dff1d49743b68b4d7675b3a4518a75f2d52b8761decd17  harbor/bay.js
-acfb542e8d77f12b458ab73becd225c7171bfa4961e0086b3d2ad1b65ad33956  harbor/harbor.css
-c0bf7b230f0ffbe2969236244972f3df333f41cc273d02935f8aece79b1db8be  harbor/index.html
-58c5d1cf961b6b8d3809311bb9ecdf8fef88b21d76ee850f9509dbb3de9b987b  preview.css
-dd091b4e55ee2032d168f21d6be90e15c86c6e2c5df50db5dfb2259829418cfe  preview.js
-d55ca6b9d02bf0f407aa24e177e69a29cbfe3cbbc81181e4423cdfb7c8a8e27b  coral/bay.css
-73c8548a2a5d933c2083ec3096ab34908c731c932455021e324b009302d82b55  scenes/scene.css
-4592bc1f949f5aa154bc66cf3731f07104002201c8d5fd445afe254167df4a0e  catalog.js
-```
+Node 26.15.1，原项目 `node --test tests/*.test.mjs` 19/19，`vue-tsc` 与 `CHOKIDAR_USEPOLLING=true vite build` 通过。原始定稿的 9 项 SHA-256 校验值见 [P0 归档记录](https://github.com/HuberyYang-Space/frontend-forest/blob/6fb231a/docs/plans/2026-12-18-coral-harbor.md#p0-基线)。整理后的定稿按渲染结果复核。
 
 ## 执行记录
 
@@ -95,3 +83,8 @@ d55ca6b9d02bf0f407aa24e177e69a29cbfe3cbbc81181e4423cdfb7c8a8e27b  coral/bay.css
 - Actions 冻结安装、构建、Linux 发布测试（9/9）、上传和目录交换均成功。核对交换记录和发布前后首页摘要，源站 453 个文件的路径和 SHA-256 逐一与本地产物相符。公网首页 SHA-256 为 `1a554d433704bfe349fe24f9caf770399fb8d052082fca02955a35f3703701ad`。
 - 从公开地址打开独立 Chrome，1440×900 和模拟触控 390×844 均显示 15 个目标、16 个分类与 46 张首批卡片。昼夜切换、下潜、切换分类和列表、站内搜索均通过。目录落点偏差和横向溢出为 0px。桌面打开播放器后 3 组歌单均返回 200，共 37 首，封面和歌词 200，音频 206，静音首曲进度达到 2.1 秒。手机真机、其他浏览器和长时间传输仍不在本次证据范围内。
 - 按用户要求，验收后删除本次发布的旧站回滚副本、交换记录和上传目录。复查编号无残留，现网 453 个文件未变，公网首页与本地生成物仍一致。若需恢复上版，应从先前代码重新构建部署。未清理其他历史发布。删除已合并的本地临时分支、前三轮候选文件及预览，保留确认稿和正式验收资料。仅文档补录使用 `[skip ci]`，无需重复发布。
+
+## 依赖升级后的定稿整理与发布清理
+
+- `f84863a` 通过 [Deploy #40](https://github.com/HuberyYang-Space/frontend-forest/actions/runs/50261890666)。用 `CHOKIDAR_USEPOLLING=true vite build --outDir <临时目录>/dist` 重新构建，在发布锁内核对目录身份和文件摘要，移除该次旧站回滚副本、交换记录和上传目录。清理前后，源站 453 个文件的相对路径与 SHA-256 均与本地一致。公网首页与本地构建一致，#39 和 #40 的发布编号均无残留。若需回退，从 Git 重新构建发布。
+- `docs/designs/` 仅保留[融合定稿](../designs/2026-12-18/harbor/index.html)和说明。用 Chrome 159 离线对照整理前后的页面，在 1440×900、390×844、768×1024、320×568 开启减少动态效果，分别检查白天、夜晚、下潜后的卡片和切换分类后的列表。首轮发现 Astro 图标的共用底色被误删，恢复定稿规则后，16 组截图逐一相同。站内搜索、模拟播放、回到海面及昼夜往返通过，目录落点偏差与横向溢出均为 0px。另在 1280×800 开启动效，采样复核昼夜往返与下潜。此次仅调整设计资料，使用 `[skip ci]` 保持现网版本。

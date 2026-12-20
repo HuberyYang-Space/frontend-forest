@@ -3,10 +3,7 @@
   const $$ = s => [
     ...document.querySelectorAll(s),
   ]
-  const A = document.body.className === 'moon'
-  const B = document.body.className === 'print'
-  const C = !A && !B
-  const dir = document.body.dataset.scene ? '../../../../public/images/' : '../../../public/images/'
+  const dir = '../../../../public/images/'
   const data = window.forestCatalog
   const shapes = {
     arrow: 'M5 19L19 5M6 5H19V18',
@@ -40,13 +37,9 @@
     代码质量: 'M3 5l9-3 9 3v6q-1 7-9 11-8-4-9-11zM8 11l3 3 5-5',
   }
   function icon(k, z = 18) {
-    return `<svg width="${z}" height="${z}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${C ? 2.35 : 1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[k]}"/></svg>`
+    return `<svg width="${z}" height="${z}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[k]}"/></svg>`
   }
-  const mark = B
-    ? '<path d="M20 0L9 15h5L4 26h6L0 37h40L30 26h6L26 15h5Z"/>'
-    : C
-      ? '<path stroke="#25294e" stroke-width="2.5" fill="#47dc90" d="M16 4Q20-1 24 4L33 15Q35 19 31 20L38 29Q40 35 32 35H8Q0 35 2 29L9 20Q5 19 7 15Z"/><path stroke="#282550" stroke-width="3" stroke-linecap="round" d="M14 23v2m12-2v2"/><path d="M17 27q3 6 6 0Z"/>'
-      : '<path d="M19 1L1 32h6L19 12l5 9h6Zm-7 31h7v6h5v-6h14L26 12l-3 5 6 10H16Z"/>'
+  const mark = '<path stroke="#25294e" stroke-width="2.5" fill="#47dc90" d="M16 4Q20-1 24 4L33 15Q35 19 31 20L38 29Q40 35 32 35H8Q0 35 2 29L9 20Q5 19 7 15Z"/><path stroke="#282550" stroke-width="3" stroke-linecap="round" d="M14 23v2m12-2v2"/><path d="M17 27q3 6 6 0Z"/>'
   const brand = `<svg width="36" height="36" aria-hidden="true" viewBox="0 0 40 40" fill="currentColor">${mark}</svg>前端森林`
   const anchors = [
     ['博客', 'blog'],
@@ -72,39 +65,17 @@
   function views() {
     return `<div class="views"><button aria-label="卡片视图">${icon('grid', 17)}</button><button aria-label="列表视图">${icon('list', 19)}</button></div>`
   }
-  const title = A
-    ? '<span class="eyebrow">RESOURCE EXPLORER</span><h1>资源探索</h1><p>16 个分类 <i></i> 411 项前端资源</p>'
-    : B
-      ? '<div class="kicker"><b>前端资源索引</b> / 16 个分类 · 411 项资源</div><h1>Forest Index<sup>✳</sup></h1>'
-      : `<h1>探索工具岛<span>!</span></h1><p>${icon('folder')}16 个分类 <i></i>${icon('book')}411 项资源</p>`
-  const intro = `<div class="intro wrap"><div>${title}</div>${
-    A || document.body.dataset.scene
-      ? ''
-      : `<img alt="" src="${B ? 'print' : 'island'}.svg">`
-  }</div>`
+  const title = `<h1>海底资源库<span>!</span></h1><p>${icon('folder')}16 个分类 <i></i>${icon('book')}411 项资源</p>`
+  const intro = `<div class="intro wrap"><div>${title}</div></div>`
   const catbox = `<aside><div class="cathead">${icon('grid', 16)}资源分类<small>16</small></div><div class="rail">${cats}</div></aside>`
   document.body.insertAdjacentHTML(
     'afterbegin',
     `
 <header><div class="wrap bar"><button class="brand" aria-label="前端森林，回到首页">${brand}</button><nav>${anchors}</nav><button class="search">${icon('search', 19)}<span>搜索资源或网页</span><kbd>/</kbd></button><button class="sound" aria-label="音乐播放器">${icon('sound', 20)}</button><button class="menu" aria-label="网站导航">${icon('menu', 20)}</button></div></header>
-<section id="hero"><div id="heroText"><span>前端资源一站式导航</span><b>前端森林</b></div>${(document.body.dataset.scene
-    ? []
-    : [
-        'bird1',
-        'bird2',
-        'forest',
-        'rocks',
-        'water',
-      ])
-    .map(x => `<img alt="" id="${x}" src="${dir}${x}.png">`)
-    .join('')}<button id="enter">探索资源 ${icon('down')}</button></section>
+<section id="hero"><button id="enter">潜入资源海 ${icon('down')}</button></section>
 <main><div class="land">${intro}</div><div class="wrap layout">
 ${catbox}
-<section class="results"><div class="heading"><button class="choose" aria-label="选择分类"><b></b>${icon('down', 19)}</button><span class="total"></span>${
-    C
-      ? `<div class="paging"><button aria-label="上一分类">${icon('left', 17)}</button><button aria-label="下一分类">${icon('right', 17)}</button></div>`
-      : ''
-  }<div class="fill"></div><button class="all">${icon('grid', 16)}全部分类</button>${views()}</div>
+<section class="results"><div class="heading"><button class="choose" aria-label="选择分类"><b></b>${icon('down', 19)}</button><span class="total"></span><div class="paging"><button aria-label="上一分类">${icon('left', 17)}</button><button aria-label="下一分类">${icon('right', 17)}</button></div><div class="fill"></div><button class="all">${icon('grid', 16)}全部分类</button>${views()}</div>
 <div id="cards"></div></section></div>
 <footer class="wrap">© HuberyYang 2022 – 2026 <button class="return">返回首页 ${icon('back', 17)}</button></footer></main>
 <dialog><div class="box"></div></dialog>
@@ -112,23 +83,9 @@ ${catbox}
   )
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const behavior = () => (motion.matches ? 'instant' : 'smooth')
-  function jump() {
-    scrollTo({
-      top: $('main').offsetTop - $('header').offsetHeight,
-      behavior: behavior(),
-    })
-  }
-  function topPage() {
-    scrollTo({
-      top: 0,
-      behavior: behavior(),
-    })
-  }
-  $('#enter').onclick = jump
-  $('.brand').onclick = $('.return').onclick = topPage
   history.scrollRestoration = 'manual'
   let current = 0
-  let isList = B
+  let isList = false
   const priority = [
     'Vue.js',
     'React',
@@ -179,7 +136,7 @@ ${catbox}
     : ''}${en
     ? external(en, 'EN')
     : ''}</div>
-<span class="go">${icon('arrow', B ? 21 : 18)}</span></article>`
+<span class="go">${icon('arrow', 18)}</span></article>`
   }
   function show(i, animate = true) {
     const [name, items] = data[i]
@@ -191,67 +148,34 @@ ${catbox}
     current = i
     $$('.rail button').forEach((b, j) => b.setAttribute('aria-pressed', j === i))
     $('.choose b').textContent = name
-    $('.total').textContent = B
-      ? `[ ${items.length} ]`
-      : items.length
+    $('.total').textContent = items.length
     const cards = $('#cards')
     cards.className = isList ? 'rows' : 'tiles'
     $$('.views button').forEach((b, j) => b.setAttribute('aria-pressed', Number(isList) === j))
     cards.innerHTML = items.map(card).join('')
     if (anchor)
       scrollTo({ top: scrollY + old - head - 8, behavior: 'instant' })
-    if (C || (B && matchMedia('(max-width:620px)').matches)) {
-      const b = $$('.rail .cat')[i]
-      const rail = $('.rail')
-      rail.scrollTo({
-        left: b.offsetLeft - (rail.clientWidth - b.clientWidth) / 2,
-        behavior: animate
-          ? behavior()
-          : 'instant',
-      })
-    }
+    const b = $$('.rail .cat')[i]
+    const rail = $('.rail')
+    rail.scrollTo({
+      left: b.offsetLeft - (rail.clientWidth - b.clientWidth) / 2,
+      behavior: animate
+        ? behavior()
+        : 'instant',
+    })
     if (!motion.matches && animate) {
-      const sign = was <= i
-        ? 1
-        : -1
       if (i !== was) {
         const choice = $('.rail [aria-pressed=true]')
-        if (A) {
-          choice.animate(
-            [
-              { transform: `translateY(${-sign * 9}px)`, opacity: 0.65 },
-              { transform: 'none', opacity: 1 },
-            ],
-            { duration: 230, easing: 'ease-out' },
-          )
-        }
-        if (B) {
-          choice.animate(
-            [
-              {
-                clipPath: sign > 0
-                  ? 'inset(0 100% 0 0)'
-                  : 'inset(0 0 0 100%)',
-              },
-              { clipPath: 'inset(0)' },
-            ],
-            { duration: 190, easing: 'ease-out' },
-          )
-        }
-        if (C) {
-          choice.animate(
-            [
-              { transform: 'scale(.87)' },
-              { transform: 'scale(1.035)', offset: 0.65 },
-              { transform: 'none' },
-            ],
-            { duration: 300, easing: 'ease-out' },
-          )
-        }
+        choice.animate(
+          [
+            { transform: 'scale(.87)' },
+            { transform: 'scale(1.035)', offset: 0.65 },
+            { transform: 'none' },
+          ],
+          { duration: 300, easing: 'ease-out' },
+        )
       }
-      const shift = B
-        ? `translateX(${sign * 22}px)`
-        : C ? 'translateY(17px) scale(.965)' : 'translateY(10px)'
+      const shift = 'translateY(17px) scale(.965)'
       Array.from(cards.children)
         .slice(0, 16)
         .forEach((el, k) =>
@@ -261,11 +185,9 @@ ${catbox}
               { opacity: 1, transform: 'none' },
             ],
             {
-              duration: C
-                ? 355
-                : B ? 230 : 290,
-              delay: Math.min(k, 6) * (C ? 16 : 11),
-              easing: C ? 'cubic-bezier(.18,.85,.24,1.22)' : 'cubic-bezier(.2,.78,.2,1)',
+              duration: 355,
+              delay: Math.min(k, 6) * 16,
+              easing: 'cubic-bezier(.18,.85,.24,1.22)',
               fill: 'backwards',
             },
           ),
@@ -290,16 +212,6 @@ ${catbox}
     const i = (+e.target.dataset.i + 16 + delta) % 16
     const target = $$('.rail .cat')[i]
     target.focus({ preventScroll: true })
-    if (A) {
-      const aside = $('aside')
-      const y = target.getBoundingClientRect().top - aside.getBoundingClientRect().top
-      if (y < 0 || y + target.offsetHeight > aside.clientHeight) {
-        aside.scrollBy({
-          top: y - aside.clientHeight / 2,
-          behavior: behavior(),
-        })
-      }
-    }
     show(i)
   }
   $$('.views button').forEach(
@@ -414,26 +326,5 @@ ${catbox}
       e.target.textContent = on ? '暂停' : '播放'
     }
   }
-  function parallax() {
-    const y = scrollY
-    if (motion.matches || y > innerHeight + 100)
-      return
-    for (const [id, x, v] of [
-      ['bird1', 0.04, -0.03],
-      ['bird2', -0.1, -0.03],
-      ['forest', 0, 0.55],
-      ['rocks', 0, -0.12],
-      ['water', 0, 0.01],
-      ['enter', 0, 0.75],
-      ['heroText', 0, -0.09],
-    ])
-      $(`#${id}`).style.translate = `${y * x}px ${y * v}px`
-  }
   show(0, false)
-  if (document.body.dataset.scene)
-    return
-  addEventListener('scroll', parallax, { passive: true })
-  if (location.hash !== '#home')
-    scrollTo(0, $('main').offsetTop - $('header').offsetHeight)
-  parallax()
 })()
