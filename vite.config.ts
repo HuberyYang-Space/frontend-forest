@@ -70,6 +70,10 @@ export default defineConfig(({ mode }) => {
       proxy:
         proxyPath && proxyTarget && proxyPrefix !== undefined
           ? {
+              '/public/v1/music/': {
+                target: 'https://forest.huberyyang.site',
+                changeOrigin: true,
+              },
               [proxyPath]: {
                 target: proxyTarget,
                 changeOrigin: true,

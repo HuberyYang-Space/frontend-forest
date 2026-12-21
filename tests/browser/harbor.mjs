@@ -51,11 +51,21 @@ async function run() {
       const url = new URL(route.request().url())
       const path = decodeURIComponent(url.pathname)
       requests.push(path)
-      if (path === '/api/getFileList') {
+      if (path === '/public/v1/music/tracks') {
+        const cdn = 'https://www.huberyyang.site'
         return route.fulfill({
           json: {
-            data: Array.from({ length: 5 }, (_, i) => ({
-              key: `${url.searchParams.get('prefix')}乐队-海风${i}.flac`,
+            page: 1,
+            pageSize: 100,
+            total: 15,
+            items: Array.from({ length: 15 }, (_, i) => ({
+              artist: '乐队',
+              title: `海风${i}`,
+              url: `${cdn}/audios/${i}.flac`,
+              cover: `${cdn}/covers/a.jpg`,
+              lyricsUrl: i === 14
+                ? undefined
+                : `${cdn}/lrcs/${i}.lrc`,
             })),
           },
         })
@@ -210,7 +220,7 @@ async function run() {
     await page.waitForSelector('#cards article')
     assert.equal(await count(), 46)
     assert(
-      !requests.some(s => s.includes('/api/') || s.includes('forest-search') || s.includes('MusicPlayer')),
+      !requests.some(s => s.startsWith('/public/') || s.includes('/api/') || s.includes('forest-search') || s.includes('MusicPlayer')),
     )
     const icons = () => new Set(requests.filter(s => s.startsWith('/images/resource-icons/')))
     assert(icons().size < 46)
@@ -300,7 +310,7 @@ async function run() {
       'https://www.google.com/search?q=%E5%89%8D%E7%AB%AF+%26+Vue%2B',
     )
     await page.keyboard.press('Escape')
-    assert(!requests.some(s => s.startsWith('/api/')))
+    assert(!requests.some(s => s.startsWith('/public/') || s.startsWith('/api/')))
     await page.locator('.sound').click()
     await page.waitForSelector('.playlist button')
     assert.equal(await page.locator('.playlist button').count(), 15)
@@ -319,7 +329,8 @@ async function run() {
     assert.equal(await last.getAttribute('aria-current'), 'true')
     assert(await page.locator('.playlist').evaluate(el => el.scrollTop > 0))
     assert.equal(await page.locator('.track.on').count(), 1)
-    assert.equal(requests.filter(s => s.startsWith('/api/')).length, 3)
+    assert.equal(requests.filter(s => s.startsWith('/api/')).length, 0)
+    assert.equal(requests.filter(s => s === '/public/v1/music/tracks').length, 1)
     await page.keyboard.press('Escape')
   }
   async function recoverPlayer() {

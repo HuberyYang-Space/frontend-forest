@@ -151,7 +151,7 @@ defineExpose({ scrollActive })
   <template v-else>
     <div class="track" :class="{ on: playing }">
       <div class="record">
-        <img v-if="!coverFailed" :key="track.cover" :src="track.cover" alt="" @error="coverFailed = true">
+        <img v-if="track.cover && !coverFailed" :key="track.cover" :src="track.cover" alt="" @error="coverFailed = true">
         <ForestIcon v-else name="sound" :size="28" />
       </div>
       <div class="song-name">

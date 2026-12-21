@@ -6,6 +6,10 @@
 
 [融合定稿](designs/2026-12-18/harbor/index.html)和[分阶段验收](plans/2026-12-18-coral-harbor.md)记录本轮重构的交互、实现和测试结果。2026-12-18，`6fb231a` 已通过[生产发布验收](plans/2026-12-18-coral-harbor.md#生产发布验收)。运行 `pnpm dev` 预览，执行 `pnpm build` 后可用本机 Chrome 运行 `pnpm test:browser`。FF-07 和 FF-10 继续暂缓。
 
+## 公开曲库迁移
+
+2026-12-21 在 `codex/p5-public-music` 接入同源 `/public/v1/music/tracks`。打开播放器后才查歌单，每页 100 首。保留原首曲、缺词占位和翻页失败前的可播部分。运行 `pnpm test`（17 项）、`pnpm lint`、`pnpm build`、`pnpm test:browser` 通过。隔离 Chrome 本地构建接入真实 CDN，核对 37 首、播放、封面、歌词、拖动和切歌通过。生产代理、发布及回退另验，保留旧版及旧接口。
+
 ## 待办追踪
 
 [项目待办](TODO.md)集中追踪依赖升级、项目审查和资源链接更新。每项通过固定编号关联后续方案、进度和验收记录。
