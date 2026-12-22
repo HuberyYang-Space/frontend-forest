@@ -38,11 +38,18 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/[...path]': RouteRecordInfo<
-      '/[...path]',
-      '/:path(.*)',
-      { path: ParamValue<true> },
-      { path: ParamValue<false> },
+    '/404': RouteRecordInfo<
+      '/404',
+      '/404',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/500': RouteRecordInfo<
+      '/500',
+      '/500',
+      Record<never, never>,
+      Record<never, never>,
       | never
     >,
   }
@@ -66,13 +73,21 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/[...path].vue': {
+    'src/pages/404.vue': {
       routes:
-        | '/[...path]'
+        | '/404'
       views:
         | never
       pathParamNames:
-        | 'path'
+        | never
+    }
+    'src/pages/500.vue': {
+      routes:
+        | '/500'
+      views:
+        | never
+      pathParamNames:
+        | never
     }
   }
 

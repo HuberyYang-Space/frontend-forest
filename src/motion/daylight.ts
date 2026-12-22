@@ -1,6 +1,6 @@
 // 表情连续插值，快速折返时从当前弧度继续，避免两套眼睛重叠。
-export function daylight(scene: HTMLElement, reduce: MediaQueryList) {
-  let mood = 0
+export function daylight(scene: HTMLElement, reduce: MediaQueryList, initialNight = false) {
+  let mood = Number(initialNight)
   let frame = 0
   const $ = (s: string) => scene.querySelector<SVGElement>(s)!
   const clamp = (n: number) => Math.min(1, Math.max(0, n))

@@ -1,5 +1,11 @@
 // 同一尺寸与种子生成相同图层，重排时不随机改变构图。
-export function coralScene(W, depth, nightMode) {
+export function coralScene(W, depth, nightMode, status) {
+  const eyes = status === 500
+    ? 'M22-123l14 5-14 5M76-123l-14 5 14 5'
+    : status === 404
+      ? 'M30-120v5M68-120v5'
+      : 'M24 -118q5 -11 10 0M65 -119q5 -11 10 0'
+  const mouth = status ? 'M45-107a5 5 0 1 0 10 0a5 5 0 1 0-10 0' : 'M42 -114Q51 -111 59 -114Q51 -92 42 -114'
   let seed = 204
   const n = (a, b) => a + (b - a) * ((seed = seed * 16807 % 2147483647) / 2147483647)
   const rep = (k, f) => Array.from({
@@ -263,7 +269,12 @@ export function coralScene(W, depth, nightMode) {
 <g id="cap"><path d="M-25 -46Q-40 -48 -26 -64L-6 -86Q-29 -81 -10 -103L7 -122Q-12 -121 1 -137L40 -176Q45 -182 51 -175L94 -135Q102 -123 83 -124L104 -98Q115 -83 94 -86L113 -59Q121 -44 101 -43Z" fill="#27c97a"/>
 <path d="M-10 -105L7 -123Q-10 -123 1 -138L42 -176Q46 -179 51 -175L95 -133Q103 -122 81 -124L98 -103Q83 -107 75 -115Q61 -99 38 -110Q22 -94 14 -103L-8 -94Z" fill="#96e851" stroke="none"/>
 <g transform="rotate(-13 38 -166)"><path fill="#fffbe8" d="M8 -155C-34 -190 27 -209 48 -207C89 -205 96 -174 75 -166L70 -150Z"/><path d="M8 -156Q32 -174 75 -164L86 -157Q61 -147 9 -144Z" fill="#275681"/><path d="M12 -159Q43 -171 73 -162" stroke="#ffd343" fill="none"/><circle cx="44" cy="-186" r="4" fill="#ffd343"/><path d="M44 -181V-171M34 -178Q44 -165 54 -178" stroke-width="3" fill="none"/></g>
-<path d="M24 -118q5 -11 10 0M65 -119q5 -11 10 0" fill="none"/><path d="M42 -114Q51 -111 59 -114Q51 -92 42 -114" stroke-width="2" fill="#f45641"/>
+<path d="${eyes}" fill="none"/><path d="${mouth}" stroke-width="2" fill="#f45641"/>
+${status
+  ? `<g transform="translate(127 -179) rotate(12)" class="drift">${status === 500
+    ? p('M0 0Q-18 26 0 28Q18 26 0 0', '#69dbe9')
+    : p('M-9 1C-8-16 21-13 15 4Q14 8 3 15V20M3 30V31', 'none', 'stroke-width="8" stroke="#102d4b"')}</g>`
+  : ''}
 <g fill="#ff947b" stroke="none"><ellipse cx="18" cy="-109" rx="7" ry="4"/><ellipse cx="84" cy="-110" rx="7" ry="4"/></g></g>
 <g transform="translate(92 -53)"><g id="wheel">${rep(6, i => `<path d="M0 -45V45" transform="rotate(${30 * i})" stroke-width="7"/>`)}<circle r="32" fill="none" stroke-width="12"/><circle r="32" fill="none" stroke="#ffbd37" stroke-width="6"/><circle r="9" fill="#ffd56d"/></g></g>
 <path d="M-135 -51Q-45 -36 143 -81L103 -3Q-18 13 -104 0Z" fill="${wood}"/>

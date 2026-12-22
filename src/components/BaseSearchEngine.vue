@@ -3,6 +3,8 @@ import ForestDialog from './ForestDialog.vue'
 import ForestIcon from './ForestIcon.vue'
 import ForestImage from './ForestImage.vue'
 import ForestMark from './ForestMark.vue'
+import SceneNotice from './SceneNotice.vue'
+import SeaLoader from './SeaLoader.vue'
 
 const searchProviders = [
   {
@@ -44,13 +46,25 @@ watch([keyword, source], () => {
   limit.value = 24
   hits.value?.scrollTo(0, 0)
 })
+function clearKeyword() {
+  keyword.value = ''
+  input.value?.focus()
+}
+
+const loading = ref(false)
 async function load() {
+  if (loading.value)
+    return
+  loading.value = true
   failed.value = false
   try {
     entries.value = (await import('virtual:forest-search')).default
   }
   catch {
     failed.value = true
+  }
+  finally {
+    loading.value = false
   }
 }
 function open() {
@@ -157,15 +171,15 @@ defineExpose({ open })
       <p v-if="source">
         按回车打开{{ searchProviders[source - 1].label }}搜索
       </p>
-      <button v-else-if="failed" class="retry" @click="load">
-        索引加载失败，点击重试
-      </button>
-      <p v-else-if="!entries" role="status">
-        加载资源索引…
-      </p>
-      <p v-else-if="!matches.length" role="status">
-        没有匹配的资源，试试其他关键词
-      </p>
+      <SceneNotice v-else-if="failed" art="search" title="搜索索引加载失败" retry="重试" @retry="load" />
+      <SeaLoader v-else-if="loading">
+        正在加载搜索索引…
+      </SeaLoader>
+      <SceneNotice v-else-if="entries && !matches.length" art="seek" title="暂无相关资源" description="换个关键词或使用搜索引擎">
+        <button class="action soft" @click="clearKeyword">
+          清空关键词
+        </button>
+      </SceneNotice>
       <template v-else>
         <a
           v-for="[name, , img, url, label] in matches.slice(0, limit)"

@@ -3,6 +3,8 @@ import type { APlayerAudio } from 'aplayer'
 import APlayer from 'aplayer'
 import { fetchPlaylist } from '~/services/playlist'
 import ForestIcon from './ForestIcon.vue'
+import SceneNotice from './SceneNotice.vue'
+import SeaLoader from './SeaLoader.vue'
 
 const host = useTemplateRef<HTMLElement>('host')
 const playlist = useTemplateRef<HTMLElement>('playlist')
@@ -13,7 +15,7 @@ const index = ref(0)
 const track = computed(() => tracks.value[index.value])
 const playing = ref(false)
 const loading = ref(false)
-const error = ref('')
+const audioFailed = ref(false)
 const coverFailed = ref(false)
 const elapsed = ref(0)
 const duration = ref(0)
@@ -48,6 +50,8 @@ function select(n: number) {
   if (!player)
     return
   const target = (n + tracks.value.length) % tracks.value.length
+  if (target === index.value && audioFailed.value)
+    return retryAudio()
   if (target !== index.value)
     player.list.switch(target)
   player.play()
@@ -85,7 +89,7 @@ async function load() {
         parsed[index.value] = undefined
       index.value = i
       coverFailed.value = false
-      error.value = ''
+      audioFailed.value = false
       elapsed.value = duration.value = 0
       lyric.value = ''
       void nextTick(scrollActive)
@@ -108,14 +112,14 @@ async function load() {
         if (controller.signal.aborted)
           return
         playing.value = false
-        error.value = '音频暂时无法播放，请切歌或重试。'
+        audioFailed.value = true
       },
       true,
     )
     player.audio.addEventListener(
       'playing',
       () => {
-        error.value = ''
+        audioFailed.value = false
       },
       options,
     )
@@ -126,7 +130,7 @@ async function load() {
   }
 }
 function retryAudio() {
-  error.value = ''
+  audioFailed.value = false
   player?.audio.load()
   player?.play()
 }
@@ -140,14 +144,10 @@ defineExpose({ scrollActive })
 
 <template>
   <div ref="host" hidden aria-hidden="true" />
-  <p v-if="loading" role="status">
+  <SeaLoader v-if="loading">
     正在加载歌单…
-  </p>
-  <div v-else-if="!tracks.length" class="problem" role="alert">
-    歌单暂时无法加载。<button class="retry" @click="load">
-      重试加载歌单
-    </button>
-  </div>
+  </SeaLoader>
+  <SceneNotice v-else-if="!tracks.length" art="lost" title="歌单加载失败" description="暂时没能取回歌单，请稍后重试。" retry="重新加载" @retry="load" />
   <template v-else>
     <div class="track" :class="{ on: playing }">
       <div class="record">
@@ -158,8 +158,8 @@ defineExpose({ scrollActive })
         <strong>{{ track.name }}</strong>
         <p>{{ track.artist }}</p>
       </div>
-      <button id="play" @click="player?.toggle()">
-        {{ playing ? '暂停' : '播放' }}
+      <button id="play" @click="audioFailed ? retryAudio() : player?.toggle()">
+        {{ audioFailed ? '重试' : playing ? '暂停' : '播放' }}
       </button>
     </div>
     <div class="seek">
@@ -176,12 +176,13 @@ defineExpose({ scrollActive })
         @input="seek"
       ><span>{{ format(duration) }}</span>
     </div>
-    <div v-if="error" class="problem" role="alert">
-      {{ error }}<button class="retry" @click="retryAudio">
-        重试
+    <div v-if="audioFailed" id="audioFail" role="alert">
+      <ForestIcon name="mute" class="mini" /><strong>当前歌曲播放失败</strong>
+      <button class="action soft" @click="select(index + 1)">
+        下一首
       </button>
     </div>
-    <div class="lyric" :title="lyric">
+    <div v-else class="lyric" :title="lyric">
       {{ lyric || '♪' }}
     </div>
     <div class="playlist-head">
@@ -197,3 +198,40 @@ defineExpose({ scrollActive })
     </div>
   </template>
 </template>
+
+<style>
+div.island #audioFail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  background: #fff0d8;
+  border-radius: 14px;
+  color: #8a4129;
+  font-size: 14px;
+}
+div.island #audioFail strong {
+  font-weight: 650;
+  margin-right: auto;
+}
+
+div.island #audioFail button.action {
+  height: 32px;
+  padding: 0 12px;
+  background: #ffdf55;
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 665px) {
+  div.island #audioFail {
+    gap: 5px;
+    padding: 9px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  div.island #audioFail button.action {
+    padding: 0 8px;
+    height: 29px;
+  }
+}
+</style>

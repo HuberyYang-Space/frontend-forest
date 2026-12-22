@@ -1,6 +1,9 @@
 <script setup lang="ts">
 defineProps<{ name: string, size?: number }>()
 const shapes: Record<string, string> = {
+  home: 'M3 11L12 3L21 11M5 10V21H10V15H14V21H19V10',
+  mute: 'M2 9H6L12 4V20L6 15H2ZM16 9L22 15M16 15L22 9',
+  retry: 'M4 10A8 8 0 1 1 5 17M4 4V10H10',
   arrow: 'M5 19L19 5M6 5H19V18',
   back: 'M5 12L12 5L19 12M12 5V20',
   dive: 'M12 3V21M5 14L12 21L19 14',

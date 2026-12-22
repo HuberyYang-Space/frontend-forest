@@ -5,7 +5,7 @@ import { bindScene } from './interaction'
 import { replaceScene } from './sceneColors'
 import { createSound } from './sound'
 
-export function mountHarbor(root) {
+export function mountHarbor(root, status) {
   const $ = s => root.querySelector(s)
   const lifetime = new AbortController()
   const listen = (el, type, fn, options = {}) => el.addEventListener(type, fn, {
@@ -21,7 +21,7 @@ export function mountHarbor(root) {
   const restoration = history.scrollRestoration
   history.scrollRestoration = 'manual'
   scrollTo(0, 0)
-  const face = daylight(scene, motion)
+  const face = daylight(scene, motion, status === 500)
   let W = 0
   let height = 0
   let depth = 0
@@ -80,7 +80,7 @@ export function mountHarbor(root) {
   function render() {
     const h = hero.offsetHeight
     const width = hero.clientWidth
-    const extra = intro.offsetHeight
+    const extra = intro?.offsetHeight ?? 0
     if (!width || !h)
       return
     distance = h - header.offsetHeight
@@ -90,7 +90,7 @@ export function mountHarbor(root) {
     W = width * 900 / h
     depth = extra
     scene.style.height = `${h + extra + 2}px`
-    const art = coralScene(W, extra * 900 / h, night())
+    const art = coralScene(W, extra * 900 / h, night(), status)
     const focus = scene.contains(document.activeElement)
       ? document.activeElement.id
       : null
@@ -114,7 +114,7 @@ export function mountHarbor(root) {
     voyage?.cancel()
     controls.reset()
     // CSS 常驻动画由 off 或减少动态效果的媒体查询控制，只清掉临时交互。
-    for (const part of [scene, title]) {
+    for (const part of [scene, title].filter(Boolean)) {
       for (const animation of part.getAnimations({ subtree: true })) {
         if (!('animationName' in animation || 'transitionProperty' in animation))
           animation.cancel()
@@ -133,6 +133,8 @@ export function mountHarbor(root) {
       if (off)
         stopEffects()
     }
+    if (!title)
+      return
     if (title.inert !== (f > 0.35))
       title.inert = f > 0.35
     if (previous === v)
@@ -190,32 +192,34 @@ export function mountHarbor(root) {
       frame(start)
     else route = requestAnimationFrame(frame)
   }
-  listen($('#enter'), 'click', () => go(true))
-  for (const button of [
-    $('.brand'),
-    $('.return'),
-  ]) listen(button, 'click', () => go(false))
-  for (const e of [
-    'touchstart',
-    'wheel',
-    'pointerdown',
-    'keydown',
-  ]) {
-    listen(window, e, (event) => {
-      stop()
-      if (!event.target.closest?.('#yacht'))
-        voyage?.hurry()
+  if (!status) {
+    listen($('#enter'), 'click', () => go(true))
+    for (const button of [
+      $('.brand'),
+      $('.return'),
+    ]) listen(button, 'click', () => go(false))
+    for (const e of [
+      'touchstart',
+      'wheel',
+      'pointerdown',
+      'keydown',
+    ]) {
+      listen(window, e, (event) => {
+        stop()
+        if (!event.target.closest?.('#yacht'))
+          voyage?.hurry()
+      }, {
+        passive: true,
+      })
+    }
+    listen(window, 'scroll', () => {
+      controls.interrupt()
+      if (!raf && !route)
+        raf = requestAnimationFrame(paint)
     }, {
       passive: true,
     })
   }
-  listen(window, 'scroll', () => {
-    controls.interrupt()
-    if (!raf && !route)
-      raf = requestAnimationFrame(paint)
-  }, {
-    passive: true,
-  })
   listen(document, 'visibilitychange', paint)
   listen(motion, 'change', () => {
     stopEffects()
@@ -246,60 +250,62 @@ export function mountHarbor(root) {
       }
     })
   })
+  if (!status) {
   // 共用目录负责跳转，彩蛋仅响应悬停和焦点。
-  const visitor = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-  visitor.id = 'visiting'
-  visitor.setAttribute('viewBox', '-56 -60 112 85')
-  visitor.setAttribute('aria-hidden', 'true')
-  const cards = $('#cards')
-  function peek(e) {
-    if (motion.matches || e.pointerType === 'touch' || (e.type === 'focusin' && !e.target.matches(':focus-visible')))
-      return
-    const card = e.target.closest('article')
-    if (!card || visitor.parentElement === card)
-      return
-    visitor.getAnimations().forEach(a => a.cancel())
-    card.append(visitor)
-    const n = Array.prototype.indexOf.call(cards.children, card)
-    visitor.innerHTML = ['<use href="#bud" transform="translate(0 22) scale(.89)"/>', '<use href="#fish" transform="translate(0 -15) rotate(-16) scale(1.1)"/>', '<use href="#sparkle" transform="translate(0 -20) rotate(12) scale(.96)"/>'][(n + Number(root.classList.contains('night'))) % 3]
-    visitor.style.opacity = 1
-    visitor.animate([
-      {
-        opacity: 0,
-        transform: 'translateY(15px) scale(.56)',
-      },
-      {
-        opacity: 1,
-        transform: 'translateY(-4px) rotate(8deg)',
-        offset: 0.68,
-      },
-      {
-        opacity: 1,
-        transform: 'none',
-      },
-    ], {
-      duration: 330,
-      delay: 95,
-      easing: 'cubic-bezier(.22,.77,.24,1)',
-      fill: 'backwards',
-    })
+    const visitor = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    visitor.id = 'visiting'
+    visitor.setAttribute('viewBox', '-56 -60 112 85')
+    visitor.setAttribute('aria-hidden', 'true')
+    const cards = $('#cards')
+    function peek(e) {
+      if (motion.matches || e.pointerType === 'touch' || (e.type === 'focusin' && !e.target.matches(':focus-visible')))
+        return
+      const card = e.target.closest('article')
+      if (!card || visitor.parentElement === card)
+        return
+      visitor.getAnimations().forEach(a => a.cancel())
+      card.append(visitor)
+      const n = Array.prototype.indexOf.call(cards.children, card)
+      visitor.innerHTML = ['<use href="#bud" transform="translate(0 22) scale(.89)"/>', '<use href="#fish" transform="translate(0 -15) rotate(-16) scale(1.1)"/>', '<use href="#sparkle" transform="translate(0 -20) rotate(12) scale(.96)"/>'][(n + Number(root.classList.contains('night'))) % 3]
+      visitor.style.opacity = 1
+      visitor.animate([
+        {
+          opacity: 0,
+          transform: 'translateY(15px) scale(.56)',
+        },
+        {
+          opacity: 1,
+          transform: 'translateY(-4px) rotate(8deg)',
+          offset: 0.68,
+        },
+        {
+          opacity: 1,
+          transform: 'none',
+        },
+      ], {
+        duration: 330,
+        delay: 95,
+        easing: 'cubic-bezier(.22,.77,.24,1)',
+        fill: 'backwards',
+      })
+    }
+    function leave(e) {
+      const card = e.target.closest('article')
+      if (!card || card.contains(e.relatedTarget) || visitor.parentElement !== card)
+        return
+      visitor.getAnimations().forEach(a => a.cancel())
+      visitor.remove()
+    }
+    listen(cards, 'pointerover', peek)
+    listen(cards, 'pointerout', leave)
+    listen(cards, 'focusin', peek)
+    listen(cards, 'focusout', leave)
   }
-  function leave(e) {
-    const card = e.target.closest('article')
-    if (!card || card.contains(e.relatedTarget) || visitor.parentElement !== card)
-      return
-    visitor.getAnimations().forEach(a => a.cancel())
-    visitor.remove()
-  }
-  listen(cards, 'pointerover', peek)
-  listen(cards, 'pointerout', leave)
-  listen(cards, 'focusin', peek)
-  listen(cards, 'focusout', leave)
   render()
-  if (!motion.matches && !document.hidden && !scrollY)
+  if (!status && !motion.matches && !document.hidden && !scrollY)
     voyage = startVoyage(root, layers, W, scale)
   const observer = new ResizeObserver(render)
-  for (const el of [hero, header, intro]) observer.observe(el)
+  for (const el of [hero, header, intro].filter(Boolean)) observer.observe(el)
   return {
     destroy() {
       stopEffects()

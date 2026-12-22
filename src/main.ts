@@ -3,11 +3,15 @@ import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { handleHotUpdate, routes } from 'vue-router/auto-routes'
 import App from './App.vue'
+import { protectNavigation } from './navigation'
 import '~/styles/index.scss'
 
 const router = createRouter({
   history: createWebHistory(),
-  routes,
+  routes: [
+    ...routes,
+    { path: '/:pathMatch(.*)*', redirect: '/404' },
+  ],
 })
 
 if (import.meta.hot) {
@@ -18,7 +22,9 @@ router.beforeEach(() => {
   NProgress.start()
 })
 
-router.afterEach((_to, _from) => {
+protectNavigation(router)
+router.onError(() => NProgress.done())
+router.afterEach(() => {
   NProgress.done()
 })
 

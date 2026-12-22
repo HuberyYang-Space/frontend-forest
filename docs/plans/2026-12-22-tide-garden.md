@@ -2,11 +2,11 @@
 
 > 2026-12-22　P0～P5 本地验证和用户验收均已通过。
 
-**目标**　把[交互定稿](../designs/2026-12-22/tide-garden/tide.html)的入场、船位、开始按钮和完整海底移入现有首页，保留真实站点的交互、可访问性与按需加载。
+**目标**　把[交互定稿](../designs/2026-12-22/tide-garden/tide.html#home)的入场、船位、开始按钮和完整海底移入现有首页，保留真实站点的交互、可访问性与按需加载。
 
 **架构**　Vue 管结构与数据，现有 mountHarbor(root) 管场景、交互、滚动和清理。入场用 Web Animations 的独立位移、缩放和透明度，水面沿用分层 SVG，水下用 CSS 渐变及局部矢量插图。沿用 Vue 3、现有 TS/JS、Vite、pnpm、Node Test Runner、Playwright Core 和本机 Chrome。
 
-**依据**　dev 的 7acad98，前版 docs/plans/2026-12-22-coral-bay.md。定稿 HTML 的 SHA-256 为 c36cd611936517750c1ea7d80a80c363cf7a12fcecddd03978f66a7c37dde8fb。动效录屏供回看，正式对照以同视口的交互稿实际渲染为准。
+**依据**　dev 的 7acad98，前版 docs/plans/2026-12-22-coral-bay.md。原始定稿 HTML（37484b4 同路径）的 SHA-256 为 c36cd611936517750c1ea7d80a80c363cf7a12fcecddd03978f66a7c37dde8fb。动效录屏供回看，正式对照以同视口的交互稿实际渲染为准。
 
 ## 全局约束
 

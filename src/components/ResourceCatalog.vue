@@ -6,6 +6,9 @@ import CardList from './CardList.vue'
 import ForestDialog from './ForestDialog.vue'
 import ForestIcon from './ForestIcon.vue'
 
+import SceneNotice from './SceneNotice.vue'
+import SeaLoader from './SeaLoader.vue'
+
 const active = ref(0)
 const category = computed(() => categories[active.value])
 const { resources, status, errorMessage, retry } = useResourceCategory(
@@ -244,7 +247,11 @@ watch(
             <ForestIcon name="right" :size="17" />
           </button>
         </div>
-        <div class="fill" />
+        <div class="fill">
+          <div v-if="status === 'loading'" class="haul" :class="{ compact: list }">
+            <SeaLoader>正在加载资源…</SeaLoader>
+          </div>
+        </div>
         <button class="all" @click="chooser?.open()">
           <ForestIcon name="grid" :size="16" />全部分类
         </button>
@@ -258,14 +265,21 @@ watch(
       </div>
       <div class="content" :aria-busy="status === 'loading'">
         <div id="cards" ref="cards" :class="list ? 'rows' : 'tiles'">
-          <CardList v-if="status === 'ready'" :resources="shown" />
+          <CardList v-if="status === 'ready' && shown.length" :resources="shown" />
+          <div v-else-if="status === 'ready'" class="missing">
+            <SceneNotice art="chest" title="分类为空" description="换个分类，继续探索吧。">
+              <button class="action" @click="chooser?.open()">
+                全部分类
+              </button>
+            </SceneNotice>
+          </div>
           <template v-else-if="status === 'loading'">
-            <div v-for="n in 8" :key="n" class="skeleton" aria-hidden="true" />
+            <div v-for="n in 8" :key="n" class="skeleton" aria-hidden="true" :style="{ '--i': n - 1 }">
+              <div class="sq" /><div class="fakeName" /><div class="fakeBody" /><div class="fakeEnd" /><div class="fakeFoot" /><b />
+            </div>
           </template>
         </div>
-        <p v-if="status === 'loading'" class="loading" role="status">
-          正在加载{{ category.label }}…
-        </p>
+
         <div v-if="status === 'error'" class="problem" role="alert">
           {{ errorMessage }} <button @click="retry">
             重试
@@ -297,29 +311,171 @@ watch(
 .content {
   min-height: 100vh;
 }
-.skeleton {
-  height: 200px;
-  background: var(--surface);
-  border: var(--edge);
-  border-radius: var(--round);
-  opacity: 0.45;
-}
-.rows .skeleton {
-  height: 75px;
-}
-.loading,
 .problem {
   padding: 20px;
   background: var(--surface);
   border: var(--edge);
   border-radius: var(--round);
 }
-.loading {
-  animation: appear 0.2s 0.18s backwards;
+.skeleton {
+  --wash: #def6f8;
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--wash) 80%, transparent);
+  border: 2px solid #102d4b;
+  border-radius: 22px;
+  box-shadow: 0 4px 0 #102d4b;
+  padding: 20px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 54px 1fr;
+  gap: 16px;
 }
-@keyframes appear {
-  from {
-    opacity: 0;
+.skeleton:nth-child(4n + 1) {
+  --wash: #c2fae0;
+}
+.skeleton:nth-child(4n + 3) {
+  --wash: #ffe7d0;
+}
+.skeleton:nth-child(4n) {
+  --wash: #ddf6ff;
+}
+.skeleton div {
+  border-radius: 20px;
+  background: #fff9;
+  height: 12px;
+}
+.skeleton .sq {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+}
+.skeleton .fakeName {
+  height: 18px;
+  width: 61%;
+}
+.skeleton .fakeBody,
+.skeleton .fakeEnd {
+  grid-column: span 2;
+}
+.skeleton .fakeBody {
+  margin-top: 4px;
+}
+.skeleton .fakeEnd {
+  width: 68%;
+  margin-top: -4px;
+}
+.skeleton .fakeFoot {
+  height: 23px;
+  width: 82px;
+  margin-top: 8px;
+}
+.skeleton b {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(106deg, transparent 25%, #ffffff5e 49%, transparent 73%);
+  animation: flowThrough 2.5s ease-in-out calc(var(--i) * 0.09s - 1.3s) infinite;
+}
+.rows .skeleton {
+  display: flex;
+  padding: 13px 22px;
+  gap: 20px;
+}
+.rows .sq {
+  width: 44px;
+  height: 44px;
+}
+.rows .fakeName {
+  width: 17%;
+}
+.rows .fakeBody {
+  width: 40%;
+  margin: 0;
+}
+.rows .fakeFoot {
+  margin: 0 0 0 auto;
+}
+.rows .fakeEnd {
+  display: none;
+}
+@keyframes flowThrough {
+  0% {
+    transform: translateX(-100%);
+  }
+  75%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton {
+  min-height: 215px;
+}
+.rows .skeleton {
+  min-height: 76px;
+}
+
+.heading {
+  position: relative;
+}
+.haul {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  white-space: nowrap;
+}
+@media (min-width: 666px) {
+  .haul :deep(.shoalLoad) {
+    color: white;
+    min-height: 40px;
+    letter-spacing: 0.04em;
+    font-size: 17px;
+  }
+}
+@media (min-width: 666px) and (max-width: 815px) {
+  .haul {
+    left: 44%;
+  }
+  .haul :deep(.shoalLoad) {
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+@media (max-width: 665px) {
+  .rows .fakeFoot {
+    display: none;
+  }
+  .rows .fakeName {
+    width: 26%;
+  }
+  .rows .fakeBody {
+    flex: 1;
+  }
+
+  .haul {
+    top: calc(100% + 117px);
+    z-index: 2;
+  }
+  .haul.compact {
+    top: calc(100% + 56px);
+  }
+  .haul :deep(.shoalLoad) {
+    padding: 0 14px;
+    gap: 8px;
+    width: auto;
+    background: #fffef2;
+    border: 2px solid #102d4b;
+    border-radius: 50px;
+    min-height: 48px;
+    font-size: 14px;
+    box-shadow: 0 3px #102d4b;
+  }
+
+  .tiles .skeleton {
+    min-height: 168px;
   }
 }
 </style>

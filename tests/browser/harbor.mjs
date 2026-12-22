@@ -42,7 +42,7 @@ async function run() {
     page.on('console', (m) => {
       if (
         m.type() === 'error'
-        && !(m.text().includes('net::ERR_FAILED') && /\/assets\/MusicPlayer-.*\.js$/.test(m.location().url))
+        && !(m.text().includes('net::ERR_FAILED') && /\/assets\/(?:MusicPlayer|_forest-search)-.*\.js$/.test(m.location().url))
       ) {
         errors.push(m.text())
       }
@@ -95,7 +95,7 @@ async function run() {
       }
       if (url.origin !== origin)
         return route.abort()
-      const file = resolve(build, `.${path === '/'
+      const file = resolve(build, `.${route.request().resourceType() === 'document'
         ? '/index.html'
         : path}`)
       if (!file.startsWith(build + sep) || !existsSync(file))
@@ -427,6 +427,31 @@ async function run() {
     await page.waitForFunction(() => document.querySelector('#envelope').getAnimations().some(a => a.playState === 'running'))
     await page.close()
   }
+  async function navigationStates() {
+    const { page } = await open(1440, 900, false)
+    for (const url of ['/missing/nested', '/#/missing', '/404']) {
+      await page.goto(origin + url)
+      await page.getByText('哎呀，页面走丢了').waitFor()
+      assert.equal(page.url(), `${origin}/404`)
+      assert.equal(await page.locator('.night,#cards,#errorText p').count(), 0)
+    }
+    await page.locator('.brand').click()
+    await page.waitForSelector('#enter')
+    await page.goto(`${origin}/#/500`)
+    await page.waitForSelector('.night .digits .cog')
+    assert.equal(page.url(), `${origin}/500`)
+    await page.getByText('灯塔信号中断了').waitFor()
+    await page.locator('#orb').click()
+    await page.waitForSelector('.island:not(.night)')
+    await page.setViewportSize({ width: 844, height: 390 })
+    await page.locator('.search').click()
+    await page.waitForSelector('dialog[open] input:focus')
+    await page.keyboard.press('Escape')
+    await page.getByText('重新尝试').click()
+    await page.waitForSelector('#enter')
+    assert.equal(page.url(), `${origin}/`)
+    await page.close()
+  }
   async function remount() {
     const { page } = await open(390, 844, false)
     await page.locator('#orb').tap()
@@ -437,8 +462,11 @@ async function run() {
       history.pushState({}, '', '/missing')
       window.dispatchEvent(new PopStateEvent('popstate'))
     })
-    await page.waitForSelector('.btn-go-home')
-    await page.locator('.btn-go-home').click()
+    await page.getByText('哎呀，页面走丢了').waitFor()
+    assert.equal(page.url(), `${origin}/404`)
+    assert.equal(await page.locator('#errorText p, #cards').count(), 0)
+    await page.getByRole('button', { name: '返回首页', exact: true }).click()
+    await page.waitForSelector('#enter')
     await page.waitForSelector('#orb')
     await page.keyboard.press('/')
     await page.waitForSelector('dialog[open] input:focus')
@@ -456,8 +484,44 @@ async function run() {
     await page.waitForSelector('#visiting')
     await page.close()
   }
-  async function slowCategory() {
-    const { page } = await open(1440, 900, false)
+  async function catalogStates(width, height) {
+    const { page } = await open(width, height, true)
+    await page.locator('#enter').click()
+    await page.route('**/assets/components-*.js', route => route.fulfill({ contentType: 'text/javascript', body: 'export default []' }))
+    await page.locator('.paging button').last().click()
+    await page.getByText('分类为空', { exact: true }).waitFor()
+    await page.getByText('换个分类，继续探索吧。').waitFor()
+    await page.locator('#cards button').click()
+    await page.route('**/images/resource-icons/**', route => route.fulfill({ contentType: 'image/png', body: 'invalid' }))
+    await page.locator('.allcats button').nth(2).click()
+    await page.waitForSelector('.logo .fallback')
+    const gate = Promise.withResolvers()
+    await page.route('**/assets/_forest-search-*.js', async (route) => {
+      await gate.promise
+      await route.abort()
+    }, { times: 1 })
+    await page.keyboard.press('/')
+    await page.getByText('正在加载搜索索引…').waitFor()
+    const input = page.locator('#query input')
+    await input.fill('珊瑚岛')
+    gate.resolve()
+    await page.getByText('搜索索引加载失败').waitFor()
+    assert.equal(await page.locator('.hits .settle > div').count(), 0)
+    await page.locator('.providers button').nth(1).click()
+    await page.locator('.providers button').first().click()
+    await page.locator('.hits button').press('Enter')
+    await page.getByText('暂无相关资源').waitFor()
+    assert.equal(await page.locator('#query input:focus').count(), 1, '重试后能继续输入')
+    assert(await page.locator('.hits .vignette g[transform]').evaluateAll(nodes => nodes.length > 0 && nodes.every(n => getComputedStyle(n).transform !== 'none')), '减弱动画仍保留插画定位')
+    await page.getByText('换个关键词或使用搜索引擎').waitFor()
+    await page.getByText('清空关键词').click()
+    await page.waitForSelector('#query input:focus')
+    assert.equal(await input.inputValue(), '')
+    await page.waitForSelector('.hits a')
+    await page.close()
+  }
+  async function slowCategory(width, height, reduce) {
+    const { page } = await open(width, height, reduce)
     const gate = Promise.withResolvers()
     await page.route('**/assets/components-*.js', async (route) => {
       await gate.promise
@@ -469,6 +533,12 @@ async function run() {
     assert.equal(await page.locator('#cards a').count(), 0)
     const visible = await page.locator('.skeleton').first().evaluate(el => Number(getComputedStyle(el).opacity))
     assert(visible > 0, '分类切换首帧应有可见占位')
+    await page.getByText('正在加载资源…').waitFor()
+    assert.equal(await page.locator('.trio svg').count(), 3)
+    const box = await page.locator('.haul').boundingBox()
+    assert(Math.abs(box.x + box.width / 2 - width / 2) < 2, '加载反馈应水平居中')
+    await page.locator('.views button').last().click()
+    await page.waitForSelector('.rows .skeleton')
     gate.resolve()
     await page.waitForSelector('.content[aria-busy="false"] article')
     await page.close()
@@ -598,7 +668,22 @@ async function run() {
     ])
     if (collapsed)
       await page.keyboard.press('Escape')
-    await page.locator('.search').click()
+    const search = page.getByRole('button', { name: '搜索资源或网页' })
+    assert.equal(await search.textContent(), '')
+    assert.equal(await search.locator('svg').count(), 1)
+    const [find, sound] = await page.locator('header .search, header .sound').evaluateAll(nodes => nodes.map((el) => {
+      const style = getComputedStyle(el)
+      return [
+        style.width,
+        style.height,
+        style.borderRadius,
+        style.boxShadow,
+      ]
+    }))
+    assert.deepEqual(find, sound)
+    assert.equal(find[0], find[1])
+    assert.equal(await search.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)')
+    await search.click()
     const input = page.getByRole('textbox', { name: '关键词' })
     await page.waitForSelector('.hits a')
     await page.waitForFunction(() => [
@@ -661,21 +746,49 @@ async function run() {
   }
   async function recoverPlayer() {
     const { page } = await open(390, 844, true)
-    await page.route('**/assets/MusicPlayer-*.js', route => route.abort())
+    const bundle = Promise.withResolvers()
+    await page.route('**/assets/MusicPlayer-*.js', async (route) => {
+      await bundle.promise
+      await route.abort()
+    }, { times: 1 })
     await page.locator('.sound').click()
+    await page.locator('.radio .shoalLoad').filter({ hasText: '正在加载播放器…' }).waitFor()
+    bundle.resolve()
+    await page.getByText('播放器加载失败', { exact: true }).waitFor()
     const retry = page.getByRole('button', { name: '重新加载' })
     await retry.waitFor()
-    await page.unroute('**/assets/MusicPlayer-*.js')
+    const tracks = Promise.withResolvers()
+    await page.route('**/public/v1/music/tracks?*', async (route) => {
+      await tracks.promise
+      await route.fulfill({ json: {} })
+    }, { times: 1 })
+    await retry.press('Enter')
+    await page.locator('.radio .shoalLoad').filter({ hasText: '正在加载歌单…' }).waitFor()
+    assert.equal(await page.locator('.radio .modalHead button:focus').count(), 1, '加载歌单时焦点仍在弹窗内')
+    tracks.resolve()
+    await page.getByText('歌单加载失败', { exact: true }).waitFor()
     await page.route('**/*.flac', route => route.fulfill({ contentType: 'audio/wav', body: 'bad' }), {
       times: 1,
     })
-    await retry.click()
-    await page.locator('.retry').click()
+    await retry.press('Enter')
+    await page.getByText('当前歌曲播放失败').waitFor()
+    assert.equal(await page.locator('.radio .modalHead button:focus').count(), 1, '重试歌单时焦点仍在弹窗内')
+    assert.equal(await page.locator('.lyric').count(), 0)
+    await page.getByRole('button', { name: '重试', exact: true }).click()
     await page.waitForSelector('.track.on')
     // 等待 APlayer 默认的两秒跳曲定时器，确认恢复后不会误切歌。
     await page.waitForTimeout(2300)
     assert.equal(await page.locator('.playlist button').first().getAttribute('aria-current'), 'true')
     await page.close()
+
+    const { page: failed } = await open(1440, 900, true)
+    await failed.route('**/*.flac', route => route.fulfill({ contentType: 'audio/wav', body: 'invalid' }), { times: 1 })
+    await failed.locator('.sound').click()
+    await failed.locator('[role=alert] button').click()
+    await failed.waitForSelector('.track.on')
+    assert.equal(await failed.locator('.playlist button').nth(1).getAttribute('aria-current'), 'true')
+    assert.equal(await failed.locator('.radio [role=alert]').count(), 0)
+    await failed.close()
 
     const { page: slow } = await open(390, 844, true)
     const gate = Promise.withResolvers()
@@ -704,13 +817,16 @@ async function run() {
     await seabed()
     await landing()
     await playScene()
+    await navigationStates()
     await remount()
-    await slowCategory()
+    await slowCategory(390, 844, true)
+    await slowCategory(1440, 900, false)
     for (const [width, height] of [
       [1440, 900],
       [390, 844],
     ]) {
       const { page, requests } = await open(width, height, true)
+      await catalogStates(width, height)
       await voyage(page)
       await catalog(page, requests)
       console.log(width, '目录、布局与图标通过')
