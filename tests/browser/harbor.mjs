@@ -285,6 +285,34 @@ async function run() {
     await orb.press('Space')
     assert.equal(await page.locator('#eyelids').getAttribute('d'), start)
   }
+  async function rainbow() {
+    const { page } = await open(1512, 781, true)
+    for (const [width, height] of [
+      [1512, 781],
+      [1440, 900],
+      [1024, 768],
+      [2560, 1080],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.waitForFunction(w => Math.abs(document.querySelector('.vista').viewBox.baseVal.width - w) < 0.1, width * 900 / height)
+      await page.locator('#raincloud').click()
+      await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#arc')).opacity) > 0.6)
+      const arc = await page.locator('#arc').evaluate(el => el.getBoundingClientRect().toJSON())
+      assert(Math.abs(arc.height / arc.width - 141.5 / 360) < 0.002, '保持彩虹弧度')
+      assert(arc.x >= 3 && arc.x + arc.width < width, '彩虹两端不裁切')
+      if (width === 2560) {
+        assert(arc.height < height * 0.27, '宽屏限制拱高')
+      }
+      else {
+        const share = width < height
+          ? 0.5
+          : 1 / 3
+        assert(Math.abs(arc.width / width - share) < 0.01, `彩虹宽度 ${width} / ${arc.width}`)
+      }
+    }
+    await page.close()
+  }
   async function playScene() {
     const { page } = await open(1440, 900, false)
     const hasMotion = selector => page.locator(selector).evaluate(el => el.getAnimations().some(a => a.constructor.name === 'Animation'))
@@ -363,6 +391,27 @@ async function run() {
       assert.equal(await page.locator('#visiting').count(), 0)
     }
 
+    await page.close()
+  }
+  async function diveAlignment() {
+    const { page } = await open(1512, 781, false)
+    // Chrome 默认也能到达目标，单看落点无法检出 Safari 的视差锚定回退。
+    assert.equal(await page.locator('#scene').evaluate(el => getComputedStyle(el).overflowAnchor), 'none')
+    const gap = () => page.evaluate(() => document.querySelector('main').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom)
+    await page.locator('#enter').click()
+    await page.waitForTimeout(1500)
+    const early = await gap()
+    await page.waitForTimeout(300)
+    assert(Math.abs(await gap()) <= 1, '下潜停稳时对齐页头')
+    await page.setViewportSize({ width: 1512, height: 810 })
+    await page.waitForTimeout(200)
+    const resized = await gap()
+    assert(Math.abs(early) <= 1 && Math.abs(resized) <= 1, `下潜 1.5s 后偏差 ${early}px，调整高度后偏差 ${resized}px`)
+    await page.evaluate(() => scrollBy(0, 127))
+    await page.waitForFunction(() => scrollY > 840)
+    await page.setViewportSize({ width: 1512, height: 824 })
+    await page.waitForTimeout(200)
+    assert(await gap() < -100, '离开落点后调整高度不拉回')
     await page.close()
   }
   async function moving() {
@@ -816,6 +865,8 @@ async function run() {
     await waterline()
     await seabed()
     await landing()
+    await rainbow()
+    await diveAlignment()
     await playScene()
     await navigationStates()
     await remount()

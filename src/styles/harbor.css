@@ -1131,6 +1131,8 @@ div.island #hero {
   position: absolute;
   inset: 0 0 auto;
   overflow: hidden;
+  /* 视差图层持续移动，不能让浏览器跟随它修正滚动位置。 */
+  overflow-anchor: none;
 }
 #scene svg {
   display: block;

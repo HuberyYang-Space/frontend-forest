@@ -14,6 +14,7 @@ export function mountHarbor(root, status) {
   })
   const hero = $('#hero')
   const header = $('header')
+  const main = $('main')
   const intro = $('.intro')
   const scene = $('#scene')
   const title = $('#sign')
@@ -26,6 +27,7 @@ export function mountHarbor(root, status) {
   let height = 0
   let depth = 0
   let distance = 0
+  let landed = false
   let anchor
   let scale
   let controls
@@ -77,13 +79,24 @@ export function mountHarbor(root, status) {
       ], 2800)
     }
   }
+  function measureLanding() {
+    const y = scrollY
+    const gap = main.getBoundingClientRect().top - header.getBoundingClientRect().bottom
+    // 拖动滚动条或焦点跳转离开落点后，不再随窗口大小校准。
+    if (landed && Math.abs(y - distance) > 1)
+      landed = false
+    distance = y + gap
+    if (landed && Math.abs(gap) > 1)
+      scrollTo(0, distance)
+  }
   function render() {
     const h = hero.offsetHeight
     const width = hero.clientWidth
     const extra = intro?.offsetHeight ?? 0
     if (!width || !h)
       return
-    distance = h - header.offsetHeight
+    if (route || landed)
+      measureLanding()
     if (W === width * 900 / h && height === h && depth === extra)
       return
     height = h
@@ -164,9 +177,13 @@ export function mountHarbor(root, status) {
   function stop() {
     cancelAnimationFrame(route)
     route = 0
+    landed = false
   }
   function go(down) {
     stop()
+    if (down)
+      measureLanding()
+    const duration = down ? 1350 : 1650
     const from = scrollY
     let expected = from
     const start = performance.now()
@@ -180,13 +197,17 @@ export function mountHarbor(root, status) {
       const to = down ? distance : 0
       const f = motion.matches
         ? 1
-        : Math.max(0, Math.min(1, (now - start) / 1650))
+        : Math.max(0, Math.min(1, (now - start) / duration))
       expected = from + (to - from) * (1 - Math.cos(f * Math.PI)) / 2
       scrollTo(0, expected)
       paint()
-      if (f < 1)
+      if (f < 1) {
         route = requestAnimationFrame(frame)
-      else route = 0
+      }
+      else {
+        route = 0
+        landed = down
+      }
     }
     if (motion.matches)
       frame(start)

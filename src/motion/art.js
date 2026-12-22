@@ -133,12 +133,15 @@ export function coralScene(W, depth, nightMode, status) {
     '#6dbfff',
     '#c7a3ff',
   ].map((c, i) => p(`M-180 15Q0 ${-268 + 13 * i} 180 15`, 'none', `stroke="${c}" stroke-width="7" pathLength="1"`)).join('')}</g>`
-  a += layer(350, -75, trail)
-  a += layer(220, -45, g(m
-    ? W * 0.263
-    : W * 0.143, m ? 537 : 489, m
+  // 原弧跨度 360，横屏取约三分之一屏宽，超宽屏限制拱高，避免碰到云朵。
+  const arcScale = m
     ? W / 720
-    : k * 1.13, arc))
+    : Math.min(W / 1080, 1.65)
+  const arcX = m
+    ? W * 0.263
+    : Math.max(W * 0.143, 180 * arcScale + W * 0.014)
+  a += layer(350, -75, trail)
+  a += layer(220, -45, g(arcX, m ? 537 : 489, arcScale, arc))
   function ridge(pts, fill, trees, rough = 0) {
     const edge = []
     const inc = W / 205
