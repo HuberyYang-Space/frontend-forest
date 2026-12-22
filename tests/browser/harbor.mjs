@@ -146,6 +146,11 @@ async function run() {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.waitForFunction(() => document.querySelector('.vista').viewBox.baseVal.width === 1440)
     assert.equal(await active(), 0)
+    await checkHomePreload(page, requests)
+    await page.close()
+  }
+
+  async function checkHomePreload(page, requests) {
     // 阻止入口脚本执行，排除路由自身插入的动态链接。
     const unblock = Promise.withResolvers()
     await page.route('**/assets/index-*.css', async (route) => {
@@ -171,7 +176,6 @@ async function run() {
         assert.equal(requests.filter(path => path === asset).length, 1)
       }
     }
-    await page.close()
   }
 
   async function waterline() {
@@ -238,7 +242,10 @@ async function run() {
   }
 
   async function shoreline() {
-    for (const scale of [1, 2]) {
+    for (const [scale, nextScale] of [
+      [1, 2],
+      [2, 1],
+    ]) {
       const { page } = await open(1512, 816, false, scale)
       await page.waitForSelector('.reef')
       await page.evaluate(() => scrollTo(0, innerHeight))
@@ -260,10 +267,10 @@ async function run() {
       await session.send('Emulation.setDeviceMetricsOverride', {
         width: 1511,
         height: 816,
-        deviceScaleFactor: 3 - scale,
+        deviceScaleFactor: nextScale,
         mobile: false,
       })
-      await page.waitForFunction(outer => !!document.querySelector('.shoal svg').getAnimations().length === outer, scale === 1)
+      await page.waitForFunction(outer => !!document.querySelector('.shoal svg').getAnimations().length === outer, nextScale === 2)
       assert(await clock() >= before - 20, '跨屏切换不应重置鱼群动画')
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.waitForFunction(() => !document.querySelector('.reef').getAnimations({ subtree: true }).length)
