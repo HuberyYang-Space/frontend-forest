@@ -15,6 +15,38 @@ export default defineConfig(({ mode }) => {
       VueRouter({ dts: 'src/route-map.d.ts', caseSensitive: false }),
       vue(),
       {
+        name: 'forest-entry',
+        apply: 'build',
+        transformIndexHtml(_, { bundle }) {
+          // 先取回首页和共用场景，仍由路由按原顺序执行，保持入口样式轻量。
+          const files = Object.values(bundle ?? {}).flatMap((chunk) => {
+            if (chunk.type !== 'chunk' || chunk.isEntry || !chunk.moduleIds.some(id => id.endsWith('/src/pages/index.vue') || id.endsWith('/src/components/HarborShell.vue')))
+              return []
+            return [
+              chunk.fileName,
+              ...chunk.viteMetadata?.importedCss ?? [],
+            ]
+          })
+          return [
+            {
+              tag: 'script',
+              // 放在阻塞渲染的入口样式之前，避免预加载也被它阻塞。
+              injectTo: 'head-prepend',
+              children: `if(location.pathname==='/' && (!location.hash || location.hash==='#/')){
+              for(const file of ${JSON.stringify(files)}){
+                const link=document.createElement('link'), css=file.endsWith('.css')
+                link.rel=css?'preload':'modulepreload'
+                link.as=css?'style':'script'
+                link.crossOrigin=''
+                link.href='/'+file
+                document.head.append(link)
+              }
+            }`,
+            },
+          ]
+        },
+      },
+      {
         name: 'forest-search',
         resolveId(id) {
           if (id === 'virtual:forest-search')

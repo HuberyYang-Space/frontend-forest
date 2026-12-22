@@ -10,6 +10,8 @@ export function useResourceCategory(
   const resources = shallowRef<readonly Resource[]>([])
   const status = ref<'loading' | 'ready' | 'error'>('loading')
   const errorMessage = ref('')
+  // 分类随构建发布，只保留成功加载的模块引用，往返切换无需重建骨架。
+  const loaded = new Map<ResourceCategoryId, readonly Resource[]>()
   let requestId = 0
   let disposed = false
 
@@ -18,13 +20,21 @@ export function useResourceCategory(
       return
 
     const currentRequest = ++requestId
+    const id = activeId.value
+    const cached = loaded.get(id)
+    errorMessage.value = ''
+    if (cached) {
+      resources.value = cached
+      status.value = 'ready'
+      return
+    }
     resources.value = []
     status.value = 'loading'
-    errorMessage.value = ''
 
     try {
-      const result = await loadCategory(activeId.value)
+      const result = await loadCategory(id)
       if (currentRequest === requestId && !disposed) {
+        loaded.set(id, result)
         resources.value = result
         status.value = 'ready'
       }

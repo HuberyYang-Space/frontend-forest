@@ -28,10 +28,11 @@ async function run() {
     data.writeUInt32LE(data.length - 44, 40)
     return data
   }
-  async function open(width, height, reduce) {
+  async function open(width, height, reduce, deviceScaleFactor = 1) {
     const touch = width < 580
     const page = await browser.newPage({
       viewport: { width, height },
+      deviceScaleFactor,
       hasTouch: touch,
       isMobile: touch,
       reducedMotion: reduce ? 'reduce' : 'no-preference',
@@ -107,7 +108,7 @@ async function run() {
     return { page, requests }
   }
   async function entrance() {
-    const { page } = await open(1512, 781, false)
+    const { page, requests } = await open(1512, 781, false)
     const boat = page.locator('#move')
     const active = () => boat.evaluate(el => el.getAnimations().length)
     assert.equal(await active(), 1, '根路径应播放入场')
@@ -145,6 +146,31 @@ async function run() {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.waitForFunction(() => document.querySelector('.vista').viewBox.baseVal.width === 1440)
     assert.equal(await active(), 0)
+    // 阻止入口脚本执行，排除路由自身插入的动态链接。
+    const unblock = Promise.withResolvers()
+    await page.route('**/assets/index-*.css', async (route) => {
+      await unblock.promise
+      await route.fallback()
+    }, { times: 1 })
+    await page.route('**/assets/index-*.js', route => route.fulfill({ contentType: 'text/javascript', body: '' }), { times: 1 })
+    requests.length = 0
+    const reload = page.reload()
+    try {
+      await page.waitForRequest('**/assets/pages-*.js', { timeout: 2500 })
+    }
+    finally {
+      unblock.resolve()
+      await reload
+    }
+    assert.equal(await page.locator('.vista').count(), 0)
+    const early = await page.locator('link[rel="modulepreload"], link[rel="preload"]').evaluateAll(links => links.map(link => new URL(link.href).pathname))
+    for (const name of ['pages', 'HarborShell']) {
+      for (const ext of ['css', 'js']) {
+        const asset = early.find(path => path.startsWith(`/assets/${name}-`) && path.endsWith(`.${ext}`))
+        assert(asset, `首页应提前请求${name} 的 ${ext}`)
+        assert.equal(requests.filter(path => path === asset).length, 1)
+      }
+    }
     await page.close()
   }
 
@@ -207,6 +233,40 @@ async function run() {
       }
       await page.locator('.return').click()
       assert.equal(await page.evaluate(() => scrollY), 0)
+      await page.close()
+    }
+  }
+
+  async function shoreline() {
+    for (const scale of [1, 2]) {
+      const { page } = await open(1512, 816, false, scale)
+      await page.waitForSelector('.reef')
+      await page.evaluate(() => scrollTo(0, innerHeight))
+      await page.waitForFunction(() => document.querySelectorAll('.shore.in-view, .shoal.in-view').length === 3)
+      const motions = await page.locator('.reef').evaluate(el =>
+        el.getAnimations({ subtree: true })
+          .filter(a => a.playState === 'running' && a.effect.target.closest('.shore, .shoal'))
+          .map(a => [a.effect.target.nodeName, a.effect.getTiming().delay]),
+      )
+      assert.equal(motions.length, 7, '鱼群、两组气泡和四簇海草只运行一套动画')
+      assert.equal(motions.filter(([tag]) => tag === 'svg').length, scale === 2
+        ? 7
+        : 0)
+      assert.equal(motions.filter(([, delay]) => delay === -1000).length, 1, '左右气泡错开一秒')
+      const clock = () => page.locator('.shoal').evaluate(el => el.getAnimations({ subtree: true })[0].currentTime)
+      await page.waitForFunction(() => document.querySelector('.shoal').getAnimations({ subtree: true })[0].currentTime > 350)
+      const before = await clock()
+      const session = await page.context().newCDPSession(page)
+      await session.send('Emulation.setDeviceMetricsOverride', {
+        width: 1511,
+        height: 816,
+        deviceScaleFactor: 3 - scale,
+        mobile: false,
+      })
+      await page.waitForFunction(outer => !!document.querySelector('.shoal svg').getAnimations().length === outer, scale === 1)
+      assert(await clock() >= before - 20, '跨屏切换不应重置鱼群动画')
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.waitForFunction(() => !document.querySelector('.reef').getAnimations({ subtree: true }).length)
       await page.close()
     }
   }
@@ -397,6 +457,7 @@ async function run() {
     const { page } = await open(1512, 781, false)
     // Chrome 默认也能到达目标，单看落点无法检出 Safari 的视差锚定回退。
     assert.equal(await page.locator('#scene').evaluate(el => getComputedStyle(el).overflowAnchor), 'none')
+    assert.equal(await page.locator('#sign').evaluate(el => getComputedStyle(el).overflowAnchor), 'none', '回顶时视差标题不参与滚动锚定')
     const gap = () => page.evaluate(() => document.querySelector('main').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom)
     await page.locator('#enter').click()
     await page.waitForTimeout(1500)
@@ -496,9 +557,11 @@ async function run() {
     await page.close()
   }
   async function navigationStates() {
-    const { page } = await open(1440, 900, false)
+    const { page, requests } = await open(1440, 900, false)
     for (const url of ['/missing/nested', '/#/missing', '/404']) {
+      requests.length = 0
       await page.goto(origin + url)
+      assert(!requests.some(path => path.startsWith('/assets/pages-')), '异常页不应下载首页分包')
       await page.getByText('哎呀，页面走丢了').waitFor()
       assert.equal(page.url(), `${origin}/404`)
       assert.equal(await page.locator('.night,#cards,#errorText p').count(), 0)
@@ -823,14 +886,17 @@ async function run() {
   async function recoverPlayer() {
     const { page } = await open(390, 844, true)
     const bundle = Promise.withResolvers()
-    await page.route('**/assets/MusicPlayer-*.js', async (route) => {
+    // 预加载失败后浏览器可能再次请求同一模块，保持断网直到错误提示出现。
+    const playerBundle = '**/assets/MusicPlayer-*.js'
+    await page.route(playerBundle, async (route) => {
       await bundle.promise
       await route.abort()
-    }, { times: 1 })
+    })
     await page.locator('.sound').click()
     await page.locator('.radio .shoalLoad').filter({ hasText: '正在加载播放器…' }).waitFor()
     bundle.resolve()
     await page.getByText('播放器加载失败', { exact: true }).waitFor()
+    await page.unroute(playerBundle)
     const retry = page.getByRole('button', { name: '重新加载' })
     await retry.waitFor()
     const tracks = Promise.withResolvers()
@@ -887,6 +953,7 @@ async function run() {
     await slow.close()
   }
   try {
+    await shoreline()
     await interruptions()
     await entrance()
     await waterline()

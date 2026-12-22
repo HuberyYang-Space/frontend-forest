@@ -1250,6 +1250,8 @@ div.island #hero {
   }
 }
 #sign {
+  /* 回顶时标题随视差下移量变化，避免 Safari 把标题重新选为滚动锚点。 */
+  overflow-anchor: none;
   position: absolute;
   top: 15.5%;
   width: 100%;

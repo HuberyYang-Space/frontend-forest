@@ -71,6 +71,20 @@ test('选择变化立即清空旧卡片，加载完成后展示新分类', async
   assert.deepEqual(state.resources.value, component)
 })
 
+test('返回已加载分类时立即复用结果，忽略尚未完成的其他分类', async (t) => {
+  const { requests, activeId, state } = await setup(t)
+  requests[0].resolve(framework)
+  await settle()
+  activeId.value = 'components'
+  activeId.value = 'frameworks'
+  assert.equal(state.status.value, 'ready')
+  assert.equal(state.resources.value, framework)
+  requests[1].resolve(component)
+  await settle()
+  assert.equal(state.resources.value, framework)
+  assert.equal(requests.length, 2)
+})
+
 test('b 先成功后 A 才成功，仍保留 B 的完整数据', async (t) => {
   const { requests, activeId, state } = await setup(t)
   activeId.value = 'components'

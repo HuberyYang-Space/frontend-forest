@@ -1,10 +1,26 @@
 <script setup lang="ts">
 const reef = useTemplateRef<HTMLElement>('reef')
 let observer: IntersectionObserver
+const dense = matchMedia('(min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2)')
+
+// 跨屏或缩放更换动画宿主时，接续每组动景自己的进度。
+function moveLayers() {
+  const parts = Array.from(reef.value!.querySelectorAll('.shoal > svg.swim, .shore > svg.kelp, .shore > svg.drift'))
+  const times = parts.map(part => part.getAnimations({ subtree: true })[0]?.currentTime)
+  reef.value!.classList.toggle('layered', dense.matches)
+  parts.forEach((part, index) => {
+    const next = part.getAnimations({ subtree: true })[0]
+    if (next && times[index] != null)
+      next.currentTime = times[index]
+  })
+}
+
 function visibility() {
   reef.value?.classList.toggle('paused', document.hidden)
 }
 onMounted(() => {
+  reef.value!.classList.toggle('layered', dense.matches)
+  dense.addEventListener('change', moveLayers)
   visibility()
   document.addEventListener('visibilitychange', visibility)
   // 只在插画滚入视口时播放局部动画，长列表无需逐帧计算可见性。
@@ -19,8 +35,15 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', visibility)
+  dense.removeEventListener('change', moveLayers)
   observer.disconnect()
 })
+
+// t-grass 局部包围盒底边在 y=11.787。投影到岸边视口，保持倾斜时的摆动轴。
+function grassPivot(x: number, y: number, angle: number, scale: number) {
+  const bottom = y + 11.787 * scale / Math.cos(angle * Math.PI / 180)
+  return { '--tilt': `${angle}deg`, 'transformOrigin': `${x / 260 * 100}% ${bottom / 440 * 100}%` }
+}
 
 function bubble(seed: number, i: number) {
   return `translate(${Math.sin(i * 3.65 + seed) * 14} ${-24 * i}) scale(${0.22 + (i * 7 + seed) % 5 * 0.146})`
@@ -175,7 +198,7 @@ function bubble(seed: number, i: number) {
     </div>
     <div class="marineDust" />
     <div class="shoal">
-      <svg viewBox="0 0 254 108">
+      <svg class="swim" viewBox="0 0 254 108">
         <g class="swim" style="color:var(--shoal,#ffc452)">
           <use href="#t-fish" transform="translate(42 55) rotate(-6) scale(0.67)" />
           <use href="#t-fish" transform="translate(90 27) rotate(-6) scale(0.47)" />
@@ -191,22 +214,34 @@ function bubble(seed: number, i: number) {
       <svg viewBox="0 0 260 440">
         <path d="M-2 136Q42 159 52 230L101 270Q131 281 148 319Q90 318 58 351L-2 390Z" fill="#157991" />
         <path d="M0 177L54 242L46 340L0 398Z" fill="#135a7f" />
+      </svg>
+      <svg class="drift" viewBox="0 0 260 440" :style="{ animationDelay: `${-side}s` }">
         <g :transform="side ? 'translate(109 179) scale(.87)' : 'translate(74 179) scale(.87)'">
           <g class="drift" :style="{ animationDelay: `${-side}s` }">
             <use v-for="(_, i) in 7" :key="i" href="#t-bubble" :transform="bubble(side, i)" />
           </g>
         </g>
+      </svg>
+      <svg viewBox="0 0 260 440">
         <use href="#t-sparkle" :transform="side ? 'translate(71 94) scale(.55)' : 'translate(134 94) scale(.55)'" />
+      </svg>
+      <svg class="kelp" viewBox="0 0 260 440" :style="grassPivot(8, 252, 11, side ? 0.8 : 0.92)">
         <g :transform="side ? 'translate(8 252) rotate(11) scale(.8)' : 'translate(8 252) rotate(11) scale(.92)'">
           <use class="kelp" href="#t-grass" />
         </g>
+      </svg>
+      <svg viewBox="0 0 260 440">
         <use href="#t-fan" :transform="side ? 'translate(46 242) rotate(7) scale(.74)' : 'translate(19 242) rotate(-6) scale(.53)'" />
         <use href="#t-stone" transform="translate(60 282) rotate(-4) scale(1.3)" />
         <use href="#t-stone" transform="translate(-12 292) scale(1.4)" />
         <use href="#t-tube" transform="translate(37 315) rotate(6) scale(.8)" />
+      </svg>
+      <svg class="kelp" viewBox="0 0 260 440" :style="grassPivot(2, 352, 22, 0.61)">
         <g transform="translate(2 352) rotate(22) scale(.61)">
           <use class="kelp" href="#t-grass" />
         </g>
+      </svg>
+      <svg viewBox="0 0 260 440">
         <path d="M-3 310Q21 306 41 342L14 372L-3 409Z" fill="#104979" />
         <use href="#t-stone" transform="translate(1 338) scale(.65)" />
         <g class="nightGlow">
@@ -434,23 +469,54 @@ function bubble(seed: number, i: number) {
   transform-box: fill-box;
   animation: weave 4.8s ease-in-out infinite alternate;
 }
-@keyframes drifter {
+/* 岸边动景由独立 SVG 运动，静态礁石不用随内部图形逐帧重绘。 */
+.reef .shore > svg + svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transform-box: border-box;
+}
+/* 普通屏逐帧绘制矢量细节，避免小尺寸图案随整层平移而变糊。 */
+.reef:not(.layered) :is(.shoal, .shore) > svg:is(.swim, .drift, .kelp),
+.reef.layered :is(.shoal, .shore) svg :is(.swim, .drift, .kelp) {
+  animation-name: none;
+}
+.reef.layered .shore svg.drift {
+  --ux: calc(87% / 260);
+  --uy: calc(87% / 440);
+}
+.reef.layered .shoal svg.swim {
+  --ux: calc(100% / 254);
+  --uy: calc(100% / 108);
+}
+.reef.layered .shore svg.kelp {
+  animation-name: shoreWeave;
+}
+@keyframes shoreWeave {
   from {
-    transform: translate(-2px, 6px);
+    transform: rotate(var(--tilt)) skewX(-2deg) rotate(calc(-1 * var(--tilt)));
   }
   to {
-    transform: translate(3px, -13px);
+    transform: rotate(var(--tilt)) skewX(3deg) rotate(calc(-1 * var(--tilt)));
+  }
+}
+@keyframes drifter {
+  from {
+    transform: translate(calc(-2 * var(--ux, 1px)), calc(6 * var(--uy, 1px)));
+  }
+  to {
+    transform: translate(calc(3 * var(--ux, 1px)), calc(-13 * var(--uy, 1px)));
   }
 }
 @keyframes swimming {
   0% {
-    transform: translate(-10px, 3px);
+    transform: translate(calc(-10 * var(--ux, 1px)), calc(3 * var(--uy, 1px)));
   }
   50% {
-    transform: translate(15px, -6px);
+    transform: translate(calc(15 * var(--ux, 1px)), calc(-6 * var(--uy, 1px)));
   }
   100% {
-    transform: translate(39px, 2px);
+    transform: translate(calc(39 * var(--ux, 1px)), calc(2 * var(--uy, 1px)));
   }
 }
 @keyframes weave {
