@@ -1,21 +1,15 @@
 import type { Resource } from './src/data/resource-types.ts'
 import path from 'node:path'
-import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import AutoImport from 'unplugin-auto-import/vite'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import VueRouter from 'vue-router/vite'
 import { resourceCategories } from './src/data/resource-categories.ts'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  const {
-    VITE_APP_BASE_API: proxyPath,
-    VITE_APP_REQUEST_API: proxyTarget,
-    VITE_APP_TRUE_API: proxyPrefix,
-  } = loadEnv(mode, process.cwd())
   return defineConfig({
     plugins: [
       VueRouter({ dts: 'src/route-map.d.ts', caseSensitive: false }),
@@ -62,25 +56,21 @@ export default defineConfig(({ mode }) => {
         '~': path.resolve(import.meta.dirname, './src'),
       },
     },
+    // 播放器按需加载，提前预构建依赖，避免开发时首次打开触发整页刷新。
+    optimizeDeps: {
+      include: ['aplayer', 'axios'],
+    },
     // 服务设置
     server: {
       host: '0.0.0.0',
       port: 5173,
       open: false,
-      proxy:
-        proxyPath && proxyTarget && proxyPrefix !== undefined
-          ? {
-              '/public/v1/music/': {
-                target: 'https://forest.huberyyang.site',
-                changeOrigin: true,
-              },
-              [proxyPath]: {
-                target: proxyTarget,
-                changeOrigin: true,
-                rewrite: pathStr => pathStr.replace(proxyPath, proxyPrefix),
-              },
-            }
-          : undefined,
+      proxy: {
+        '/public/v1/music/': {
+          target: 'https://forest.huberyyang.site',
+          changeOrigin: true,
+        },
+      },
     },
     // build配置
     build: {

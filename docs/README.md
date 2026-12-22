@@ -10,9 +10,15 @@
 
 首次打开[音乐播放器](../src/components/MusicPlayer.vue)时，[歌单适配器](../src/services/playlist.ts)请求同源 `GET /public/v1/music/tracks?page=1&pageSize=100`。生产由 Nginx 转给 `qiniu-service`，只取已发布曲目。浏览器直接从 `www.huberyyang.site` 加载音频、封面和歌词。首屏不请求曲库，关闭面板后再打开复用播放器。缺词时显示 ♪，后页加载失败时保留已取得的曲目。
 
-本地 `pnpm dev` 通过 [Vite](../vite.config.ts) 代理到森林正式站的公开曲库，需要联网，无需启动旧服务。当前开发代理仍由三项 `VITE_APP_*` 变量共同启用。旧 `/api` 配置与公开代理共用该条件，清理旧配置时需同步解耦。
+本地运行 `pnpm dev` 即可使用公开曲库，无需配置环境变量或启动后端。[Vite](../vite.config.ts) 只代理 `/public/v1/music/` 到 `https://forest.huberyyang.site`，保留路径和查询参数。歌单需要联网。若歌单正常但音频加载失败，先检查浏览器直连 CDN 的响应，见[本机播放限制](TODO.md#ff-11-核验本机开发时的媒体来源限制)。
 
 **回退边界**　旧 `music-preview-node` 与森林旧代理已退役，`/api/getFileList` 返回 410。原回退副本已清理。恢复前端时从 `68289bf` 或后续验证兼容的提交重新构建，保留公开路由、回环上游及发布清单。恢复后按下方流程复验。不要切回旧代理或使用空清单。
+
+### 2026-12-22 开发代理解耦
+
+- 在 `f19961e` 的隔离副本中去掉环境文件后，原开发服务器对歌单请求返回 200 和首页 HTML。移除旧代理、路径重写及环境读取后，空环境和注入旧变量两种情况下均只有公开曲库代理。用 `GET /public/v1/music/tracks?page=1&pageSize=100` 核对，均返回 JSON，37 首与正式站逐项一致。旧路径在本地以 `Accept: application/json` 请求返回 404。
+- Vite 冷启动时首次打开播放器会因补做依赖优化而重载页面，取消歌单请求。将 APlayer 和 Axios 加入预构建后，独立无头 Chrome 在桌面、模拟窄屏空缓存及桌面已有缓存下，均只请求一次文档。首屏无歌单或媒体请求，打开后只查一次歌单。使用真实歌单和本地媒体夹具验证播放、歌词、封面和切歌通过。
+- `pnpm test` 18/18、`pnpm lint`、`CHOKIDAR_USEPOLLING=true pnpm build --outDir <临时目录>/dist`、`pnpm test:browser <临时目录>/dist` 均通过。新增[代理回归](../tests/playlist.test.mjs)可检出公开代理缺失、旧代理残留、目标错误和来源改写关闭。清理前后 453 个生产文件的相对路径及 SHA-256 逐项一致。
 
 ### 2026-12-22 旧服务退役后复验
 

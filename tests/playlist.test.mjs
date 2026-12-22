@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import axios from 'axios'
+import { loadConfigFromFile } from 'vite'
 import { fetchPlaylist } from '../src/services/playlist.ts'
 
 const url = 'https://www.huberyyang.site'
@@ -14,6 +15,16 @@ function track(i) {
     lyricsUrl: `${url}/lrcs/${i}.lrc`,
   }
 }
+
+test('开发服务器独立代理公开曲库，不再转发旧 API', async () => {
+  const { config } = await loadConfigFromFile({ command: 'serve', mode: 'development' })
+  const proxy = config.server.proxy
+  assert.deepEqual(proxy?.['/public/v1/music/'], {
+    target: 'https://forest.huberyyang.site',
+    changeOrigin: true,
+  })
+  assert.equal(proxy['/api'], undefined)
+})
 
 test('只按页请求已发布曲目，首曲和特殊字符地址不变', async (t) => {
   const signal = new AbortController().signal
