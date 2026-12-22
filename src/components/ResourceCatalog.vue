@@ -6,7 +6,6 @@ import CardList from './CardList.vue'
 import ForestDialog from './ForestDialog.vue'
 import ForestIcon from './ForestIcon.vue'
 
-const emit = defineEmits<{ change: [] }>()
 const active = ref(0)
 const category = computed(() => categories[active.value])
 const { resources, status, errorMessage, retry } = useResourceCategory(
@@ -45,7 +44,67 @@ const rail = useTemplateRef<HTMLElement>('rail')
 const cards = useTemplateRef<HTMLElement>('cards')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const effects = new Set<Animation>()
+const paging = useTemplateRef<HTMLElement>('paging')
+const stopped = ref<'first' | 'last'>()
+const atEnd = ref(false)
+const firstCategory = computed(() => active.value === 0)
+const lastCategory = computed(() => active.value === categories.length - 1)
+let endTimer: number | undefined
+let lastBounce = -Infinity
+const rebounds: Animation[] = []
+function updateFade() {
+  const bar = rail.value
+  atEnd.value = !!bar && bar.scrollWidth - bar.scrollLeft - bar.clientWidth < 3
+}
+function clearEnd() {
+  clearTimeout(endTimer)
+  stopped.value = undefined
+  lastBounce = -Infinity
+  for (const a of rebounds) a.cancel()
+  rebounds.length = 0
+}
+function feedback(dir: -1 | 1) {
+  const bar = rail.value
+  const button = paging.value?.children[dir < 0
+    ? 0
+    : 1]
+  if (!bar?.parentElement || !button)
+    return
+  clearTimeout(endTimer)
+  stopped.value = dir < 0
+    ? 'first'
+    : 'last'
+  endTimer = window.setTimeout(clearEnd, 1460)
+  const now = performance.now()
+  if (motion.matches || now - lastBounce < 430)
+    return
+  lastBounce = now
+  for (const a of rebounds) a.cancel()
+  rebounds.length = 0
+  const bounce = (el: Element, frames: Keyframe[], duration: number) => el.animate(frames, { duration, easing: 'cubic-bezier(.22,.65,.28,1)' })
+  rebounds.push(
+    bounce(button, [
+      { translate: '0px', scale: 1 },
+      { translate: `${dir * 3}px`, scale: 0.9, offset: 0.21 },
+      { translate: `${-dir * 1.5}px`, scale: 1.03, offset: 0.57 },
+      { translate: '0px', scale: 1 },
+    ], 445),
+    bounce(bar.parentElement, [
+      { translate: '0px' },
+      { translate: `${dir * 5}px`, offset: 0.24 },
+      { translate: `${-dir * 1.4}px`, offset: 0.61 },
+      { translate: '0px' },
+    ], 480),
+    bounce(bar, [
+      { translate: '0px' },
+      { translate: `${dir * 4}px`, offset: 0.3 },
+      { translate: `${-dir * 1.5}px`, offset: 0.67 },
+      { translate: '0px' },
+    ], 510),
+  )
+}
 function stop() {
+  clearEnd()
   for (const animation of effects) animation.cancel()
   effects.clear()
 }
@@ -54,14 +113,29 @@ function animate(el: Element, frames: Keyframe[], options: KeyframeAnimationOpti
   effects.add(animation)
   animation.onfinish = animation.oncancel = () => effects.delete(animation)
 }
-onMounted(() => motion.addEventListener('change', stop))
+function resize() {
+  clearEnd()
+  updateFade()
+}
+onMounted(() => {
+  motion.addEventListener('change', stop)
+  window.addEventListener('resize', resize)
+  updateFade()
+})
 onBeforeUnmount(() => {
   stop()
+  window.removeEventListener('resize', resize)
   motion.removeEventListener('change', stop)
 })
-function select(index: number, focus = false) {
+function select(next: number, focus = false) {
+  if (next < 0 || next >= categories.length) {
+    feedback(next < 0
+      ? -1
+      : 1)
+    return
+  }
   chooser.value?.close()
-  const next = (index + categories.length) % categories.length
+  clearEnd()
   const bar = rail.value
   const item = bar?.children[next] as HTMLElement | undefined
   if (!item || !bar)
@@ -87,7 +161,6 @@ function select(index: number, focus = false) {
       { duration: 300, easing: 'ease-out' },
     )
   }
-  emit('change')
 }
 function navigate(event: KeyboardEvent) {
   const keys: Record<string, number> = {
@@ -100,7 +173,10 @@ function navigate(event: KeyboardEvent) {
   if (!delta)
     return
   event.preventDefault()
-  select(Number((event.target as HTMLElement).dataset.i) + delta, true)
+  const index = (event.target as HTMLElement).dataset.i
+  const next = Number(index ?? active.value) + delta
+  if (!event.repeat || (next >= 0 && next < categories.length))
+    select(next, index !== undefined)
 }
 function reload() {
   location.reload()
@@ -144,8 +220,8 @@ watch(
 
 <template>
   <div class="wrap layout">
-    <aside aria-label="资源分类">
-      <div ref="rail" class="rail" @keydown="navigate">
+    <aside aria-label="资源分类" :data-stop="stopped" :class="{ 'rail-end': atEnd || lastCategory }">
+      <div ref="rail" class="rail" @scroll.passive="updateFade" @keydown="navigate">
         <button
           v-for="(item, i) in categories"
           :key="item.id"
@@ -160,15 +236,11 @@ watch(
     </aside>
     <section class="results" :aria-label="category.label">
       <div class="heading">
-        <button class="choose" aria-label="选择分类" @click="chooser?.open()">
-          <b>{{ category.label }}</b><ForestIcon name="down" :size="19" />
-        </button>
-        <span class="total">{{ category.count }}</span>
-        <div class="paging">
-          <button aria-label="上一分类" @click="select(active - 1)">
+        <div ref="paging" class="paging" role="group" aria-label="切换分类" @keydown="navigate">
+          <button aria-label="上一分类" :aria-disabled="firstCategory" :aria-description="firstCategory ? '已是第一个分类' : undefined" :class="{ 'at-stop': stopped === 'first' }" @click="select(active - 1)">
             <ForestIcon name="left" :size="17" />
           </button>
-          <button aria-label="下一分类" @click="select(active + 1)">
+          <button aria-label="下一分类" :aria-disabled="lastCategory" :aria-description="lastCategory ? '已是最后一个分类' : undefined" :class="{ 'at-stop': stopped === 'last' }" @click="select(active + 1)">
             <ForestIcon name="right" :size="17" />
           </button>
         </div>
@@ -176,7 +248,7 @@ watch(
         <button class="all" @click="chooser?.open()">
           <ForestIcon name="grid" :size="16" />全部分类
         </button>
-        <div class="views">
+        <div class="views" role="group" aria-label="资源视图" :style="{ '--pos': Number(list) }">
           <button aria-label="卡片视图" :aria-pressed="!list" @click="list = false">
             <ForestIcon name="grid" :size="17" />
           </button><button aria-label="列表视图" :aria-pressed="list" @click="list = true">
@@ -188,7 +260,7 @@ watch(
         <div id="cards" ref="cards" :class="list ? 'rows' : 'tiles'">
           <CardList v-if="status === 'ready'" :resources="shown" />
           <template v-else-if="status === 'loading'">
-            <div v-for="n in 4" :key="n" class="skeleton" aria-hidden="true" />
+            <div v-for="n in 8" :key="n" class="skeleton" aria-hidden="true" />
           </template>
         </div>
         <p v-if="status === 'loading'" class="loading" role="status">
@@ -227,9 +299,10 @@ watch(
 }
 .skeleton {
   height: 200px;
-  background: #ffffff50;
+  background: var(--surface);
+  border: var(--edge);
   border-radius: var(--round);
-  animation: appear 0.2s 0.18s backwards;
+  opacity: 0.45;
 }
 .rows .skeleton {
   height: 75px;
@@ -243,12 +316,6 @@ watch(
 }
 .loading {
   animation: appear 0.2s 0.18s backwards;
-}
-.problem button {
-  padding: 6px 12px;
-  border: var(--edge);
-  background: var(--accent);
-  border-radius: 16px;
 }
 @keyframes appear {
   from {

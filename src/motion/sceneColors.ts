@@ -2,8 +2,14 @@
 function transitions(scene: Element) {
   return scene.getAnimations({ subtree: true }).filter((a): a is CSSTransition => 'transitionProperty' in a)
 }
+interface TransitionState {
+  property: string
+  first: string
+  time: number
+  duration: number
+}
 export function replaceScene(scene: HTMLElement, svg: string) {
-  const colors = new Map<string, { property: string, first: string, time: number }>()
+  const colors = new Map<string, TransitionState>()
   for (const animation of transitions(scene)) {
     const effect = animation.effect as KeyframeEffect
     const el = effect.target
@@ -11,15 +17,17 @@ export function replaceScene(scene: HTMLElement, svg: string) {
       continue
     const property = animation.transitionProperty
     let selector = ''
-    if (property === 'fill' || property === 'stop-color') {
+    if (property === 'fill' || property === 'stroke' || property === 'stop-color') {
       const value = el.getAttribute(property)
       if (value)
         selector = `${el.localName}[${property}="${value}"]`
     }
-    else if (property === 'opacity' && el.matches('.beam,.light')) {
-      selector = el.matches('.beam')
-        ? '.beam'
-        : '.light'
+    else if (property === 'opacity' && el.matches('.lit,.dim,.mist')) {
+      selector = el.matches('.lit')
+        ? '.lit'
+        : el.matches('.dim')
+          ? '.dim'
+          : '.mist'
     }
     if (!selector || colors.has(selector))
       continue
@@ -32,13 +40,14 @@ export function replaceScene(scene: HTMLElement, svg: string) {
         property,
         first,
         time: Number(animation.currentTime),
+        duration: Number(effect.getComputedTiming().duration),
       })
     }
   }
   scene.innerHTML = svg
   if (!colors.size)
     return
-  const restore = new Map<SVGElement, { property: string, time: number }>()
+  const restore = new Map<SVGElement, TransitionState>()
   for (const [selector, entry] of colors) {
     for (const node of scene.querySelectorAll<SVGElement>(selector)) {
       node.style.setProperty(entry.property, entry.first)
@@ -51,7 +60,10 @@ export function replaceScene(scene: HTMLElement, svg: string) {
   for (const animation of transitions(scene)) {
     const node = (animation.effect as KeyframeEffect).target as SVGElement
     const entry = restore.get(node)
-    if (entry)
+    if (entry) {
+      // CSS 在中途折返时会缩短过渡时长，仅恢复时间戳会让亮度回跳。
+      animation.effect?.updateTiming({ duration: entry.duration })
       animation.currentTime = entry.time
+    }
   }
 }

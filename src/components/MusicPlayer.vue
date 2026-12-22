@@ -143,7 +143,7 @@ defineExpose({ scrollActive })
   <p v-if="loading" role="status">
     正在加载歌单…
   </p>
-  <div v-else-if="!tracks.length" role="alert">
+  <div v-else-if="!tracks.length" class="problem" role="alert">
     歌单暂时无法加载。<button class="retry" @click="load">
       重试加载歌单
     </button>
@@ -155,10 +155,10 @@ defineExpose({ scrollActive })
         <ForestIcon v-else name="sound" :size="28" />
       </div>
       <div class="song-name">
-        <b>{{ track.name }}</b>
+        <strong>{{ track.name }}</strong>
         <p>{{ track.artist }}</p>
       </div>
-      <button @click="player?.toggle()">
+      <button id="play" @click="player?.toggle()">
         {{ playing ? '暂停' : '播放' }}
       </button>
     </div>
@@ -170,11 +170,13 @@ defineExpose({ scrollActive })
         :max="duration || 1"
         step="0.1"
         :value="elapsed"
+        :aria-valuetext="`${format(elapsed)} / ${format(duration)}`"
+        :style="{ '--played': `${duration ? Math.min(100, elapsed / duration * 100) : 0}%` }"
         :disabled="!duration"
         @input="seek"
       ><span>{{ format(duration) }}</span>
     </div>
-    <div v-if="error" role="alert">
+    <div v-if="error" class="problem" role="alert">
       {{ error }}<button class="retry" @click="retryAudio">
         重试
       </button>
@@ -183,114 +185,15 @@ defineExpose({ scrollActive })
       {{ lyric || '♪' }}
     </div>
     <div class="playlist-head">
-      <strong>歌单</strong><button @click="select(index - 1)">
-        上一首
-      </button><button @click="select(index + 1)">
-        下一首
+      <strong>歌单</strong>
+      <button v-for="(label, i) in ['上一首', '下一首']" :key="label" :aria-label="label" @click="select(index + (i ? 1 : -1))">
+        <svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path :d="i ? 'M20 5h-2.6v14H20zM16 12 5 4v16Z' : 'M4 5h2.6v14H4zM8 12 19 4v16Z'" /></svg>
       </button>
     </div>
     <div ref="playlist" class="playlist">
       <button v-for="(song, i) in tracks" :key="song.url" :aria-current="i === index" @click="select(i)">
-        <span>{{ String(i + 1).padStart(2, '0') }}</span><span :title="song.name">{{ song.name }}</span><small>{{ song.artist }}</small>
+        <span>{{ String(i + 1).padStart(2, '0') }}</span><b :title="song.name">{{ song.name }}</b><small>{{ song.artist }}</small>
       </button>
     </div>
   </template>
 </template>
-
-<style scoped>
-.island .track button,
-.retry {
-  font-weight: 700;
-  border: var(--edge);
-  box-shadow: 0 2px;
-  background: var(--accent);
-  padding: 6px 14px;
-  flex: none;
-  border-radius: 25px;
-}
-.song-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.record {
-  overflow: hidden;
-  border: var(--edge);
-  flex: none;
-}
-.record img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.seek,
-.playlist-head {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin: 18px 0;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-.island .seek input {
-  accent-color: #158e88;
-  padding: 0;
-  cursor: pointer;
-}
-.island .seek input:focus-visible {
-  outline: 2px solid #158e88 !important;
-}
-.lyric {
-  background: #ebfaf6;
-  border-radius: 14px;
-  color: #126963;
-  padding: 13px;
-  text-align: center;
-  font-size: 14px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-.playlist-head strong {
-  margin-right: auto;
-  font-size: 17px;
-}
-.playlist {
-  position: relative;
-  max-height: 220px;
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-@media (max-height: 720px) {
-  .playlist {
-    max-height: 132px;
-  }
-}
-.playlist button {
-  width: 100%;
-  display: flex;
-  justify-content: flex-start;
-  min-height: 44px;
-  padding: 0 10px;
-  gap: 12px;
-  font-size: 14px;
-  border-radius: 12px;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-.playlist button span:nth-child(2) {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.playlist button:hover {
-  background: var(--tint);
-}
-.playlist [aria-current='true'] {
-  background: #ffefab;
-}
-.playlist small {
-  margin-left: auto;
-  color: var(--sub);
-  flex: none;
-}
-</style>

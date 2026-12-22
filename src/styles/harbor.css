@@ -166,10 +166,6 @@ div:where(.island) {
   border-radius: 40px;
   box-shadow: 0 8px 32px #001a2850;
 }
-:where(.island) #rocks,
-:where(.island) #water {
-  z-index: 2;
-}
 .island #enter {
   border: var(--edge);
   box-shadow: var(--shadow);
@@ -188,56 +184,16 @@ div:where(.island) {
 :where(.island) .intro > div {
   z-index: 1;
 }
-:where(.island) .intro p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-:where(.island) .intro i {
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  border-radius: 100%;
-  background: currentColor;
-  opacity: 0.7;
-}
-:where(.island) .eyebrow,
-:where(.island) .cathead small,
 :where(.island) .cat small,
 :where(.island) .num {
   font-family: 'SFMono-Regular', Menlo, monospace;
 }
-:where(.island) .eyebrow {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.23em;
-  font-weight: 600;
-}
-:where(.island) .eyebrow:before {
-  content: '';
-  width: 27px;
-  height: 1px;
-  background: currentColor;
-}
-:where(.island) .cathead,
 :where(.island) .cat {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   gap: 13px;
 }
-:where(.island) .cathead {
-  height: 52px;
-  font-weight: 600;
-  color: var(--sub);
-  font-size: 13px;
-  padding-inline: 14px;
-  margin-bottom: 14px;
-}
-:where(.island) .cathead small,
 :where(.island) .cat small {
   margin-left: auto;
   font-size: 12px;
@@ -266,7 +222,6 @@ div:where(.island) {
 :where(.island) .paging,
 :where(.island) .fill,
 :where(.island) .all,
-:where(.island) .choose,
 :where(.island) .langs {
   display: flex;
   align-items: center;
@@ -278,22 +233,6 @@ div:where(.island) {
 }
 :where(.island) .fill {
   flex: 1;
-}
-:where(.island) .choose {
-  font-size: 25px;
-  letter-spacing: 0.01em;
-  gap: 9px;
-}
-:where(.island) .choose svg {
-  color: var(--sub);
-}
-:where(.island) .total {
-  background: var(--tint);
-  padding: 4px 9px;
-  font-size: 13px;
-  border-radius: 7px;
-  font-weight: 600;
-  color: var(--sub);
 }
 :where(.island) .views {
   background: var(--surface);
@@ -360,6 +299,7 @@ div:where(.island) {
   transition: transform 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.45);
 }
 :where(.island) .logo img {
+  color-scheme: light;
   width: 32px;
   height: 32px;
   object-fit: contain;
@@ -476,29 +416,6 @@ div:where(.island) {
 .island .intro > div {
   padding-left: 4%;
 }
-.island .intro:before,
-.island .intro:after {
-  content: '';
-  position: absolute;
-  background: white;
-  border-radius: 90px;
-  width: 160px;
-  height: 43px;
-  opacity: 0.7;
-  left: -9%;
-  top: 60%;
-  box-shadow:
-    33px -27px 0 -4px white,
-    67px -9px 0 white,
-    452px -106px 0 -4px white,
-    480px -87px 0 0 white,
-    600px 25px 0 white;
-}
-.island .intro:after {
-  left: 91%;
-  transform: scale(1.2);
-  top: 43%;
-}
 .island h1 {
   font-size: clamp(43px, 4.5vw, 80px);
   font-weight: 1000;
@@ -517,15 +434,6 @@ div:where(.island) {
   display: inline-block;
   transform: rotate(12deg);
 }
-.island .intro p {
-  font-weight: 700;
-  gap: 8px;
-  margin: 26px 0 0 6px;
-  font-size: 16px;
-}
-.island .intro i {
-  margin-inline: 9px;
-}
 .island aside {
   display: flex;
   position: relative;
@@ -537,9 +445,6 @@ div:where(.island) {
   border-radius: 20px;
   padding: 11px 13px;
   box-shadow: var(--shadow);
-}
-.island .cathead {
-  display: none;
 }
 .island .rail {
   display: flex;
@@ -577,11 +482,6 @@ div:where(.island) {
 .island .heading {
   margin: 29px 0 14px;
   gap: 10px;
-}
-.island .total {
-  color: var(--ink);
-  background: #d9dcff;
-  border-radius: 20px;
 }
 .island .all {
   display: flex;
@@ -684,12 +584,16 @@ div:where(.island) {
   padding: 0;
   overscroll-behavior: contain;
 }
-:where(.island) dialog.music {
-  border: 2px solid var(--ink);
-  box-shadow: 0 5px #172849;
-}
-:where(.island) .music .modalHead {
-  font-size: 18px;
+.island dialog.fallback[open] {
+  display: block;
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 0 0 100vmax #010a1b80;
 }
 :where(.island) dialog[open] {
   animation: slide 0.22s cubic-bezier(0.2, 0.8, 0.24, 1);
@@ -817,39 +721,6 @@ body:has(.island dialog[open]) {
   height: 60px;
   display: grid;
   place-items: center;
-  animation: rotate 6s linear infinite paused;
-}
-:where(.island) .on .record {
-  animation-play-state: running;
-}
-@keyframes rotate {
-  to {
-    transform: rotate(360deg);
-  }
-}
-:where(.island) .line {
-  height: 4px;
-  background: var(--rule);
-  margin: 20px 0;
-}
-:where(.island) .line i {
-  height: 100%;
-  width: 100%;
-  display: block;
-  transform-origin: left;
-  background: var(--accent);
-  animation: progress 45s linear infinite paused;
-}
-:where(.island) .on + .line i {
-  animation-play-state: running;
-}
-@keyframes progress {
-  from {
-    transform: scaleX(0.21);
-  }
-  to {
-    transform: scaleX(1);
-  }
 }
 @media (hover: hover) {
   :where(.island) nav a:hover,
@@ -924,8 +795,7 @@ body:has(.island dialog[open]) {
   }
 }
 @media (max-width: 860px) {
-  :where(.island) nav,
-  :where(.island) .cathead {
+  :where(.island) nav {
     display: none;
   }
   :where(.island) .menu,
@@ -982,30 +852,11 @@ body:has(.island dialog[open]) {
     padding: 0;
     box-shadow: none;
   }
-  :where(.island) .eyebrow {
-    font-size: 8px;
-    gap: 6px;
-  }
-  :where(.island) .eyebrow:before {
-    width: 14px;
-  }
-  .island .intro p {
-    font-size: 12px;
-    gap: 7px;
-  }
   :where(.island) .heading,
   .island .heading {
     height: 42px;
     margin: 15px 0;
     gap: 8px;
-  }
-  :where(.island) .choose {
-    font-size: 21px;
-    gap: 3px;
-  }
-  :where(.island) .total {
-    font-size: 12px;
-    padding: 3px 6px;
   }
   :where(.island) .all,
   .island .all {
@@ -1049,23 +900,6 @@ body:has(.island dialog[open]) {
   .island h1 {
     font-size: 7.4vw;
     text-shadow: 0 3px 0 var(--ink);
-  }
-  .island .intro p {
-    font-size: 11px;
-    margin: 15px 0 0;
-    gap: 4px;
-  }
-  .island .intro p svg {
-    display: none;
-  }
-  .island .intro i {
-    margin: 0 3px;
-  }
-  .island .intro:before,
-  .island .intro:after {
-    transform: scale(0.46);
-    left: -20%;
-    top: 65%;
   }
   .island aside {
     padding: 6px;
@@ -1118,7 +952,6 @@ body:has(.island dialog[open]) {
 }
 @media (max-width: 365px) {
   :where(.island) .all svg,
-  :where(.island) .choose svg,
   :where(.island) .allcats .cat small {
     display: none;
   }
@@ -1138,29 +971,7 @@ body:has(.island dialog[open]) {
 :where(.island) h3 a:active {
   transform: none;
 }
-.island .logo:has([src*='astro-c490cc']) {
-  background: #282b51;
-  border-radius: 12px;
-}
-@keyframes drift {
-  from {
-    opacity: 0.12;
-    transform: translate(-7px, 15px);
-  }
-  to {
-    opacity: 0.95;
-    transform: translate(7px, -11px);
-  }
-}
-@keyframes float {
-  to {
-    transform: translateY(-7px);
-  }
-}
 @media (max-width: 620px) {
-  :where(.island) .choose {
-    white-space: nowrap;
-  }
   :where(.island) .all {
     white-space: nowrap;
   }
@@ -1175,8 +986,7 @@ body:has(.island dialog[open]) {
   }
 }
 @media (max-width: 420px) {
-  :where(.island) .heading .all svg,
-  :where(.island) .heading .total {
+  :where(.island) .heading .all svg {
     display: none;
   }
   :where(.island) .heading .fill {
@@ -1185,921 +995,12 @@ body:has(.island dialog[open]) {
   :where(.island) .heading .all {
     font-size: 12px;
   }
-  :where(.island) .heading .choose {
-    font-size: 19px;
-  }
   :where(.island) .heading .views button {
     width: 30px;
   }
   .island .heading .all {
     padding: 0 8px;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  :where(.island) *:not(.vista *),
-  :where(.island) *:after,
-  :where(.island) *:before {
-    transition: none !important;
-    animation: none !important;
-    transform: none !important;
-  }
-  :where(.island) #enter {
-    translate: none !important;
-  }
-}
-
-div:where(.island).island {
-  --bar: 70px;
-  --paper: #b9efff;
-  --sub: #414969;
-  --night: #24264e;
-  background: var(--paper);
-  overflow-x: clip;
-}
-div:where(.island).island header {
-  z-index: 18;
-  border-bottom: 3px solid var(--ink);
-}
-div:where(.island) #hero {
-  height: calc(100svh - var(--bar));
-  display: block;
-  background: none;
-  overflow: visible;
-  color: var(--ink);
-  isolation: auto;
-}
-:where(.island) .journey {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 200%;
-  pointer-events: none;
-  overflow: hidden;
-}
-:where(.island) .vista {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-:where(.island) .journey:after {
-  content: '';
-  position: absolute;
-  inset: 85% 0 0;
-  background: linear-gradient(transparent, var(--paper));
-}
-:where(.island) .wordmark {
-  position: absolute;
-  top: 15%;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  text-align: center;
-}
-.island .wordmark h1 {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: min(9.3vw, 16svh);
-  line-height: 1.22;
-  letter-spacing: 0;
-  transform: rotate(-4deg);
-  font-weight: 1000;
-  -webkit-text-stroke: 0;
-  text-shadow: none;
-  isolation: isolate;
-}
-.island .wordmark h1 span {
-  font: inherit;
-  color: white;
-  transform: rotate(-5deg);
-  letter-spacing: 0.018em;
-  margin: 0;
-  -webkit-text-stroke: 0.105em var(--ink);
-  paint-order: stroke fill;
-  text-shadow:
-    0 0.075em 0 var(--ink),
-    0 0.03em 0 var(--ink);
-  -webkit-font-smoothing: antialiased;
-}
-.island .wordmark h1 span:nth-child(2) {
-  transform: rotate(4deg) translateY(-0.035em);
-}
-.island .wordmark h1 span:nth-child(3) {
-  transform: rotate(-3deg) translateY(0.01em);
-  color: #ffe559;
-}
-.island .wordmark h1 span:nth-child(4) {
-  transform: rotate(6deg);
-  color: #ffe559;
-}
-:where(.island) .wordmark h1:after,
-:where(.island) .wordmark h1:before {
-  content: '';
-  position: absolute;
-  width: 0.42em;
-  height: 0.5em;
-  right: -0.42em;
-  top: 0;
-  background: center/contain no-repeat
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 52'%3E%3Cpath d='M22 3Q25 22 41 26Q25 30 22 49Q18 30 3 26Q18 22 22 3Z' fill='%23ffe559' stroke='%2324264e' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-:where(.island) .wordmark h1:before {
-  left: -0.48em;
-  top: 0.58em;
-  width: 0.34em;
-  transform: rotate(-15deg);
-}
-:where(.island) .wordmark p {
-  font-size: clamp(16px, min(1.63vw, 2.7svh), 30px);
-  letter-spacing: 0.26em;
-  font-weight: 800;
-  margin: 4.8svh 0 3.9svh;
-  text-shadow: 0 2px 0 #fff7;
-}
-.island .wordmark #enter {
-  position: static;
-  padding: 0 2em;
-  height: clamp(48px, 6.6svh, 72px);
-  display: flex;
-  gap: 14px;
-  font-size: clamp(16px, 1.42vw, 25px);
-  background: #ffda3d;
-  box-shadow:
-    0 6px 0 var(--ink),
-    inset 0 4px #ffef91;
-  border: 3px solid var(--ink);
-  font-weight: 800;
-  transition:
-    transform 0.24s,
-    box-shadow 0.24s;
-}
-:where(.island) #enter svg {
-  animation: nudge 1.6s ease-in-out infinite;
-}
-@keyframes nudge {
-  50% {
-    translate: 0 3px;
-  }
-}
-@media (hover: hover) {
-  .island .wordmark #enter:hover {
-    transform: translateY(-4px);
-    box-shadow:
-      0 10px 0 var(--ink),
-      inset 0 4px #fff59a;
-  }
-}
-.island .wordmark #enter:active {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 var(--ink);
-}
-div:where(.island).island .land {
-  background: none;
-  overflow: visible;
-}
-div:where(.island).island .intro {
-  height: clamp(175px, 26svh, 360px);
-  padding: 0 0 24px;
-}
-div:where(.island).island .intro h1 {
-  font-size: clamp(36px, min(4vw, 6svh), 74px);
-}
-div:where(.island).island .intro:before,
-div:where(.island).island .intro:after {
-  display: none;
-}
-div:where(.island).island .intro > div {
-  padding-left: 5%;
-}
-div:where(.island).island .intro p {
-  margin-top: 18px;
-}
-div:where(.island).island main {
-  position: relative;
-}
-div:where(.island).island .layout {
-  position: relative;
-}
-div:where(.island).island .heading {
-  position: relative;
-}
-div:where(.island).island .heading .total {
-  background: #fffae9;
-}
-:where(.island) .drifter {
-  animation: bob var(--time) infinite alternate ease-in-out;
-}
-@keyframes bob {
-  to {
-    transform: translateY(var(--lift));
-  }
-}
-@media (max-aspect-ratio: 1/1) {
-  .island .wordmark h1 {
-    font-size: min(15.4vw, 11svh);
-  }
-  div:where(.island).island .wordmark {
-    top: 14%;
-  }
-  div:where(.island).island .intro > div {
-    padding-left: 1%;
-  }
-  div:where(.island).island .intro h1 {
-    font-size: 6vw;
-  }
-  div:where(.island).island .intro {
-    height: calc(23svh + 12px);
-  }
-  div:where(.island).island .intro p {
-    margin-top: 14px;
-  }
-  :where(.island) .wordmark p {
-    margin: 3.5svh 0 3.1svh;
-  }
-}
-@media (max-width: 620px) {
-  div:where(.island).island {
-    --bar: 58px;
-  }
-  div:where(.island).island .intro h1 {
-    font-size: 6.8vw;
-  }
-}
-@media (max-height: 600px) and (orientation: landscape) {
-  div:where(.island).island {
-    --bar: 50px;
-  }
-  div:where(.island).island .wordmark {
-    top: 7%;
-  }
-  .island .wordmark h1 {
-    font-size: 13svh;
-  }
-  :where(.island) .wordmark p {
-    font-size: 13px;
-    margin: 3.1svh 0 2svh;
-  }
-  div:where(.island).island .wordmark #enter {
-    height: 36px;
-    font-size: 13px;
-  }
-  div:where(.island).island .intro {
-    height: 138px;
-  }
-  div:where(.island).island .intro h1 {
-    font-size: 30px;
-  }
-  div:where(.island).island .intro p {
-    margin-top: 8px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  :where(.island) .vista *,
-  :where(.island) .drifter {
-    animation: none !important;
-  }
-}
-
-@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 13/10) {
-  .island .wordmark h1 {
-    font-size: 9vw;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :where(.island) .vista [data-move]:not([data-move='0,0']) {
-    will-change: transform;
-  }
-}
-
-div:where(.island).island {
-  --sky1: #68cfff;
-  --sky2: #9ee7ff;
-  --sky3: #fff5c8;
-  --peak: #77cccf;
-  --hill: #46b4b1;
-  --grass: #23bb85;
-  --lime: #a5ed69;
-  --sea1: #52e5e9;
-  --sea2: #1496c9;
-  --wave: #1bbdd6;
-  --deep1: #27cce6;
-  --deep2: #8be2f9;
-  --deep3: #c9f5ff;
-  --paper: #c6f3ff;
-  --glow: #fff89c;
-  --sky-ink: #24264b;
-  --river-ink: #183459;
-  transition: background-color 0.7s;
-}
-div:where(.island).island.night {
-  --sky1: #30296b;
-  --sky2: #7556bd;
-  --sky3: #ffa1ac;
-  --peak: #7058a7;
-  --hill: #544285;
-  --grass: #157995;
-  --lime: #46dabe;
-  --sea1: #40dfd9;
-  --sea2: #3348b4;
-  --wave: #1469ab;
-  --deep1: #264c9d;
-  --deep2: #45348e;
-  --deep3: #837acf;
-  --paper: #cbc3ff;
-  --sky-ink: #fffbed;
-  --river-ink: #fffbea;
-}
-div:where(.island).island.night .land p,
-div:where(.island).night .heading .choose,
-div:where(.island).night .heading .choose svg,
-div:where(.island).island.night .wordmark p {
-  color: var(--river-ink);
-  text-shadow: 0 2px 0 #38296780;
-}
-div:where(.island).island.night .heading .choose {
-  text-shadow: 0 2px 0 #2c295d;
-}
-div:where(.island).island.night .intro i {
-  background: #fff;
-}
-div:where(.island).island .wordmark p {
-  color: var(--sky-ink);
-  transition: color 0.4s;
-}
-div:where(.island).island .land,
-:where(.island) .wordmark,
-:where(.island) .vista,
-:where(.island) .fx,
-:where(.island) .journey,
-:where(.island) .toy,
-:where(.island) .toy * {
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-:where(.island) #enter,
-:where(.island) .wordmark h1 span {
-  pointer-events: auto;
-}
-:where(.island) .wordmark h1 span,
-:where(.island) .toy .tap {
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  scroll-margin-block: calc(var(--bar) + 16px) 48px;
-}
-:where(.island) .wordmark h1 span {
-  transition:
-    translate 0.28s cubic-bezier(0.15, 0.86, 0.23, 1.7),
-    color 0.23s;
-  border-radius: 15%;
-}
-:where(.island) .vista stop {
-  transition: stop-color 0.72s ease;
-}
-:where(.island) .vista path {
-  transition: fill 0.62s ease;
-}
-:where(.island) .toy .tap {
-  fill: transparent;
-  pointer-events: all;
-}
-:where(.island) .toy {
-  outline: 0;
-  scroll-margin-block: calc(var(--bar) + 20px) 40px;
-}
-:where(.island) .toy:focus-visible .tap,
-:where(.island) .toy.ping .tap {
-  stroke: white;
-  stroke-width: 4px;
-  stroke-dasharray: 9 9;
-  fill: #fffb991a;
-  filter: drop-shadow(0 2px 0 #2c274b);
-}
-:where(.island) .toy.ping .tap {
-  animation: dash 1.6s linear infinite;
-}
-@keyframes dash {
-  to {
-    stroke-dashoffset: 72;
-  }
-}
-:where(.island) .toy .pose {
-  transition: transform 0.32s cubic-bezier(0.18, 0.85, 0.22, 1.62);
-}
-@media (hover: hover) and (pointer: fine) {
-  :where(.island) .toy:hover .pose {
-    transform: translateY(-5px) rotate(4deg) scale(1.085);
-  }
-  :where(.island) .wordmark h1 span:hover {
-    translate: 0 -0.1em;
-    color: #ffb2cd;
-  }
-}
-:where(.island) .toy:active .pose {
-  transform: scale(0.9);
-  transition-duration: 0.09s;
-}
-:where(.island) .float:not(.anchored) {
-  animation: sway var(--beat) ease-in-out infinite var(--start);
-}
-@keyframes sway {
-  0%,
-  100% {
-    transform: translateY(-4px) rotate(-2deg);
-  }
-  50% {
-    transform: translateY(6px) rotate(2.5deg);
-  }
-}
-:where(.island) .eyes {
-  transition: translate 0.19s;
-}
-:where(.island) .pilot {
-  transition: translate 0.3s;
-}
-:where(.island) .tassel,
-:where(.island) .arms,
-:where(.island) .tendrils,
-:where(.island) .fluke,
-:where(.island) .moonface {
-  animation: wiggle 3.2s ease-in-out infinite alternate;
-}
-:where(.island) .fluke {
-  transform-origin: 80px 15px;
-}
-:where(.island) .tassel {
-  transform-origin: 0 62px;
-}
-@keyframes wiggle {
-  from {
-    transform: rotate(-6deg);
-  }
-  to {
-    transform: rotate(7deg);
-  }
-}
-:where(.island) .rays {
-  animation: circle 47s linear infinite;
-}
-@keyframes circle {
-  to {
-    transform: rotate(360deg);
-  }
-}
-:where(.island) .cirrus {
-  animation: wind 17s ease-in-out infinite alternate;
-  transition: opacity 0.75s;
-}
-:where(.island) .flock {
-  animation: flock 8.8s ease-in-out infinite alternate;
-}
-:where(.island) .foam {
-  animation: ripple 5.7s ease-in-out infinite alternate;
-}
-:where(.island) .bubbles {
-  animation: bubbles 6.8s ease-in-out infinite alternate;
-}
-:where(.island) .drifters {
-  animation: fish 8.4s ease-in-out infinite alternate;
-}
-:where(.island) .smallschool {
-  animation: fish 9.1s ease-in-out -6s infinite alternate;
-}
-@keyframes wind {
-  from {
-    transform: translateX(-36px);
-  }
-  to {
-    transform: translateX(44px);
-  }
-}
-@keyframes flock {
-  from {
-    transform: translate(0, -10px);
-  }
-  to {
-    transform: translate(68px, 16px);
-  }
-}
-@keyframes ripple {
-  from {
-    opacity: 0.9;
-    transform: translateX(-8px);
-  }
-  to {
-    opacity: 0.52;
-    transform: translateX(14px);
-  }
-}
-@keyframes bubbles {
-  from {
-    transform: translate(4px, 14px);
-    opacity: 0.72;
-  }
-  to {
-    transform: translate(-8px, -16px);
-    opacity: 1;
-  }
-}
-@keyframes fish {
-  from {
-    transform: translate(22px, -9px);
-  }
-  to {
-    transform: translate(-76px, 17px);
-  }
-}
-:where(.island) .twinkle {
-  animation: shimmer 2.2s ease-in-out infinite alternate;
-}
-:where(.island) .s1 {
-  animation-delay: -0.85s;
-}
-:where(.island) .s2 {
-  animation-delay: -1.65s;
-}
-@keyframes shimmer {
-  from {
-    opacity: 0.22;
-  }
-  to {
-    opacity: 1;
-  }
-}
-:where(.island) .sun,
-:where(.island) .moonface,
-:where(.island) .starlight,
-:where(.island) .rainbow,
-:where(.island) .pilotHat,
-:where(.island) .beam,
-:where(.island) .light,
-:where(.island) .searchlight,
-:where(.island) .shades,
-:where(.island) .loot,
-:where(.island) .pearl,
-:where(.island) .valve,
-:where(.island) .lid,
-:where(.island) .halo {
-  transition:
-    opacity 0.43s,
-    transform 0.61s cubic-bezier(0.19, 0.9, 0.16, 1.25);
-}
-:where(.island).night .sun,
-:where(.island) .moonface,
-:where(.island) .starlight,
-:where(.island) .pilotHat,
-:where(.island) .beam,
-:where(.island) .light,
-:where(.island) .searchlight,
-:where(.island) .shades,
-:where(.island) .loot,
-:where(.island) .rainbow,
-:where(.island) .halo {
-  opacity: 0;
-}
-:where(.island).night .cirrus {
-  opacity: 0.21;
-}
-:where(.island).night .starlight,
-:where(.island).night .moonface,
-:where(.island).rain .rainbow,
-:where(.island).shining .beam,
-:where(.island).shining .light,
-:where(.island).cool .shades,
-:where(.island).sonar .searchlight,
-:where(.island).treasure .loot,
-:where(.island).won .pilotHat,
-:where(.island) .lit .halo {
-  opacity: 1;
-}
-:where(.island).shining .beam {
-  animation: beam 4.5s infinite alternate ease-in-out;
-  transform-origin: 0 -70px;
-}
-@keyframes beam {
-  from {
-    transform: rotate(-8deg);
-  }
-  to {
-    transform: rotate(7deg);
-  }
-}
-:where(.island) .rainbow {
-  transform: scale(0.35) translateY(70px);
-}
-:where(.island).rain .rainbow {
-  transform: scale(1) translateY(0);
-}
-:where(.island) .shades {
-  transform: translateY(-60px) rotate(15deg);
-}
-:where(.island).cool .shades {
-  transform: translateY(0);
-}
-:where(.island) .pearl {
-  transform: scale(0.25);
-  opacity: 0;
-}
-:where(.island) .valve {
-  transform: translateY(11px) scaleY(0.74);
-}
-:where(.island).unsealed .pearl {
-  opacity: 1;
-  transform: translateY(-17px);
-}
-:where(.island).unsealed .valve {
-  transform: translateY(-12px);
-}
-:where(.island).treasure .lid {
-  transform: translateY(-51px) rotate(-5deg) scaleY(0.56);
-}
-:where(.island) .loot {
-  transform: translateY(30px) scale(0.54);
-}
-:where(.island).treasure .loot {
-  transform: translateY(-2px);
-}
-:where(.island).illuminated [data-toy='deep'] .pose,
-:where(.island).ready [data-toy='deep'] .pose {
-  filter: drop-shadow(0 0 17px #fff59c);
-}
-:where(.island).illuminated [data-toy='deep'] .pose {
-  animation: hues 5.4s infinite linear;
-}
-@keyframes hues {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 16px #ffe986) hue-rotate(0);
-  }
-  50% {
-    filter: drop-shadow(0 0 34px #8effeb) hue-rotate(180deg);
-  }
-}
-:where(.island) .pilotHat {
-  transform: translateY(-48px) rotate(12deg);
-}
-:where(.island).won .pilotHat {
-  transform: translateY(0) rotate(-6deg);
-}
-:where(.island).parked .vista *,
-:where(.island).paused .vista *,
-:where(.island).parked #enter svg,
-:where(.island).paused #enter svg {
-  animation-play-state: paused !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  :where(.island) .vista *,
-  :where(.island) .vista {
-    animation: none !important;
-    transition: none !important;
-  }
-  :where(.island) .wordmark h1 span:hover {
-    translate: none;
-  }
-}
-:where(.island) .fx {
-  position: absolute;
-  inset: 0;
-  overflow: clip;
-  z-index: 4;
-}
-:where(.island) .fx i,
-:where(.island) .fx svg,
-:where(.island) .fx b {
-  position: absolute;
-  display: block;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-}
-:where(.island) .fx i {
-  border-radius: 50%;
-  background: var(--tone);
-  border: 2px solid var(--ink);
-}
-:where(.island) .fx i.bubble {
-  background: #abf4ff50;
-  border: 2px solid #fffcec;
-  box-shadow: inset 2px 2px 0 #fff7;
-}
-:where(.island) .fx i.ring {
-  background: transparent;
-  border: 2px solid #fffbe7;
-  box-shadow: 0 0 3px #164a9755;
-}
-:where(.island) .fx i.star {
-  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 35% 63%, 0 50%, 36% 37%);
-  border: 0;
-}
-:where(.island) .fx i.drop {
-  width: 5px;
-  border: 0;
-  background: #3278e9;
-}
-:where(.island) .fx i.nut {
-  background: #ce7d37;
-  border: 3px solid var(--ink);
-  box-shadow: inset 3px -5px #9a5929;
-}
-:where(.island) .fx i.coin {
-  background: #ffdf43;
-  box-shadow: inset 0 0 0 3px #ffab40;
-}
-:where(.island) .fx i.note {
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  background: none;
-  border: none;
-  color: var(--tone);
-  -webkit-text-stroke: 1px var(--ink);
-}
-:where(.island) .fx i.meteor {
-  background: linear-gradient(90deg, #fff1a7, transparent);
-  border: 0;
-  box-shadow: -5px 0 8px #fff7a0;
-}
-:where(.island) #message {
-  position: fixed;
-  top: calc(var(--bar) + 12px);
-  left: 50%;
-  z-index: 15;
-  translate: -50% 0;
-  border: 2.5px solid var(--ink);
-  border-radius: 32px;
-  padding: 9px 20px;
-  background: #fff9dc;
-  font-size: 15px;
-  line-height: 1.5;
-  font-weight: 750;
-  box-shadow: 0 4px var(--ink);
-  max-width: 90vw;
-  width: max-content;
-  text-align: center;
-  pointer-events: none;
-  transition:
-    opacity 0.22s,
-    translate 0.34s cubic-bezier(0.19, 0.9, 0.26, 1.24);
-}
-:where(.island) #message:empty {
-  opacity: 0;
-  translate: -50% 8px;
-}
-:where(.island) .bayMenu,
-:where(.island) .tunes,
-:where(.island) .restart {
-  border: var(--edge);
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 30px;
-  box-shadow: 0 2px 0 var(--ink);
-  background: #abf5d4;
-  white-space: nowrap;
-  font-size: 14px;
-  font-weight: 750;
-  flex: none;
-}
-:where(.island) .bayMenu {
-  margin-left: auto;
-  gap: 8px;
-}
-:where(.island) .bayMenu em {
-  display: none;
-}
-.island .bar .search {
-  margin-left: 0;
-}
-:where(.island) [data-bay='hunt'] .bayMenu {
-  background: #fff0ac;
-}
-:where(.island) .bayMenu strong {
-  line-height: 1;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-@media (hover: hover) {
-  :where(.island) .bayMenu:hover,
-  :where(.island) .restart:hover,
-  :where(.island) .tunes:hover,
-  :where(.island) .tips button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px var(--ink);
-  }
-}
-:where(.island) #logbook {
-  width: min(420px, 92vw);
-  border: 3px solid var(--ink);
-  border-radius: 28px;
-  box-shadow: 0 7px 0 var(--ink);
-  background: #fffaf0;
-  max-height: 86svh;
-}
-:where(.island) #logbook .paper {
-  padding: 25px 24px 24px;
-  text-align: left;
-}
-:where(.island) #logbook h2 {
-  font-size: 23px;
-  font-weight: 900;
-}
-:where(.island) #logbook .close {
-  width: 37px;
-  height: 37px;
-  border-radius: 50%;
-  border: var(--edge);
-  background: #fff;
-  position: absolute;
-  top: 18px;
-  right: 20px;
-}
-:where(.island) #logbook p {
-  font-size: 14px;
-  line-height: 1.65;
-  margin-top: 9px;
-  color: #54546e;
-}
-:where(.island) #logbook .shipLog {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-:where(.island) .tips {
-  display: grid;
-  gap: 12px;
-  margin: 17px 0 21px;
-}
-:where(.island) .tips button {
-  text-align: left;
-  justify-content: start;
-  border: var(--edge);
-  padding: 10px 12px;
-  border-radius: 15px;
-  gap: 12px;
-  background: white;
-  box-shadow: 0 2px var(--ink);
-}
-:where(.island) .tips .postage {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #ffeb9f;
-  flex: none;
-}
-:where(.island) .tips button:nth-child(2) .postage {
-  background: #a4f5df;
-}
-:where(.island) .tips button:nth-child(3) .postage {
-  background: #ffd0e2;
-}
-:where(.island) .tips button:nth-child(4) .postage {
-  background: #d7ceff;
-}
-:where(.island) .tips span {
-  font-weight: 800;
-  font-size: 15px;
-}
-:where(.island) .tips small {
-  display: block;
-  color: #555677;
-  font-size: 13px;
-  font-weight: 500;
-  margin-top: 3px;
-  line-height: 1.4;
-}
-:where(.island) .tips b {
-  margin-left: auto;
-  font-size: 16px;
-}
-:where(.island) .tips [data-done='true'] {
-  background: #ddfaed;
-}
-:where(.island) #logbook .extras {
-  display: flex;
-  gap: 10px;
-}
-:where(.island) .restart {
-  flex: 1;
-  background: #ffda4f;
-}
-:where(.island) .tunes {
-  background: white;
-  flex: 1;
-}
-:where(.island) .tunes[aria-pressed='true'] {
-  background: #a0f3d4;
-}
-:where(.island) #logbook .clear {
-  display: flex;
-  margin: 16px auto 0;
-  color: #505372;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 @media (max-width: 1130px) {
   :where(.island) nav {
@@ -2125,11 +1026,6 @@ div:where(.island).island .land,
   :where(.island) .bar {
     gap: 6px;
   }
-  :where(.island) .bar .bayMenu {
-    padding: 0 12px;
-    gap: 5px;
-    font-size: 13px;
-  }
   .island .bar .search {
     width: 163px;
     gap: 6px;
@@ -2139,29 +1035,10 @@ div:where(.island).island .land,
   .island .bar .search {
     width: 38px;
   }
-  :where(.island) .bayMenu {
-    height: 35px;
-    gap: 5px;
-  }
-  :where(.island) .bayMenu svg {
-    width: 17px;
-  }
-  :where(.island) [data-bay='hunt'] .bayMenu span {
-    display: none;
-  }
-  :where(.island) #message {
-    font-size: 12px;
-    top: calc(var(--bar) + 5px);
-    padding: 6px 12px;
-    max-width: 96vw;
-  }
 }
 @media (max-width: 390px) {
   :where(.island) .bar {
     gap: 3px;
-  }
-  :where(.island) .bar .bayMenu {
-    padding: 0 9px;
   }
   :where(.island) .bar .brand {
     font-size: 16px;
@@ -2178,27 +1055,8 @@ div:where(.island).island .land,
   .island .bar .search {
     width: 34px;
   }
-  :where(.island) #logbook .paper {
-    padding: 22px 16px 18px;
-  }
-  :where(.island) #logbook .close {
-    top: 15px;
-    right: 16px;
-  }
-  :where(.island) #logbook .tunes,
-  :where(.island) #logbook .restart {
-    font-size: 13px;
-    padding: 0 9px;
-  }
 }
 @media (max-width: 351px) {
-  :where(.island) .bar .bayMenu span {
-    display: none;
-  }
-  :where(.island) .bar .bayMenu em {
-    display: inline;
-    font-style: normal;
-  }
   .island .bar .search,
   :where(.island) header .bar .sound,
   :where(.island) .bar .menu {
@@ -2213,54 +1071,6 @@ div:where(.island).island .land,
 .island main footer {
   pointer-events: auto;
 }
-@media (max-aspect-ratio: 1/1) {
-  div:where(.island).island .intro h1 {
-    font-size: min(6.3vw, 5.1svh);
-  }
-  div:where(.island).island .intro > div {
-    padding-left: 0;
-  }
-  .island .intro h1 span {
-    margin-left: 5px;
-  }
-}
-@media (max-width: 370px) {
-  div:where(.island).island .wordmark #enter {
-    padding: 0 1.35em;
-    gap: 10px;
-    font-size: 15px;
-  }
-  :where(.island) .wordmark p {
-    font-size: 14px;
-  }
-}
-
-div:where(.island).song .wordmark h1 span:nth-child(1) {
-  color: #ffa5c5;
-}
-div:where(.island).song .wordmark h1 span:nth-child(2) {
-  color: #d1ccff;
-}
-div:where(.island).song .wordmark h1 span:nth-child(3) {
-  color: #78f6c0;
-}
-div:where(.island).song .wordmark h1 span:nth-child(4) {
-  color: #ffe85a;
-}
-
-:where(.island).coronation .pilotHat {
-  opacity: 0;
-  transform: translateY(-35px);
-}
-:where(.island) .calmCompanion {
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  :where(.island) .calmCompanion {
-    display: block;
-  }
-}
-
 /* 特效不占卡片和分类栏的点击区域。 */
 :where(.island) #visiting {
   position: absolute;
@@ -2289,297 +1099,2001 @@ div:where(.island).song .wordmark h1 span:nth-child(4) {
   }
 }
 
-:where(.island) .wordmark {
-  z-index: 5;
-}
-
-div:where(.island).island {
-  --ink: #17324b;
-  --fir: #1fba82;
-  --tip: #89ed79;
-  --leaf: #28bf96;
-  --sky1: #59c8f0;
-  --sky2: #a8ebf9;
-  --sky3: #fff5c4;
-  --peak: #86cace;
-  --hill: #4daea9;
-  --grass: #36b484;
-  --lime: #b0e961;
-  --sea1: #72ebdc;
-  --sea2: #209ac1;
-  --crest: #1cbdbb;
-  --trough: #098cb2;
-  --deep1: #0ba5c5;
-  --deep2: #8de7ed;
-  --deep3: #cbf3ee;
-  --paper: #cdf3ee;
-  --window: #97eaff;
-  --reef: #217689;
-  --rock: #28999b;
-  --sail: #fffae4;
-  --canvas: #fa795a;
-  --hull: #fd8b55;
-  --mist1: #9571ae;
-  --mist2: #ffb16a;
+div.island {
+  --sub: #414969;
   --header: #fffef8;
+  overflow-x: clip;
 }
-div:where(.island).island.night {
+div.island.night {
   --header: #152544;
-  --fir: #126966;
-  --tip: #39b990;
-  --leaf: #258587;
-  --sky1: #121c4b;
-  --sky2: #404985;
-  --sky3: #c797c7;
-  --peak: #495e93;
-  --hill: #2c4e73;
-  --grass: #155c67;
-  --lime: #2eb292;
-  --sea1: #46bfb9;
-  --sea2: #192c66;
-  --crest: #1b7095;
-  --trough: #152050;
-  --deep1: #1d4272;
-  --deep2: #163853;
-  --deep3: #28495b;
   --paper: #193346;
-  --window: #ffcb5c;
-  --reef: #13244a;
-  --rock: #22476c;
-  --sail: #9c87cf;
-  --canvas: #ffdf9c;
-  --hull: #da6b60;
 }
-div:where(.island).island header {
-  background: var(--header);
-  transition: background-color 1.4s;
-}
-.island .bar :is(.brand, nav a, .menu),
-div:where(.island).island .intro p,
-.island footer {
-  transition: color 1.1s;
-}
-div:where(.island).night .bar :is(.brand, nav a, .menu),
-div:where(.island).night footer {
-  color: #fffae5;
-}
-div:where(.island).island .bar .bayMenu {
-  background: #aff1ca;
-  min-width: 130px;
-  transition:
-    background-color 0.82s,
-    transform 0.22s,
-    box-shadow 0.22s;
-}
-div:where(.island).night .bar .bayMenu {
-  background: #ffde86;
-}
-div:where(.island).island .bar .bayMenu strong {
-  min-width: 26px;
-  text-align: center;
-}
-.island .wordmark h1 span {
-  text-shadow:
-    0 0.075em 0 #17324b,
-    0 0.03em 0 #17324b;
-  transition:
-    color 1.1s,
-    translate 0.34s;
-}
-.island .wordmark h1 span:nth-child(n + 3) {
-  color: #ffdf60;
-}
-.island.night .wordmark h1 span:nth-child(n + 3) {
-  color: #ffda85;
-}
-.island .wordmark h1::before,
-.island .wordmark h1::after {
-  display: none;
-}
-.island .wordmark h1 {
-  font-size: min(8.5vw, 14svh);
-  transform: rotate(-3deg);
-}
-div:where(.island).island .wordmark {
-  top: 16.5%;
-}
-div:where(.island).island .wordmark p {
-  letter-spacing: 0.18em;
-  transition:
-    color 1s,
-    text-shadow 0.9s;
-  font-size: clamp(16px, min(1.5vw, 2.5svh), 27px);
-}
-div:where(.island).island .wordmark #enter {
-  background: #ffdb5b;
-  transition:
-    background-color 0.8s,
-    transform 0.26s,
-    box-shadow 0.27s;
-}
-div:where(.island).night .wordmark #enter {
-  background: #ffcb63;
-}
-:where(.island) .vista stop {
-  transition: stop-color 1.48s cubic-bezier(0.46, 0, 0.22, 1);
-}
-:where(.island) .vista :is(path, rect, circle, ellipse) {
-  transition: fill 1.38s cubic-bezier(0.42, 0, 0.23, 1);
-}
-:where(.island) .vista .moonface,
-:where(.island) .vista .sun,
-:where(.island) .vista .starlight,
-:where(.island) .vista .cirrus,
-:where(.island) .vista .flock {
-  transition: none;
-}
-:where(.island) .vista .moonface {
-  animation: none;
-}
-:where(.island) .vista .dusk,
-:where(.island) .vista .nightPart,
-:where(.island) .vista .reflection,
-:where(.island) .vista .shooting {
-  opacity: 0;
-}
-:where(.island) .vista .beam,
-:where(.island) .vista .light {
-  transition: opacity 1.18s ease;
-}
-:where(.island).night.shining .beam {
-  opacity: 0.84;
-}
-:where(.island).night .bubbles {
-  filter: drop-shadow(0 0 6px #7ffffd);
-}
-:where(.island) .vista .piece .turn {
-  transform-origin: 0 0;
-}
-:where(.island).night .vista path[fill='#ffe59d'],
-:where(.island).night .vista path[fill='#ffe58b'] {
-  fill: #bca383;
-}
-:where(.island).night .vista path[fill='#41dc88'] {
-  fill: #1ba98b;
-}
-:where(.island).night .vista path[fill='#ff6554'] {
-  fill: #d66160;
-}
-:where(.island).night [data-toy='cloud'] path[fill='#fffef5'] {
-  fill: #c4d2fd;
-}
-:where(.island).night [data-toy='cloud'] path[fill='#c7e5ff'] {
-  fill: #8a98dc;
-}
-:where(.island).night .vista path[fill='#ff7c80'] {
-  fill: #e669a1;
-}
-:where(.island).night .vista #fish path[fill='#ff915b'] {
-  fill: #f6b762;
-}
-:where(.island).night .vista .lit .halo {
-  opacity: 0.7;
-}
-:where(.island).night .vista .pilotHat {
-  filter: drop-shadow(0 0 12px #ffed96);
-}
-div:where(.island).night .heading .choose,
-:where(.island).night footer .return {
+.island.night .brand {
   color: #fffbe6;
 }
-div:where(.island).night .heading .choose svg {
-  color: inherit;
+.island header {
+  z-index: 18;
 }
-.island .intro h1,
-.island .heading .choose {
-  transition: color 0.9s;
+.island #hero {
+  display: block;
+  overflow: visible;
+  background: none;
+  color: var(--ink);
+  isolation: auto;
+}
+.island .land {
+  background: none;
+  overflow: visible;
+}
+.island main,
+.island .layout,
+.island .heading {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.island) *:not(.vista *, #scene *),
+  :where(.island) *:after,
+  :where(.island) *:before {
+    transform: none !important;
+  }
+}
+div.island {
+  --bar: 76px;
+  --gutter: 5%;
+  --width: 1536px;
+  --ink: #102d4b;
+  --paper: #b9efff;
+}
+div.island header {
+  position: fixed;
+  inset: 0 0 auto;
+  background: transparent;
+  border: none;
+  transition:
+    background 0.45s,
+    box-shadow 0.45s;
+}
+div.island.scrolled header {
+  background: var(--header);
+  box-shadow: 0 1px 10px #001b3015;
+}
+div.island header .search {
+  margin-left: auto;
+  background: #fffffdba;
+  box-shadow: none;
+  border: 1.5px solid #12365799;
+}
+div.island header .sound {
+  box-shadow: none;
+  border: 1.5px solid var(--ink);
+}
+div.island .bar nav {
+  gap: 36px;
+  margin-left: 4%;
+}
+div.island #hero {
+  height: 100svh;
+}
+#scene {
+  position: absolute;
+  inset: 0 0 auto;
+  overflow: hidden;
+}
+#scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#scene [role='button'] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#scene #yacht {
+  cursor: grab;
+  touch-action: pan-y;
+}
+#scene #yacht:active {
+  cursor: grabbing;
+}
+#scene path,
+#scene ellipse,
+#scene polygon,
+#scene rect,
+#scene stop,
+#scene use,
+#scene g {
+  transition:
+    fill 1.55s,
+    stroke 1.55s,
+    stop-color 1.55s;
+}
+#scene .lit,
+#scene .dim,
+#scene .mist {
+  transition: opacity 1.45s;
+}
+:where(.island) .lit,
+.island.night .dim {
+  opacity: 0;
+}
+.island.night .lit {
+  opacity: 1;
+}
+.island.night .mist {
+  opacity: 0.24;
+}
+#scene .floaty,
+#scene .glint,
+#scene .breeze,
+#scene .sunrays,
+#scene .ups {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+:where(.island) .floaty {
+  animation: sway 4.8s ease-in-out infinite;
+}
+:where(.island) .breeze {
+  animation: wind 7s ease-in-out infinite alternate;
+}
+:where(.island) .sunrays {
+  animation: orbit 80s infinite linear;
+}
+:where(.island) .glint {
+  animation: shine 3.1s ease-in-out infinite alternate;
+}
+:where(.island) .ups {
+  animation: rise 6s infinite linear;
+}
+@keyframes rise {
+  0% {
+    transform: translateY(68px);
+    opacity: 0;
+  }
+  35%,
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateY(2px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+@keyframes shine {
+  0% {
+    opacity: 0.14;
+    transform: scale(0.58);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.17);
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wind {
+  to {
+    transform: translateX(19px) translateY(-4px);
+  }
+}
+#sign {
+  position: absolute;
+  top: 15.5%;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  color: #102c4a;
+  transition: color 1s;
+}
+#sign h1 {
+  margin: 0;
+  font:
+    bold min(10.1vw, 16svh)/1.15 'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: #fffef9;
+  white-space: nowrap;
+}
+#sign h1 b {
+  display: inline-block;
+  position: relative;
+  letter-spacing: 0.022em;
+  -webkit-text-stroke: 0.145em #0b2948;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.085em #0b2948,
+    0 0.11em #0b2948;
+  transform: rotate(-6deg) translateY(4%);
+}
+#sign h1 b:nth-child(2) {
+  transform: rotate(2deg);
+}
+#sign h1 b:nth-child(3) {
+  transform: rotate(-3deg) translateY(-2%);
+  color: #ffe448;
+}
+#sign h1 b:nth-child(4) {
+  transform: rotate(5deg) translateY(2%);
+  color: #ffe448;
+}
+#sign p {
+  font-weight: 650;
+  font-size: clamp(14px, min(1.68vw, 2.9svh), 30px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.21em;
+  margin: 5.3svh 0 3.8svh;
+  line-height: 1.35;
+}
+#sign p:before,
+#sign p:after {
+  content: '';
+  width: 1.7em;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.65;
+  margin: 0 0.85em;
+}
+div.island #sign #enter {
+  pointer-events: auto;
+  top: auto;
+  font-size: clamp(16px, min(1.5vw, 2.65svh), 27px);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  padding: 0.75em 1.85em;
+  gap: 0.62em;
+  border: 2.5px solid #112e4c;
+  background: linear-gradient(#ffe963, #ffd343);
+  box-shadow:
+    0 0.2em #112e4c,
+    inset 0 3px #fff7ac;
+  color: #112e4c;
+}
+#sign #enter svg {
+  width: 1em;
+  height: 1em;
+}
+div.island #sign #enter:hover {
+  transform: translateY(-4px);
+}
+div.island #sign #enter:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+div.island.night #sign {
+  color: #fff9df;
+}
+div.island .intro h1,
+div.island .intro p {
+  color: #fffaec;
+  text-shadow: 0 2px 5px #102a4040;
+}
+div.island .intro {
+  height: clamp(190px, 29svh, 360px);
+  padding: 0 0 18px;
+}
+div.island .intro > div {
+  padding-left: 4%;
+}
+div.island.night #sign #enter {
+  background: #ffdc82;
+  color: #162d43;
+  box-shadow: 0 0 25px #ffc97855;
+}
+div.island.night header .bar .sound,
+div.island.night header .bar .search {
+  background: #10244277;
+  color: #fff7df;
+  border: 1px solid #fff6;
+}
+@media (max-width: 980px) {
+  div.island .bar nav {
+    gap: 15px;
+    margin-left: 8px;
+  }
+  div.island .bar {
+    gap: 14px;
+  }
+  div.island header .search {
+    max-width: 218px;
+  }
+}
+@media (max-width: 840px) {
+  div.island .bar nav {
+    display: none;
+  }
+  div.island .bar .menu {
+    display: flex;
+  }
 }
 @media (max-aspect-ratio: 1/1) {
-  div:where(.island).island .wordmark {
-    top: 16%;
+  #sign {
+    top: 21%;
+    width: 100%;
   }
-  .island .wordmark h1 {
-    font-size: min(15.65vw, 10.1svh);
+  #sign h1 {
+    font-size: min(18.5vw, 12svh);
   }
-}
-@media (max-width: 658px) {
-  .island .bar .search {
-    width: 37px;
-    padding: 0;
-    justify-content: center;
-  }
-  :where(.island) .bar .search span,
-  :where(.island) .bar .search kbd {
-    display: none;
-  }
-  div:where(.island).island .bar .bayMenu {
-    min-width: 0;
-  }
-  :where(.island) .bar .bayMenu span {
-    display: none;
-  }
-  :where(.island).night header .bar .search,
-  :where(.island).night header .bar .sound {
-    color: #fffce6;
-  }
-  div:where(.island).island .wordmark p {
-    font-size: clamp(13px, 3.84vw, 16px);
+  #sign p {
+    margin: 3.6svh 0 3.2svh;
+    font-size: clamp(13px, 3.6vw, 20px);
   }
 }
-@media (min-width: 621px) and (max-width: 658px) {
-  :where(.island).night header .bar .search,
-  :where(.island).night header .bar .sound {
-    color: var(--ink);
+@media (max-width: 665px) {
+  div.island {
+    --bar: 60px;
+    --gutter: 4%;
+  }
+  div.island .bar {
+    gap: 10px;
+  }
+  div.island header .bar .search {
+    width: 36px;
+  }
+  div.island .intro > div {
+    padding-left: 0;
   }
 }
-@media (max-height: 600px) and (orientation: landscape) {
-  div:where(.island).island .wordmark {
-    top: 8%;
+@media (max-height: 580px) {
+  div.island {
+    --bar: 49px;
   }
-  .island .wordmark h1 {
-    font-size: 12.7svh;
+  #sign {
+    top: 19%;
   }
-  div:where(.island).island .wordmark p {
+  #sign h1 {
+    font-size: min(10vw, 13svh);
+  }
+  #sign p {
     font-size: 13px;
+    margin: 4svh 0 3svh;
+  }
+  div.island #sign #enter {
+    font-size: 14px;
+    padding: 0.6em 1.6em;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :where(.island) .vista * {
-    transition: none !important;
+  :where(.island) *,
+  :where(.island) *::before,
+  :where(.island) *::after {
     animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+div.island header .bar {
+  width: 90%;
+  display: flex;
+  max-width: 1536px;
+  margin: auto;
+}
+div.island header .bar .search {
+  margin-left: auto !important;
+}
+div.island #hero #sign {
+  left: 0;
+  right: auto;
+}
+@media (max-aspect-ratio: 1/1) {
+  div.island #hero #sign {
+    left: 0;
+    width: 100%;
+    top: 23.5%;
+  }
+}
+@media (max-width: 665px) {
+  div.island header .bar {
+    width: 92%;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  div.island header {
+    background: var(--header);
   }
 }
 
-.island dialog:not([open]) {
-  display: none;
+#scene svg {
+  pointer-events: none;
 }
-.island dialog.fallback[open] {
-  display: block;
+#scene [role='button'] {
+  pointer-events: visiblePainted;
+  outline: none;
+}
+#scene [role='button']:focus:not(:focus-visible) {
+  outline: none;
+}
+div.island #hero {
+  overflow-x: clip;
+}
+div.island #hero #sign h1 {
+  max-width: 100%;
+}
+@media (max-aspect-ratio: 1/1) {
+  div.island #hero #sign h1 {
+    transform: none;
+  }
+}
+@media (max-width: 450px) {
+  div.island #hero #sign h1 {
+    font-size: min(17.5vw, 11.5svh);
+  }
+}
+
+:where(.island) header {
+  top: 0 !important;
+  transform: translateZ(0);
+}
+div.island #hero #sign h1 {
+  transition: color 1.3s;
+}
+#scene circle {
+  transition: fill 1.55s;
+}
+@media (max-height: 680px) and (orientation: landscape) {
+  div.island {
+    --bar: 56px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  div.island #hero #sign p {
+    margin: 3svh 0 3.2svh;
+  }
+}
+
+div.island #hero #sign,
+div.island #hero #sign h1,
+div.island .bar :is(.brand, nav a, .menu) {
+  transition: color 0.26s 0.46s;
+}
+div.island.night #hero #sign,
+div.island.night #hero #sign h1,
+div.island.night .bar :is(.brand, nav a, .menu) {
+  transition: color 0.26s 0.75s;
+}
+div.island #hero #sign #enter {
+  transition:
+    transform 0.25s,
+    background-color 0.32s,
+    color 0.32s,
+    box-shadow 0.6s;
+}
+
+div.island #hero #sign {
+  top: 16.7%;
+}
+div.island #hero #sign h1 {
+  font-size: min(9.25vw, 14.8svh);
+  transform: rotate(-2deg);
+}
+div.island #hero #sign h1 b {
+  -webkit-text-stroke-width: 0.128em;
+  letter-spacing: 0.038em;
+}
+#sign p {
+  margin: 4.9svh 0 3.3svh;
+}
+div.island #sign #enter {
+  font-size: clamp(16px, min(1.45vw, 2.5svh), 26px);
+}
+#scene #balloon {
+  touch-action: pan-y;
+  cursor: grab;
+}
+#scene #balloon:active {
+  cursor: grabbing;
+}
+#scene #envelope,
+#scene #weather,
+#scene #fire,
+#scene #charge,
+#scene #cloudFace,
+#scene .eye,
+#scene .swell {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+:where(.island) #envelope {
+  animation: hang 5.8s infinite ease-in-out;
+}
+:where(.island) #weather {
+  animation: breathe 8s infinite ease-in-out;
+}
+#scene #charge {
+  transition: transform 0.9s cubic-bezier(0.18, 0.67, 0.31, 0.98);
+}
+#scene #fire {
+  opacity: 0;
+  transition: opacity 0.24s;
+  transform-origin: bottom center;
+  animation: flicker 0.26s infinite alternate ease-in-out;
+}
+#scene .filling #charge {
+  transform: translateY(9px) scale(1.09, 0.97);
+}
+#scene .filling #fire {
+  opacity: 1;
+}
+#scene #cloudFace {
+  transition: transform 0.28s;
+}
+#scene #raincloud:hover #cloudFace {
+  transform: translateY(-3px) scale(1.05);
+}
+#scene #meteors,
+#scene #drops,
+#scene #arc,
+#scene #disc {
+  pointer-events: none;
+}
+#scene .eye {
+  animation: blink 6.6s linear infinite;
+}
+#scene .swell {
+  animation: waves 7.2s ease-in-out infinite alternate;
+}
+#scene [role='button']:focus-visible {
+  outline: 2px dashed #fff7bc;
+  outline-offset: 4px;
+}
+@keyframes hang {
+  0%,
+  100% {
+    transform: translate(-4px, 4px) rotate(-3deg);
+  }
+  50% {
+    transform: translate(4px, -8px) rotate(4deg);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(10px, -7px);
+  }
+}
+@keyframes blink {
+  0%,
+  76%,
+  79%,
+  100% {
+    transform: scaleY(1);
+  }
+  77%,
+  78% {
+    transform: scaleY(0.07);
+  }
+}
+@keyframes flicker {
+  to {
+    transform: scale(0.88, 0.74);
+  }
+}
+@keyframes waves {
+  to {
+    transform: translate(-42px, 5px);
+  }
+}
+#scene.off * {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+@media (max-aspect-ratio: 1/1) {
+  div.island #hero #sign {
+    top: 23.5%;
+  }
+  div.island #hero #sign h1 {
+    font-size: min(17.15vw, 11.2svh);
+    transform: none;
+  }
+  div.island #hero #sign p {
+    margin: 3svh 0;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  div.island #hero #sign {
+    top: 20%;
+  }
+  div.island #hero #sign h1 {
+    font-size: 12svh;
+  }
+  div.island #hero #sign p {
+    margin: 3.3svh 0 3svh;
+  }
+  div.island #hero #sign #enter {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scene * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+#scene #balloon #flight circle[r='153'],
+#scene #fire {
+  pointer-events: none;
+}
+#scene #envelope {
+  transform-origin: 50% 30%;
+}
+#scene #weather {
+  animation-duration: 9s;
+}
+#scene #pennant {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+}
+
+div.island {
+  --line: #102d4b;
+  --milk: #fffdf3;
+  --gold: #ffdc50;
+  --depth: 4px;
+  --rim: 2px;
+  --edge: 2px solid var(--line);
+  --shadow: 0 var(--depth) var(--line);
+  --step: cubic-bezier(0.18, 0.85, 0.26, 1.36);
+}
+#sign h1 b {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  outline-offset: 7px;
+}
+#sign h1 b:focus-visible {
+  outline: 3px dashed var(--milk);
+  border-radius: 15%;
+}
+#sign h1 .glyph {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  transition: translate 0.38s var(--step);
+  -webkit-text-stroke: inherit;
+  paint-order: stroke fill;
+}
+#sign h1 b:hover .glyph {
+  translate: 0 -0.052em;
+}
+#sign h1 b:active .glyph {
+  translate: 0 0.04em;
+}
+#sign h1 b:hover {
+  z-index: 2;
+}
+:where(.island) .trick {
+  pointer-events: none;
+  position: absolute;
+  top: -0.2em;
+  left: 30%;
+  width: 0.37em;
+  height: 0.37em;
+  line-height: 0;
+  transform-origin: bottom center;
+}
+:where(.island) .trick svg {
+  width: 100%;
+  height: 100%;
+  stroke-linejoin: round;
+}
+:where(.island) .trick.t0 {
+  top: 0.02em;
+  left: 0;
+}
+:where(.island) .trick.t1 {
+  width: 0.25em;
+  height: 0.25em;
+}
+:where(.island) .trick.t2 {
+  width: 0.43em;
+  height: 0.43em;
+  top: -0.34em;
+}
+:where(.island) .trick.t3 {
+  left: 46%;
+  top: -0.12em;
+}
+#scene #tongue {
+  transition: none;
+}
+#scene #grove {
+  transform-origin: bottom center !important;
+}
+#scene #gaze {
+  pointer-events: none;
+}
+div.island header .bar {
+  gap: 15px;
+}
+div.island header .bar nav {
+  margin-left: clamp(8px, 2vw, 38px);
+  gap: 12px;
+}
+div.island header .bar nav a {
+  padding: 0 16px;
+  gap: 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+div.island header .bar nav a svg,
+:where(.island) .navlinks svg {
+  opacity: 1;
+  transition: transform 0.34s var(--step);
+}
+div.island header .bar .search {
+  gap: 9px;
+  padding-inline: 14px 11px;
+  width: clamp(208px, 19vw, 298px);
+  font-size: 14px;
+  color: var(--line);
+}
+div.island .bar .search kbd {
+  color: var(--line);
+  background: #e5f4f5;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  text-align: center;
+  font-weight: 650;
+}
+div.island .bar .sound,
+div.island .bar .menu {
+  width: 42px;
+  flex-shrink: 0;
+}
+div.island .bar .sound svg {
+  transition: transform 0.38s var(--step);
+}
+div.island main .heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 18px;
+  min-height: 48px;
+}
+div.island main .heading .paging {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+  border: 0;
+  background: none;
+}
+div.island main .heading .paging button {
+  width: 42px;
+  flex-shrink: 0;
+}
+div.island main .heading .paging svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.8;
+}
+div.island .heading .views {
+  height: 42px;
+  box-shadow: var(--shadow);
+  border-color: var(--line);
+}
+div.island .heading .views button {
+  height: 100%;
+}
+div.island .heading .views button:active {
+  transform: translateY(2px);
+}
+div.island main .heading .all {
+  display: flex;
+}
+div.island .intro {
+  height: clamp(154px, 19.6svh, 224px);
+  padding: 0;
+  justify-content: center;
+  text-align: center;
+}
+div.island .intro > div {
+  padding: 0;
+  margin: 0;
+}
+:where(.island) .totals,
+:where(.island) .totals span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:where(.island) .totals {
+  gap: clamp(16px, 2.25vw, 42px);
+  color: #fffdf6;
+  font-size: clamp(16px, 1.22vw, 21px);
+  text-shadow: 0 2px 1px #0c375088;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+:where(.island) .totals svg {
+  width: 2.05em;
+  height: 2.05em;
+  filter: drop-shadow(0 2px 0 #142d46);
+  margin-right: 5px;
+  transform: rotate(-7deg);
+}
+:where(.island) .totals span + i + span svg {
+  transform: rotate(7deg);
+}
+:where(.island) .totals strong {
+  font-size: 1.94em;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: #ffdf5b;
+  -webkit-text-stroke: 0.115em var(--line);
+  paint-order: stroke fill;
+  text-shadow: 0 0.095em 0 var(--line);
+}
+:where(.island) .totals span {
+  gap: 0.44em;
+}
+:where(.island) .totals i {
+  margin-inline: 9px;
+  opacity: 0.7;
+  width: 2px;
+  height: 1.26em;
+  background: #fff8dc99;
+  border-radius: 3px;
+}
+div.island main footer.wrap {
+  padding: 25px 0;
+  margin-top: 42px;
+  min-height: 0;
+  border-top: 2px solid #17364d38;
+  color: var(--line);
+  font-weight: 550;
+  line-height: 20px;
+}
+div.island.night main footer.wrap {
+  color: #fffbea;
+  border-color: #ddf7ff52;
+}
+div.island main footer .return {
+  gap: 9px;
+  font-size: 14px;
+  padding: 0 16px;
+}
+:where(.island) .return span,
+:where(.island) .return svg {
+  transition: transform 0.39s var(--step);
+}
+:where(.island) .return svg {
+  stroke-width: 2.7;
+}
+div.island .navlinks {
+  justify-content: center;
+  gap: 10px;
+}
+:where(.island) .navlinks a {
+  padding: 0 13px;
+  gap: 5px;
+}
+div.island dialog {
+  background: var(--milk);
+  border: 2.5px solid var(--line);
+  box-shadow:
+    0 7px var(--line),
+    0 20px 70px #06264f35;
+  color: var(--line);
+}
+div.island .modalHead button {
+  min-width: 32px;
+  min-height: 32px;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+}
+div.island .modalHead {
+  margin-bottom: 20px;
+}
+div.island dialog .box {
+  padding: 24px 26px 26px;
+}
+div.island .modalHead strong {
+  font-weight: 850;
+  letter-spacing: 0.055em;
+}
+div.island dialog::backdrop {
+  background: #09254175;
+  backdrop-filter: blur(7px);
+}
+div.island dialog.finder {
+  --top: clamp(34px, 12svh, 150px);
+  margin: 0 auto;
   position: fixed;
-  z-index: 200;
-  inset: 0;
-  margin: auto;
-  height: fit-content;
-  max-height: 90vh;
+  top: var(--top);
+  bottom: auto;
+  width: min(610px, 94vw);
   overflow: auto;
-  box-shadow: 0 0 0 100vmax #010a1b80;
+  max-height: calc(100dvh - var(--top) - 20px);
+  border-radius: 26px;
 }
-@supports not (height: 100svh) {
-  div.island #hero {
-    height: calc(100vh - var(--bar));
+div.island dialog.finder[open] {
+  animation: showFinder 0.19s ease-out;
+}
+@keyframes showFinder {
+  from {
+    opacity: 0;
   }
-  .island .wordmark h1 {
-    font-size: min(8.5vw, 14vh);
+  to {
+    opacity: 1;
   }
-  .island .wordmark p {
-    margin: 4.8vh 0 3.9vh;
+}
+div.island dialog.finder .box {
+  padding-bottom: 19px;
+}
+div.island .finder .modalHead strong {
+  font-size: 23px;
+}
+div.island .finder .providers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+div.island .finder .providers button {
+  padding: 0 12px;
+  gap: 7px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+:where(.island) .providers :is(img, svg),
+:where(.island) #queryMark img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  pointer-events: none;
+}
+:where(.island) #queryMark {
+  display: grid;
+  place-items: center;
+}
+div.island #query {
+  padding: 6px 7px 8px 15px;
+  background: #fff;
+  border: 2px solid var(--line);
+  box-shadow: inset 0 3px 0 #c7e6eb;
+  border-radius: 18px;
+  gap: 10px;
+  margin: 22px 0 13px;
+  transition: box-shadow 0.25s;
+}
+div.island #query:focus-within {
+  box-shadow:
+    inset 0 3px 0 #c7e6eb,
+    0 0 0 4px #62def56b;
+}
+:where(.island) #query input {
+  color: var(--line);
+  font-size: 16px;
+  line-height: 1.6;
+}
+:where(.island) #query input::placeholder {
+  color: #65788d;
+}
+div.island #query button {
+  width: 38px;
+  min-height: 36px;
+  height: 36px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+div.island .finder .hits {
+  color: #435b74;
+  font-size: 14px;
+  max-height: clamp(60px, 100dvh - var(--top) - 280px, 330px);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  min-height: 46px;
+  line-height: 46px;
+}
+div.island .finder .hits a {
+  color: var(--line);
+  padding: 9px 12px;
+  border-radius: 13px;
+  min-height: 51px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  transition:
+    background 0.18s,
+    transform 0.28s;
+  font-size: 15px;
+}
+div.island .finder .hits a:is(:hover, :focus-visible) {
+  background: #c4f6e1;
+  outline-offset: -3px;
+}
+div.island .finder .hits a img {
+  border-radius: 7px;
+}
+div.island .finder .hits small {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 9px;
+  background: #e9f2f6;
+  color: #274467;
+  font-size: 12px;
+}
+div.island .finder .hits.outside {
+  line-height: 1.55;
+  padding: 14px 3px 5px;
+}
+div.island
+  :is(
+    header .bar nav a,
+    header .bar .sound,
+    header .bar .menu,
+    header .bar .search,
+    main .heading .paging button:not([aria-disabled='true']),
+    main .heading .all,
+    main .heading .views,
+    main footer.wrap .return,
+    .navlinks a,
+    .track button,
+    #sign #enter
+  ) {
+  --lift: var(--depth);
+  --face: var(--milk);
+  position: relative;
+  background: var(--face) !important;
+  color: var(--line) !important;
+  border: var(--rim) solid var(--line) !important;
+  border-radius: 100px;
+  min-height: 40px;
+  height: 40px;
+  box-shadow: 0 var(--lift) 0 var(--line) !important;
+  font-weight: 700;
+  transform: translateY(0);
+  transition:
+    transform 0.25s var(--step),
+    box-shadow 0.22s ease,
+    background-color 0.2s;
+  touch-action: manipulation;
+}
+div.island :is(header .bar .sound, #sign #enter, .track button) {
+  --face: var(--gold);
+}
+div.island .modalHead button {
+  --lift: 3px;
+  min-height: 32px;
+  height: 32px;
+}
+div.island #sign #enter {
+  --depth: 5px;
+  --rim: 2.5px;
+  min-height: 0;
+  height: auto;
+}
+div.island #query button {
+  --depth: 3px;
+  height: 35px;
+  min-height: 35px;
+}
+@media (hover: hover) {
+  div.island
+    :is(
+      header .bar nav a,
+      header .bar .sound,
+      header .bar .menu,
+      header .bar .search,
+      main .heading .paging button:not([aria-disabled='true']),
+      main .heading .all,
+      main .heading .views,
+      main footer.wrap .return,
+      .navlinks a,
+      .track button,
+      #sign #enter
+    ):hover {
+    transform: translateY(-2px);
+    --lift: calc(var(--depth) + 2px);
+    background: #ffeb87 !important;
   }
-  .island .wordmark #enter {
-    height: clamp(48px, 6.6vh, 72px);
+  div.island header .bar nav a:hover svg,
+  :where(.island) .navlinks a:hover svg {
+    transform: translate(1.5px, -1.5px);
   }
-  @media (max-aspect-ratio: 1/1) {
-    .island .wordmark h1 {
-      font-size: min(15.65vw, 10.1vh);
-    }
+  div.island .bar .sound:hover svg {
+    transform: scaleY(1.24);
+  }
+  :where(.island) .return:hover svg {
+    transform: translateY(-3px) rotate(-8deg);
+  }
+  :where(.island) .return:hover span {
+    transform: translateX(-1.5px);
+  }
+}
+div.island
+  :is(
+    header .bar nav a,
+    header .bar .sound,
+    header .bar .menu,
+    header .bar .search,
+    main .heading .paging button:not([aria-disabled='true']),
+    main .heading .all,
+    main .heading .views,
+    main footer.wrap .return,
+    .navlinks a,
+    .track button,
+    #sign #enter
+  ):active {
+  --lift: 0px;
+  transform: translateY(var(--depth)) !important;
+  transition-duration: 65ms;
+  background: var(--gold) !important;
+}
+div.island .return:focus-visible svg {
+  transform: translateY(-3px);
+}
+@media (max-width: 1010px) {
+  div.island header .bar nav {
+    margin-left: 0;
+    gap: 8px;
+  }
+  div.island header .bar nav a {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 860px) {
+  div.island header .bar nav {
+    display: none;
+  }
+  div.island header .bar .menu {
+    display: flex;
+  }
+}
+@media (max-width: 665px) {
+  div.island {
+    --depth: 3px;
+  }
+  div.island header .bar {
+    gap: 10px;
+  }
+  div.island header .bar :is(.sound, .menu, .search) {
+    width: 37px;
+    min-width: 37px;
+    height: 37px;
+    min-height: 37px;
+    padding: 0;
+  }
+  div.island header .bar .search span,
+  div.island header .bar .search kbd {
+    display: none;
+  }
+  div.island .intro {
+    height: clamp(152px, 20svh, 185px);
+  }
+  :where(.island) .totals {
+    gap: 14px;
+    font-size: 14px;
+  }
+  :where(.island) .totals svg {
+    width: 1.8em;
+    height: 1.8em;
+    margin-right: 1px;
+  }
+  :where(.island) .totals span {
+    gap: 0.35em;
+  }
+  :where(.island) .totals strong {
+    font-size: 1.78em;
+  }
+  div.island main .heading {
+    margin: 16px 0;
+    gap: 8px;
+    min-height: 44px;
+  }
+  div.island main .heading .paging {
+    gap: 8px;
+  }
+  div.island main .heading .paging button {
+    min-height: 38px;
+    width: 38px;
+    height: 38px;
+  }
+  div.island main .heading .all {
+    min-height: 38px;
+    height: 38px;
+    padding: 0 11px;
+    gap: 5px;
+  }
+  div.island main .heading .views {
+    height: 38px;
+  }
+  div.island main .heading .views button {
+    width: 32px;
+  }
+  div.island main footer.wrap {
+    font-size: 12px;
+    padding: 20px 0;
+    margin-top: 28px;
+  }
+  div.island main footer.wrap .return {
+    font-size: 13px;
+    padding: 0 11px;
+    gap: 5px;
+    min-height: 36px;
+    height: 36px;
+  }
+  div.island dialog.finder {
+    --top: clamp(20px, 8svh, 75px);
+    width: 94vw;
+    border-radius: 22px;
+  }
+  div.island dialog .box {
+    padding: 17px 14px;
+  }
+  div.island .finder .providers {
+    gap: 6px;
+  }
+  div.island .finder .providers button {
+    padding: 0 4px;
+    gap: 4px;
+    font-size: 13px;
+    min-height: 36px;
+    height: 36px;
+  }
+  div.island .finder .providers :is(img, svg) {
+    width: 17px;
+    height: 17px;
+  }
+  div.island .finder .hits {
+    max-height: min(43dvh, 100dvh - var(--top) - 239px);
+  }
+  div.island .finder .hits a {
+    padding-inline: 7px;
+  }
+  :where(.island) .navlinks a {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+}
+@media (max-width: 365px) {
+  :where(.island) .totals {
+    font-size: 12px;
+    gap: 10px;
+  }
+  div.island main .heading .all {
+    padding-inline: 8px;
+  }
+  div.island main .heading .all svg {
+    display: none;
+  }
+  div.island main footer.wrap {
+    font-size: 11px;
+  }
+  :where(.island) .navlinks {
+    gap: 6px;
+  }
+  :where(.island) .navlinks a {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+}
+@media (max-height: 560px) {
+  div.island dialog.finder {
+    --top: 12px;
+  }
+  div.island .finder .modalHead {
+    margin-bottom: 11px;
+  }
+  div.island .finder .box {
+    padding: 12px 18px;
+  }
+  div.island #query {
+    margin: 13px 0 6px;
+  }
+}
+
+div.island #sign h1 b .glyph {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  transform: none;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+div.island #sign h1 b .trick {
+  margin: 0;
+  letter-spacing: normal;
+}
+div.island #sign h1 b .glyph,
+div.island #sign h1 b .trick {
+  pointer-events: none;
+}
+div.island #sign h1 b .trick svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+div.island header .bar :is(.sound, .menu) {
+  width: 40px;
+  height: 40px;
+}
+div.island main .heading .paging button {
+  width: 40px;
+}
+div.island dialog:not(#none) .modalHead button {
+  --depth: 3px;
+  height: 34px;
+  min-height: 34px;
+  width: 34px;
+}
+div.island #query input {
+  font-size: 16px;
+  font-weight: 500;
+  font-family: inherit;
+}
+@media (max-width: 665px) {
+  div.island header .bar:not(#none) :is(.sound, .menu, .search) {
+    height: 37px;
+    min-height: 37px;
+    width: 37px;
+  }
+  div.island main .heading:not(#none) :is(.paging button, .all, .views) {
+    min-height: 38px;
+    height: 38px;
+  }
+  div.island main .heading:not(#none) .paging button {
+    width: 38px;
+  }
+  div.island main footer.wrap:not(#none) .return {
+    min-height: 36px;
+    height: 36px;
+  }
+}
+
+div.island .finder .providers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 355px) {
+  div.island .finder .providers button {
+    font-size: 12px;
+    gap: 3px;
+    padding: 0 2px;
+    min-width: 0;
+  }
+  div.island .finder .providers :is(img, svg) {
+    width: 15px;
+    height: 15px;
+  }
+}
+div.island main .return svg {
+  transition: transform 0.43s cubic-bezier(0.2, 0.92, 0.25, 1.28);
+}
+div.island main footer .return::before,
+div.island main footer .return::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 18px;
+  pointer-events: none;
+  border: 1.6px solid var(--line);
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: #bdf6ff;
+  opacity: 0;
+  transform: translateY(5px) scale(0.32);
+  transition:
+    transform 0.38s ease-out,
+    opacity 0.22s;
+}
+div.island main footer .return::after {
+  right: 8px;
+  width: 4px;
+  height: 4px;
+}
+@media (hover: hover) {
+  div.island main footer .return:hover::before {
+    opacity: 1;
+    transform: translate(-3px, -10px);
+  }
+  div.island main footer .return:hover::after {
+    opacity: 0.93;
+    transform: translate(1px, -5px);
+    transition-delay: 65ms;
+  }
+}
+
+/* 分类到达首尾时只反馈，不改变已选内容 */
+div.island main .layout {
+  position: relative;
+  isolation: isolate;
+}
+div.island main .layout aside {
+  position: relative;
+  top: auto;
+  transition:
+    background-color 0.34s,
+    border-color 0.34s;
+}
+div.island main .layout aside.rail-end .rail {
+  mask-image: linear-gradient(90deg, transparent, #000 4%);
+}
+div.island main .layout aside[data-stop] {
+  background: #fffdf5;
+  border-color: #b97b28;
+}
+div.island main .layout aside::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(var(--dir, 90deg), #ffce5490, transparent min(32%, 215px));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+div.island main .layout aside[data-stop='last']::after {
+  --dir: 270deg;
+}
+div.island main .layout aside[data-stop]::after {
+  opacity: 1;
+}
+div.island main .layout aside .cat[aria-pressed='true'] {
+  position: relative;
+  z-index: 1;
+}
+div.island #cards {
+  overflow-anchor: none;
+}
+div.island .layout .heading .paging button[aria-disabled='true'] {
+  cursor: not-allowed;
+  box-shadow: 0 1.5px #71889a !important;
+  background: #e1e9ec !important;
+  border-color: #889daa !important;
+  color: #6b8192 !important;
+  transform: translateY(2px) !important;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.28s,
+    border-color 0.2s,
+    color 0.25s,
+    transform 0.26s;
+}
+div.island .layout .heading .paging button[aria-disabled='true'].at-stop {
+  background: #d5e0e7 !important;
+  color: #536b7b !important;
+  border-color: #8296a5 !important;
+  box-shadow:
+    0 1.5px #71889a,
+    0 0 0 4px #ffca554f !important;
+}
+/* 弹窗和列表内的辅助操作 */
+div.island dialog .modalHead button[aria-label] {
+  color: var(--line) !important;
+  width: 38px;
+  min-height: 38px;
+  height: 38px;
+  margin: -3px -5px -3px 0;
+  border: 0 !important;
+  border-radius: 50%;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition:
+    transform 0.24s,
+    background 0.21s;
+}
+div.island dialog .modalHead button svg {
+  stroke-width: 2.2;
+  transition: transform 0.36s var(--step);
+}
+div.island dialog .modalHead button:is(:hover, :focus-visible) {
+  background: #dfedf2 !important;
+}
+div.island dialog .modalHead button:hover svg {
+  transform: rotate(12deg);
+}
+div.island dialog .modalHead button:active svg {
+  transform: rotate(12deg) scale(0.83);
+}
+div.island .bar .brand svg {
+  transition: transform 0.35s var(--step);
+  transform-origin: 50% 85%;
+}
+div.island .bar .brand:hover svg {
+  transform: translateY(-3px) rotate(-7deg);
+}
+div.island .bar .brand:active svg {
+  transform: scale(1.1, 0.82);
+}
+div.island .heading .views,
+div.island .finder .providers {
+  position: relative;
+  isolation: isolate;
+  border: 1.5px solid #173750;
+  box-shadow: none;
+  --pad: 3px;
+  --count: 2;
+  padding: var(--pad);
+  gap: 0;
+  background: #f4f9fc;
+  border-radius: 24px;
+  display: flex;
+}
+div.island main .heading .views {
+  width: 80px;
+  flex-shrink: 0;
+  --pad: 2px;
+}
+div.island main .heading .views button:active {
+  transform: none;
+}
+div.island .finder .providers {
+  --count: 4;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 16px;
+  --pad: 4px;
+  background: #eaf1f4;
+  border: 1px solid #c3d3d8;
+}
+div.island .heading .views:before,
+div.island .finder .providers:before {
+  content: '';
+  position: absolute;
+  top: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  width: calc((100% - 2 * var(--pad)) / var(--count));
+  transform: translateX(calc(var(--pos, 0) * 100%));
+  transition: transform 0.35s cubic-bezier(0.22, 0.83, 0.24, 1.06);
+  border-radius: 24px;
+  background: var(--line);
+  z-index: -1;
+  pointer-events: none;
+}
+div.island .finder .providers:before {
+  background: var(--gold);
+  border-radius: 12px;
+}
+div.island .finder .providers button[aria-pressed],
+div.island main .heading .views button[aria-pressed] {
+  border: 0;
+  box-shadow: none;
+  background: transparent !important;
+  transition:
+    color 0.22s,
+    transform 0.23s;
+  color: #34516a;
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+  height: 38px;
+  min-height: 0;
+  font-weight: 650;
+}
+div.island .finder .providers button[aria-pressed='true'] {
+  color: var(--line);
+}
+div.island main .heading .views button[aria-pressed] {
+  height: 100%;
+  flex: 1;
+}
+div.island main .heading .views button[aria-pressed='true'] {
+  color: white;
+}
+div.island .finder .providers button svg,
+div.island .finder .providers button img,
+:where(.island) .views svg {
+  transition: transform 0.23s var(--step);
+}
+div.island .providers button:hover :is(svg, img),
+:where(.island) .views button:hover svg {
+  transform: scale(1.11);
+}
+div.island dialog.finder #query {
+  margin-top: 17px;
+  border-radius: 17px;
+  padding: 6px 7px 6px 14px;
+}
+div.island dialog.finder #query button {
+  border-radius: 50%;
+  min-height: 36px;
+  width: 36px;
+  height: 36px;
+  color: var(--line);
+  box-shadow: none;
+  border: 0;
+  background: var(--gold);
+  transition:
+    transform 0.24s var(--step),
+    background-color 0.22s;
+}
+div.island dialog.finder #query button:hover {
+  background: #ffd02b;
+  transform: scale(1.04);
+}
+div.island dialog.finder #query button:active {
+  transform: scale(0.91);
+}
+div.island .finder .hits a svg {
+  transition: transform 0.32s var(--step);
+}
+div.island .finder .hits a:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
+div.island .allcats {
+  gap: 8px;
+  max-height: min(62svh, 505px);
+  overflow: auto;
+  padding: 2px;
+  overscroll-behavior: contain;
+}
+div.island .allcats .cat {
+  min-width: 0;
+  gap: 10px;
+  padding: 0 13px;
+  height: 46px;
+  font-size: 15px;
+  box-shadow: none;
+  border: 0;
+  background: #eaf3f4;
+  border-radius: 13px;
+}
+div.island .allcats .cat:hover {
+  background: #c8f4e1;
+}
+div.island .allcats .cat[aria-pressed='true'] {
+  background: #ffe587;
+}
+div.island .allcats .cat small {
+  margin-left: auto;
+  font-size: 12px;
+}
+div.island main article .go {
+  box-shadow: none;
+}
+div.island main article .langs a {
+  border: 1px solid #224560;
+}
+div.island main article .langs a:hover {
+  background: var(--line);
+  color: #fff;
+}
+div.island .retry,
+div.island .problem button {
+  font-weight: 600;
+  background: none;
+  color: #136b87;
+  border: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 665px) {
+  div.island main .heading .views {
+    width: 72px;
+  }
+  div.island .finder .providers button[aria-pressed] {
+    height: 35px;
+  }
+  div.island .allcats .cat {
+    gap: 5px;
+    padding: 0 9px;
+    height: 41px;
+    font-size: 13px;
+  }
+  div.island .allcats .cat svg {
+    width: 16px;
+    min-width: 16px;
+  }
+  div.island .allcats .cat small {
+    font-size: 11px;
+  }
+  div.island .allcats {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  div.island .allcats .cat {
+    gap: 4px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  div.island .allcats .cat svg {
+    width: 14px;
+    min-width: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  div.island .finder .providers:before,
+  div.island .heading .views:before {
+    left: calc(var(--pad) + (100% - 2 * var(--pad)) / var(--count) * var(--pos, 0)) !important;
+  }
+}
+
+div.island .radio .track .record {
+  overflow: hidden;
+  border: 2px solid var(--line);
+  box-shadow: none;
+  width: 58px;
+  height: 58px;
+  animation: none;
+  flex-shrink: 0;
+}
+div.island .radio .on .record :is(img, svg) {
+  animation: rock 3s alternate ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes rock {
+  from {
+    transform: scale(1.08) rotate(-4deg);
+  }
+  to {
+    transform: scale(1.08) rotate(5deg);
+  }
+}
+div.island .radio .track #play {
+  padding-inline: 18px;
+  flex-shrink: 0;
+  font-size: 15px;
+  white-space: nowrap;
+}
+:where(.island) .radio .track strong {
+  font-size: 17px;
+}
+:where(.island) .seek,
+:where(.island) .playlist-head,
+:where(.island) .playlist button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+:where(.island) .seek {
+  margin: 17px 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+:where(.island) .seek input[type='range'] {
+  appearance: none;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  height: 24px;
+  border-radius: 0;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  accent-color: #0b9087;
+}
+:where(.island) .seek input[type='range']::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, #0b9487 var(--played), #d9e7eb var(--played));
+  height: 6px;
+  border-radius: 10px;
+}
+:where(.island) .seek input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  background: #ffda4f;
+  box-shadow: 0 0 0 2px #123755;
+  height: 11px;
+  width: 11px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  transition: transform 0.22s var(--step);
+}
+:where(.island) .seek input[type='range']:is(:hover, :active)::-webkit-slider-thumb {
+  transform: scale(1.35);
+}
+:where(.island) .seek input[type='range']:focus-visible {
+  outline: 2px solid #0b9487 !important;
+}
+div.island .radio .lyric {
+  background: #def6ef;
+  color: #10675e;
+  padding: 14px 6px;
+  text-align: center;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 550;
+}
+:where(.island) .playlist-head {
+  margin: 13px 0 9px;
+  gap: 4px;
+}
+:where(.island) .playlist-head strong {
+  margin-right: auto;
+  font-size: 17px;
+}
+:where(.island) .playlist-head button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  box-shadow: none;
+  border-radius: 50%;
+}
+:where(.island) .playlist-head button:hover {
+  background: #dcebef;
+}
+:where(.island) .playlist-head button:active {
+  transform: scale(0.87);
+}
+:where(.island) .playlist {
+  position: relative;
+  overflow: auto;
+  max-height: 220px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+:where(.island) .playlist button {
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 44px;
+  width: 100%;
+  padding: 0 12px;
+  gap: 12px;
+  font-size: 14px;
+  border-radius: 11px;
+}
+:where(.island) .playlist button:hover {
+  background: #e3f3f4;
+}
+:where(.island) .playlist button[aria-current='true'] {
+  background: #ffeba1;
+}
+:where(.island) .playlist button b {
+  font-weight: 550;
+}
+:where(.island) .playlist button small {
+  margin-left: auto;
+}
+:where(.island) .playlist button span,
+:where(.island) .playlist button small {
+  font-size: 12px;
+  color: #42617c;
+}
+.island .record img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.island .song-name,
+.island .hits a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.island .playlist :is(b, small),
+.island .lyric {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 410px) {
+  :where(.island) .playlist button {
+    padding-inline: 8px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  :where(.island) .radio .track strong {
+    font-size: 15px;
+  }
+  div.island .radio .track #play {
+    padding-inline: 13px;
+  }
+}
+
+div.island main .layout .heading .paging button[aria-disabled='true'] {
+  height: 40px;
+  min-height: 40px;
+  border-width: 2px;
+}
+div.island main .layout aside .rail {
+  z-index: 1;
+}
+div.island main .layout aside[data-stop]::after {
+  z-index: 0;
+}
+div.island main .layout aside .rail:after {
+  width: 3px;
+}
+div.island main .layout aside .rail .cat {
+  transition:
+    background-color 0.2s,
+    border-color 0.23s;
+}
+@media (max-width: 665px) {
+  div.island main .layout .heading .paging button[aria-disabled='true'] {
+    height: 38px;
+    min-height: 38px;
+  }
+}
+@media (max-height: 690px) {
+  :where(.island) .playlist {
+    max-height: 132px;
+  }
+}
+div.island .radio .playlist-head button,
+:where(.island) .playlist button {
+  color: var(--line);
+}
+div.island .radio .playlist button:active {
+  transform: scale(0.99);
+}
+
+div.island .problem {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  color: #234464;
+  background: #ffffffcf;
+  padding: 20px 12px;
+  border-radius: 16px;
+  font-weight: 500;
+  gap: 14px;
+}
+div.island .problem button,
+div.island button.retry {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 0 3px;
+  text-underline-offset: 4px;
+}
+div.island .problem button:hover,
+div.island button.retry:hover {
+  color: #064662;
+}
+div.island .radio .problem {
+  padding: 12px 0;
+  background: none;
+}
+
+@media (max-width: 620px) {
+  .island .totals i {
+    margin-inline: 3px;
+  }
+}
+/* 第一行靠近视图控件，避开按钮底部和按压行程 */
+#cards.rows article:first-child #visiting {
+  top: -11px;
+}
+@media (width>1200px) {
+  .tiles article:nth-child(4) #visiting {
+    top: -11px;
+  }
+}
+@media (860px<width<=1200px) {
+  .tiles article:nth-child(3) #visiting {
+    top: -11px;
+  }
+}
+@media (620px<width<=860px) {
+  .tiles article:nth-child(2) #visiting {
+    top: -11px;
+  }
+}
+@media (width<=665px) {
+  #cards.rows article:first-child #visiting,
+  #cards.tiles article:nth-child(-n + 2) #visiting {
+    top: -7px;
+    width: 31px;
+    height: 24px;
   }
 }

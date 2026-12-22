@@ -107,101 +107,139 @@ async function run() {
     return { page, requests }
   }
   async function voyage(page) {
-    const sun = page.locator('[data-toy=sun]')
-    const night = () => page.locator('.island').evaluate(el => el.classList.contains('night'))
-    const tap = async (name) => {
-      const box = await page.locator(`[data-toy=${name}] .tap`).boundingBox()
-      const x = box.x + box.width / 2
-      const y = box.y + box.height / 2
-      assert.equal(
-        await page.evaluate(
-          ([x, y]) => document.elementFromPoint(x, y)?.closest('[data-toy]')?.dataset.toy,
-          [x, y],
-        ),
-        name,
-      )
-      if (page.viewportSize().width < 580)
-        await page.touchscreen.tap(x, y)
-      else await page.mouse.click(x, y)
+    assert.equal(await page.locator('#orb').count(), 1)
+    assert.equal(await page.locator('.bayMenu, #logbook').count(), 0)
+    const orb = page.locator('#orb')
+    const start = await page.locator('#eyelids').getAttribute('d')
+    await orb.press('Enter')
+    assert.notEqual(await orb.evaluate(el => getComputedStyle(el).outlineStyle), 'none')
+    assert.equal(await page.locator('.island.night').count(), 1)
+    assert.notEqual(await page.locator('#eyelids').getAttribute('d'), start)
+    await orb.press('Space')
+    assert.equal(await page.locator('#eyelids').getAttribute('d'), start)
+  }
+  async function playScene() {
+    const { page } = await open(1440, 900, false)
+    const hasMotion = selector => page.locator(selector).evaluate(el => el.getAnimations().some(a => a.constructor.name === 'Animation'))
+    for (const [i, id] of ['#hull', '#flight', '#grove', '#birds'].entries()) {
+      const b = page.locator('[data-key]').nth(i)
+      await b.press(i % 2
+        ? 'Space'
+        : 'Enter')
+      assert(await hasMotion(id), id)
+      assert(await b.locator('.trick').count())
     }
-    const counter = () => page.locator('.bayMenu strong').textContent()
-    assert.equal(await page.locator('[data-toy]').count(), 15)
-    assert.equal(await night(), false)
-    for (const id of [
-      'cloud',
-      'tower',
-      'ship',
-      'palm',
-      'crab',
-    ]) await tap(id)
-    await page.waitForSelector('.island.won')
-    for (const letter of await page.locator('[data-key]').all()) await letter.press('Enter')
-    await page.waitForSelector('.island.song')
-    await tap('sun')
-    assert.equal(await night(), true)
-    await tap('balloon')
-    await sun.press('Enter')
-    assert.equal(await counter(), '✓')
-    await sun.press('Space')
-    assert.equal(await counter(), '1/3')
-    await tap('bottle')
+    await page.mouse.move(780, 400)
+    await page.waitForFunction(() => document.querySelector('#gaze').hasAttribute('transform'))
+    await page.locator('#raincloud').press('Enter')
+    assert(await hasMotion('#arc'))
+    await page.locator('#signal').press('Space')
+    assert(await hasMotion('#surprise'))
+    await page.locator('#orb').press('Enter')
+    await page.locator('#raincloud').press('Space')
+    assert(await page.locator('#meteors').evaluate(el => el.getAnimations({ subtree: true }).length > 0))
+    await page.reload()
+    await page.waitForSelector('#balloon')
+    const point = async (s) => {
+      const box = await page.locator(s).boundingBox()
+      return [box.x + box.width / 2, box.y + box.height / 2]
+    }
+    await page.mouse.move(...await point('#charge .dim'))
+    await page.mouse.down()
+    await page.waitForSelector('#balloon.filling')
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+    await page.mouse.up()
+    assert.equal(await page.locator('#balloon.filling').count(), 0)
+    for (const [target, effect] of [
+      ['#charge .dim', '#flight'],
+      ['#hull', '#hull'],
+    ]) {
+      await page.mouse.move(...await point(target))
+      await page.mouse.down()
+      await page.mouse.wheel(0, 100)
+      await page.waitForFunction(() => scrollY > 10)
+      await page.mouse.up()
+      assert(!await hasMotion(effect))
+      await page.evaluate(() => scrollTo(0, 0))
+      await page.waitForFunction(() => scrollY === 0)
+    }
+    await page.locator('#balloon').press('Enter')
+    assert(await hasMotion('#flight'))
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+    assert(!await hasMotion('#flight'))
+    const [x, y] = await point('#hull')
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x + 90, y, { steps: 4 })
+    await page.mouse.up()
+    assert.match(await page.locator('#move').getAttribute('transform'), /translate/)
+    await page.mouse.click(920, 750)
+    await page.waitForSelector('#jump')
+    await page.mouse.move(0, 0)
     await page.locator('#enter').click()
-    await tap('deep')
-    assert.equal(await counter(), '2/3')
-    await tap('shell')
-    await tap('deep')
-    await page.waitForSelector('.treasure')
-    await page.locator('.bayMenu').click()
-    await page.locator('.restart').click()
-    assert.equal(await counter(), '✓')
-    await page.locator('.bayMenu').click()
-    await page.locator('.clear').click()
-    assert.equal(await counter(), '0/5')
+    await page.waitForFunction(() => Math.abs(document.querySelector('main').getBoundingClientRect().top - document.querySelector('header').offsetHeight) < 1)
+    for (const mode of ['tiles', 'rows']) {
+      if (mode === 'rows')
+        await page.locator('.views button').last().click()
+      const cards = page.locator(`#cards.${mode} article`)
+      for (const [i, id] of ['bud', 'fish', 'sparkle'].entries()) {
+        await cards.nth(i).hover()
+        assert.equal(await cards.nth(i).locator('#visiting use').getAttribute('href'), `#${id}`)
+        assert.equal(await page.locator('#visiting').count(), 1)
+      }
+      await page.mouse.move(1, 1)
+      assert.equal(await page.locator('#visiting').count(), 0)
+      await page.locator('.views button').last().focus()
+      await page.keyboard.press('Tab')
+      await page.waitForSelector('#visiting')
+      await page.locator('.all').focus()
+      assert.equal(await page.locator('#visiting').count(), 0)
+    }
+
+    await page.close()
   }
   async function moving() {
     const { page } = await open(1440, 900, false)
-    await page.waitForFunction(
-      () =>
-        document.querySelectorAll('.piece').length === 15
-        && [
-          ...document.querySelectorAll('.piece'),
-        ].every(el => !el.getAnimations().length),
-    )
-    const sun = page.locator('[data-toy=sun] .tap')
+    const sun = page.locator('#orb')
     const turn = async () => {
       const b = await sun.boundingBox()
       await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2)
     }
+    const lit = '#disc .lit'
+    const sky = () => page.locator('#sky stop').first().evaluate(el => getComputedStyle(el).stopColor)
+    const day = await sky()
     await turn()
-    await page.waitForFunction(() => {
-      const opacity = Number(getComputedStyle(document.querySelector('.sun')).opacity)
-      return opacity < 0.92 && opacity > 0.35
-    })
-    await page.setViewportSize({ width: 1280, height: 800 })
-    await page.waitForFunction(
-      () => document.querySelector('.vista').viewBox.baseVal.height === (2 * 1600 * 730) / 1280,
-    )
-    const scene = await page.evaluate(() => ({
-      sun: Number(getComputedStyle(document.querySelector('.sun')).opacity),
-      sky: getComputedStyle(document.querySelector('#sky stop')).stopColor,
-      sea: getComputedStyle(document.querySelector('#sea stop')).stopColor,
-      beam: Number(getComputedStyle(document.querySelector('.beam')).opacity),
-    }))
-    assert(scene.sun > 0 && scene.sun < 1)
-    assert.notEqual(scene.sky, 'rgb(18, 28, 75)')
-    assert.notEqual(scene.sea, 'rgb(70, 191, 185)')
-    assert(scene.beam > 0 && scene.beam < 0.84)
+    await page.waitForFunction((sel) => {
+      const alpha = Number(getComputedStyle(document.querySelector(sel)).opacity)
+      return alpha > 0.18 && alpha < 0.65
+    }, lit)
+    await page.setViewportSize({ width: 1280, height: 780 })
+    await page.waitForFunction(() => Math.abs(document.querySelector('.vista').viewBox.baseVal.width - 1280 * 900 / 780) < 1)
+    const light = await page.locator(lit).first().evaluate(el => Number(getComputedStyle(el).opacity))
+    assert(light > 0 && light < 1)
+    assert.notEqual(await sky(), day)
     await turn()
-    await page.waitForFunction(() => getComputedStyle(document.querySelector('.sun')).opacity === '1')
+    await page.waitForFunction(sel => getComputedStyle(document.querySelector(sel)).opacity === '0', lit)
+    // 回程的 CSS 过渡会缩短，重排后亮度必须继续降低。
+    await turn()
+    await page.waitForFunction(sel => Number(getComputedStyle(document.querySelector(sel)).opacity) > 0.45, lit)
+    await turn()
+    await page.waitForTimeout(190)
+    const before = await page.locator(lit).first().evaluate(el => Number(getComputedStyle(el).opacity))
+    assert(before > 0)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.waitForFunction(() => document.querySelector('.vista').viewBox.baseVal.width === 1440)
+    assert(await page.locator(lit).first().evaluate(el => Number(getComputedStyle(el).opacity)) <= before + 0.001)
+    await page.waitForFunction(sel => getComputedStyle(document.querySelector(sel)).opacity === '0', lit)
     for (let i = 0; i < 30; i++) await turn()
-    await page.waitForFunction(() => getComputedStyle(document.querySelector('.sun')).opacity === '1')
-    assert.equal(await page.locator('.night').count(), 0)
+    await page.waitForFunction(sel => getComputedStyle(document.querySelector(sel)).opacity === '0', lit)
+    assert.equal(await page.locator('.island.night').count(), 0)
     await page.locator('#enter').click()
     await page.waitForFunction(() => scrollY > 200)
     await page.mouse.wheel(0, -100)
     await page.waitForTimeout(220)
     const mid = await page.evaluate(() => scrollY)
-    assert(mid > 0 && mid < 730)
+    assert(mid > 0 && mid < 800)
     await page.waitForTimeout(1150)
     assert.equal(await page.evaluate(() => scrollY), mid)
     await page.locator('.brand').click()
@@ -209,10 +247,63 @@ async function run() {
     await turn()
     await page.locator('#enter').click()
     await page.waitForFunction(
-      () => scrollY === 730 && getComputedStyle(document.querySelector('.moonface')).opacity === '1',
+      () => Math.abs(document.querySelector('main').getBoundingClientRect().top - document.querySelector('header').offsetHeight) <= 1 && getComputedStyle(document.querySelector('#disc .lit')).opacity === '1',
     )
+    await page.locator('#raincloud').press('Enter')
+    const actions = () => page.locator('#scene').evaluate(el => el.getAnimations({ subtree: true }).filter(a => a.constructor.name === 'Animation').length)
+    assert(await actions() > 0)
     await page.evaluate(() => scrollTo(0, 2000))
-    await page.waitForSelector('.parked')
+    await page.waitForSelector('#scene.off')
+    assert.equal(await actions(), 0)
+    await page.evaluate(() => scrollTo(0, 0))
+    await page.waitForSelector('#scene:not(.off)')
+    await page.waitForFunction(() => document.querySelector('#envelope').getAnimations().some(a => a.playState === 'running'))
+    await page.close()
+  }
+  async function remount() {
+    const { page } = await open(390, 844, false)
+    await page.locator('#orb').tap()
+    await page.setViewportSize({ width: 844, height: 390 })
+    await page.waitForSelector('.night #scene')
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.evaluate(() => {
+      history.pushState({}, '', '/missing')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    await page.waitForSelector('.btn-go-home')
+    await page.locator('.btn-go-home').click()
+    await page.waitForSelector('#orb')
+    await page.keyboard.press('/')
+    await page.waitForSelector('dialog[open] input:focus')
+    await page.keyboard.press('Escape')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.locator('#enter').tap()
+    await page.waitForFunction(() => Math.abs(document.querySelector('main').getBoundingClientRect().top - document.querySelector('header').offsetHeight) <= 1)
+    assert.equal(await page.locator('#scene').count(), 1)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    const first = page.locator('article h3 a').first()
+    await first.evaluate(el => el.addEventListener('click', event => event.preventDefault(), { once: true }))
+    await first.tap()
+    assert.equal(await page.locator('#visiting').count(), 0)
+    await page.keyboard.press('Tab')
+    await page.waitForSelector('#visiting')
+    await page.close()
+  }
+  async function slowCategory() {
+    const { page } = await open(1440, 900, false)
+    const gate = Promise.withResolvers()
+    await page.route('**/assets/components-*.js', async (route) => {
+      await gate.promise
+      await route.fallback()
+    })
+    await page.evaluate(() => scrollTo(0, document.querySelector('#hero').offsetHeight - document.querySelector('header').offsetHeight))
+    await page.locator('.paging button').last().click()
+    await page.waitForSelector('.skeleton')
+    assert.equal(await page.locator('#cards a').count(), 0)
+    const visible = await page.locator('.skeleton').first().evaluate(el => Number(getComputedStyle(el).opacity))
+    assert(visible > 0, '分类切换首帧应有可见占位')
+    gate.resolve()
+    await page.waitForSelector('.content[aria-busy="false"] article')
     await page.close()
   }
   async function catalog(page, requests) {
@@ -220,7 +311,7 @@ async function run() {
     await page.waitForSelector('#cards article')
     assert.equal(await count(), 46)
     assert(
-      !requests.some(s => s.startsWith('/public/') || s.includes('/api/') || s.includes('forest-search') || s.includes('MusicPlayer')),
+      !requests.some(s => s.startsWith('/public/') || s.includes('/api/') || s.includes('forest-search') || s.includes('/images/search-icons/') || s.includes('MusicPlayer')),
     )
     const icons = () => new Set(requests.filter(s => s.startsWith('/images/resource-icons/')))
     assert(icons().size < 46)
@@ -267,13 +358,52 @@ async function run() {
     }
     assert.equal(items, 411)
     assert.equal(urls, 471)
+    const arrows = page.locator('.paging button')
+    const checkEnd = async (side) => {
+      const end = side === 0
+        ? 'first'
+        : 'last'
+      const b = arrows.nth(side)
+      const tab = side === 0
+        ? rail.first()
+        : rail.last()
+      await page.waitForSelector('article')
+      assert.equal(await b.getAttribute('aria-disabled'), 'true')
+      const snapshot = await page.locator('article').first().elementHandle()
+      const before = requests.filter(s => s.endsWith('.js')).length
+      for (let i = 0; i < 5; i++) {
+        const box = await b.boundingBox()
+        const tap = page.viewportSize().width < 580
+          ? page.touchscreen.tap.bind(page.touchscreen)
+          : page.mouse.click.bind(page.mouse)
+        await tap(box.x + box.width / 2, box.y + box.height / 2)
+      }
+      await tab.press(side === 0
+        ? 'ArrowLeft'
+        : 'ArrowRight')
+      assert.equal(await tab.getAttribute('aria-pressed'), 'true')
+      assert.equal(await page.locator('aside').getAttribute('data-stop'), end)
+      assert.equal(await page.locator('.shore-tip').count(), 0)
+      assert(await snapshot.evaluate(el => el.isConnected))
+      assert.equal(requests.filter(s => s.endsWith('.js')).length, before)
+      assert(Math.abs((await page.evaluate(() => scrollY)) - top) <= 1)
+      await arrows.nth(1 - side).click()
+      assert.equal(await page.locator('aside').getAttribute('data-stop'), null)
+      assert.equal(await rail.nth(side === 0
+        ? 1
+        : 14).getAttribute('aria-pressed'), 'true')
+    }
+    await checkEnd(1)
+    await page.locator('.all').click()
+    await page.locator('.allcats .cat').first().click()
+    await checkEnd(0)
+    await arrows.first().press('ArrowLeft')
+    assert.equal(await rail.first().getAttribute('aria-pressed'), 'true')
+    await page.waitForFunction(() => document.querySelectorAll('#cards article').length === 46)
+    assert.equal(await page.locator('.choose,.total').count(), 0)
     await page.locator('.views button').last().click()
     await page.waitForSelector('#cards.rows')
-    await page.locator('.choose').click()
-    await page.locator('.allcats .cat').first().click()
-    await rail.first().focus()
-    await page.keyboard.press('ArrowLeft')
-    assert.equal(await rail.last().getAttribute('aria-pressed'), 'true')
+    assert.equal(await page.locator('.views button').last().getAttribute('aria-pressed'), 'true')
     const last = page.locator('article img').last()
     await last.scrollIntoViewIfNeeded()
     await page.waitForFunction(() => {
@@ -303,6 +433,16 @@ async function run() {
       await page.keyboard.press('Escape')
     await page.locator('.search').click()
     const input = page.getByRole('textbox', { name: '关键词' })
+    await page.waitForSelector('.hits a')
+    await page.waitForFunction(() => [
+      ...document.querySelectorAll('.providers img'),
+    ].filter(el => el.naturalWidth).length === 3)
+    const top = async () => (await page.locator('dialog[open]').boundingBox()).y
+    const anchor = await top()
+    for (const provider of ['百度', '谷歌', '必应', '站内']) {
+      await page.getByRole('button', { name: provider }).click()
+      assert.equal(await top(), anchor, provider)
+    }
     await input.fill('Vue')
     await page.waitForSelector('.hits a')
     assert.match(await page.locator('.hits').textContent(), /Vue/)
@@ -325,10 +465,14 @@ async function run() {
       'https://www.google.com/search?q=%E5%89%8D%E7%AB%AF+%26+Vue%2B',
     )
     await page.keyboard.press('Escape')
+    await page.waitForSelector('.search:focus', { timeout: 1500 })
     assert(!requests.some(s => s.startsWith('/public/') || s.startsWith('/api/')))
     await page.locator('.sound').click()
     await page.waitForSelector('.playlist button')
     assert.equal(await page.locator('.playlist button').count(), 15)
+    await page.waitForFunction(() => document.querySelector('.record img')?.naturalWidth > 0)
+    const arrows = await page.locator('.playlist-head button svg path').evaluateAll(nodes => nodes.map(n => n.getAttribute('d')))
+    assert.equal(new Set(arrows).size, 2)
     await page.locator('.track button').click()
     await page.waitForFunction(() => document.querySelector('.lyric')?.textContent.includes('看见灯塔'))
     await page.getByRole('button', { name: '下一首' }).click()
@@ -387,6 +531,9 @@ async function run() {
     await slow.close()
   }
   try {
+    await playScene()
+    await remount()
+    await slowCategory()
     for (const [width, height] of [
       [1440, 900],
       [390, 844],

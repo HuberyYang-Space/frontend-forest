@@ -2,6 +2,7 @@
 import ForestDialog from './ForestDialog.vue'
 import ForestIcon from './ForestIcon.vue'
 import ForestImage from './ForestImage.vue'
+import ForestMark from './ForestMark.vue'
 
 const searchProviders = [
   {
@@ -119,10 +120,10 @@ defineExpose({ open })
 </script>
 
 <template>
-  <ForestDialog ref="dialog" title="搜索">
-    <div class="providers">
+  <ForestDialog ref="dialog" class="finder" title="搜索">
+    <div class="providers" :style="{ '--pos': source }">
       <button :aria-pressed="source === 0" @click="choose(0)">
-        站内
+        <ForestMark />站内
       </button>
       <button
         v-for="(item, i) in searchProviders"
@@ -130,17 +131,14 @@ defineExpose({ open })
         :aria-pressed="source === i + 1"
         @click="choose(i + 1)"
       >
-        {{ item.label }}
+        <img loading="lazy" :src="item.icon" alt="">{{ item.label }}
       </button>
     </div>
-    <form @submit.prevent="submit">
-      <ForestIcon v-if="!source" name="search" /><img
-        v-else
-        width="18"
-        height="18"
-        alt=""
-        :src="searchProviders[source - 1].icon"
-      >
+    <form id="query" @submit.prevent="submit">
+      <span id="queryMark">
+        <ForestIcon v-if="!source" name="book" :size="20" />
+        <img v-else alt="" :src="searchProviders[source - 1].icon">
+      </span>
       <input
         ref="input"
         v-model="keyword"
@@ -152,14 +150,14 @@ defineExpose({ open })
         @keydown="guard"
       >
       <button aria-label="搜索">
-        <ForestIcon name="arrow" />
+        <ForestIcon name="search" :size="19" />
       </button>
     </form>
-    <div ref="hits" class="hits" @scroll.passive="more">
+    <div ref="hits" class="hits" :class="{ outside: !!source }" aria-live="polite" @scroll.passive="more">
       <p v-if="source">
         按回车打开{{ searchProviders[source - 1].label }}搜索
       </p>
-      <button v-else-if="failed" @click="load">
+      <button v-else-if="failed" class="retry" @click="load">
         索引加载失败，点击重试
       </button>
       <p v-else-if="!entries" role="status">
@@ -180,22 +178,3 @@ defineExpose({ open })
     </div>
   </ForestDialog>
 </template>
-
-<style scoped>
-.providers {
-  flex-wrap: wrap;
-}
-.hits a {
-  overflow-wrap: anywhere;
-}
-@media (max-width: 430px) {
-  .island .providers {
-    gap: 6px;
-  }
-  .island .providers button {
-    padding: 8px;
-    flex: 1;
-    white-space: nowrap;
-  }
-}
-</style>

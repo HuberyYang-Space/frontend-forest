@@ -3,6 +3,7 @@ defineProps<{ name: string, size?: number }>()
 const shapes: Record<string, string> = {
   arrow: 'M5 19L19 5M6 5H19V18',
   back: 'M5 12L12 5L19 12M12 5V20',
+  dive: 'M12 3V21M5 14L12 21L19 14',
   down: 'M5 9L12 16L19 9',
   left: 'M15 5L8 12L15 19',
   right: 'M9 5L16 12L9 19',

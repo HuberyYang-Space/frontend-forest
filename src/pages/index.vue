@@ -2,6 +2,7 @@
 import BaseSearchEngine from '~/components/BaseSearchEngine.vue'
 import ForestDialog from '~/components/ForestDialog.vue'
 import ForestIcon from '~/components/ForestIcon.vue'
+import ForestMark from '~/components/ForestMark.vue'
 import Nav from '~/components/Nav.vue'
 import ResourceCatalog from '~/components/ResourceCatalog.vue'
 import { resourceCategories } from '~/data/resource-categories'
@@ -35,6 +36,7 @@ async function openPlayer() {
   }
 }
 const resourceCount = resourceCategories.reduce((total, category) => total + category.count, 0)
+const actions = ['扬帆出航', '飞上云端', '长出新芽', '惊起归鸟']
 const year = new Date().getFullYear()
 let harbor: ReturnType<typeof mountHarbor> | undefined
 onMounted(() => {
@@ -48,20 +50,9 @@ onBeforeUnmount(() => harbor?.destroy())
     <header>
       <div class="wrap bar">
         <button class="brand" aria-label="前端森林，回到首页">
-          <svg width="36" height="36" aria-hidden="true" viewBox="0 0 40 40" fill="currentColor">
-            <path
-              stroke="#25294e"
-              stroke-width="2.5"
-              fill="#47dc90"
-              d="M16 4Q20-1 24 4L33 15Q35 19 31 20L38 29Q40 35 32 35H8Q0 35 2 29L9 20Q5 19 7 15Z"
-            />
-            <path stroke="#282550" stroke-width="3" stroke-linecap="round" d="M14 23v2m12-2v2" />
-            <path d="M17 27q3 6 6 0Z" /></svg>前端森林
+          <ForestMark />前端森林
         </button>
         <Nav />
-        <button class="bayMenu" aria-haspopup="dialog" aria-controls="logbook">
-          <svg /><span /><strong />
-        </button>
         <button class="search" aria-label="搜索资源或网页" @click="search?.open()">
           <ForestIcon name="search" :size="19" /><span>搜索资源或网页</span><kbd>/</kbd>
         </button>
@@ -74,52 +65,49 @@ onBeforeUnmount(() => harbor?.destroy())
       </div>
     </header>
     <section id="hero">
-      <div class="wordmark">
+      <div id="scene" />
+      <div id="sign">
         <h1 aria-label="前端森林">
-          <span
+          <b
             v-for="(c, i) in '前端森林'"
             :key="c"
             role="button"
             tabindex="0"
-            :aria-label="`弹奏${c}字`"
+            :aria-label="`${c}，${actions[i]}`"
             :data-key="i"
-          >{{ c }}</span>
+          ><span class="glyph">{{ c }}</span></b>
         </h1>
         <p>前端资源一站式导航</p>
         <button id="enter">
-          潜入资源海 <ForestIcon name="down" />
+          潜入资源海 <ForestIcon name="dive" />
         </button>
       </div>
-      <div class="journey" />
     </section>
     <main>
       <div class="land">
         <div class="intro wrap">
           <div>
-            <h1>海底资源库<span>!</span></h1>
-            <p>
-              <ForestIcon name="folder" />{{ resourceCategories.length }} 个分类 <i /><ForestIcon
-                name="book"
-              />{{ resourceCount }} 项资源
-            </p>
+            <div class="totals" aria-label="资源统计">
+              <span><svg viewBox="0 0 40 36" aria-hidden="true"><g stroke="#102d4b" stroke-width="2.6" stroke-linejoin="round"><path fill="#ffae37" d="M3 30V7Q3 3 7 3H15L20 8H33Q36 8 36 12V30Z" /><path fill="#fff9dd" d="M8 26V11H31V26Z" /><path fill="#ffe76a" d="M3 29L6 17Q7 14 10 14H35Q39 14 38 18L35 29Q34 33 30 33H7Q3 33 3 29Z" /></g><path d="M14 20H30" stroke="#fff8bf" stroke-width="3" stroke-linecap="round" /></svg><strong>{{ resourceCategories.length }}</strong> 个分类</span><i /><span><svg viewBox="0 0 40 36" aria-hidden="true"><g stroke="#102d4b" stroke-width="2.6" stroke-linejoin="round"><path fill="#45e4a4" d="M2 8H38V32Q26 29 20 34Q12 30 2 32Z" /><path fill="#fffbea" d="M5 4Q13 2 20 7Q27 2 35 4V27Q26 25 20 30Q13 26 5 27ZM20 7V30" /><path fill="#ff7459" d="M25 5V17L28 14L31 16V4Z" /></g><path stroke="#83b7c2" stroke-width="2" stroke-linecap="round" d="M10 11l5 1m-5 5 5 1" /></svg><strong>{{ resourceCount }}</strong> 项资源</span>
+            </div>
           </div>
         </div>
       </div>
-      <ResourceCatalog @change="harbor?.signalCategory()" />
+      <ResourceCatalog />
       <footer class="wrap">
-        © HuberyYang 2022 – {{ year }}
+        <span>© HuberyYang 2022 – {{ year }}</span>
         <button class="return">
-          返回首页 <ForestIcon name="back" :size="17" />
+          <span>返回首页</span> <ForestIcon name="back" :size="17" />
         </button>
       </footer>
     </main>
-    <ForestDialog ref="music" class="music" title="音乐播放器">
+    <ForestDialog ref="music" class="radio" title="音乐播放器">
       <component :is="MusicPlayer" v-if="MusicPlayer" ref="player" />
       <p v-else-if="playerLoading" role="status">
         正在加载播放器…
       </p>
-      <p v-else role="alert">
-        播放器加载失败。<button @click="openPlayer">
+      <p v-else class="problem" role="alert">
+        播放器加载失败。<button class="retry" @click="openPlayer">
           重新加载
         </button>
       </p>

@@ -1,234 +1,523 @@
-export const colors = [
-  '#ff6d88',
-  '#ffda3d',
-  '#9bfbce',
-  '#fffad5',
-  '#ff9254',
-  '#b8a4ff',
-]
-export const random = (from, to) => from + Math.random() * (to - from)
-export const element = (x, y) => `translate(${x}px,${y}px)`
-export function createEffects(fx, isMobile, paused) {
-  // 特效都跟随场景坐标，滚动期间不会贴在屏幕上。
-  function particle(
-    kind,
-    x,
-    y,
-    size,
-    frames,
-    time,
-    delay = 0,
-    ink = colors[Math.floor(Math.random() * colors.length)],
-    height = size,
-  ) {
-    if (paused() || fx.childElementCount >= 118)
-      return
-    const bit = document.createElement('i')
-    bit.className = kind
-    bit.style.cssText = `left:${x - size / 2}px;top:${y - height / 2}px;width:${size}px;height:${
-      height
-    }px;--tone:${ink}`
-    if (kind === 'note') {
-      bit.textContent = Math.random() > 0.5
-        ? '♪'
-        : '♫'
-    }
-    fx.append(bit)
-    const anim = bit.animate(frames, {
-      duration: time,
-      delay,
-      fill: 'both',
-      easing: 'linear',
-    })
-    anim.onfinish = anim.oncancel = () => bit.remove()
-  }
-  function pop({ x, y }, kind = 'star', count = 8, radius = 90, delay = 0) {
-    const r = isMobile()
-      ? radius * 0.64
-      : radius
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + random(-0.12, 0.12)
-      const d = random(r * 0.58, r * 1.24)
-      const dx = d * Math.cos(a)
-      const dy = d * Math.sin(a)
-      const size = random(10, 23) * (isMobile()
-        ? 0.78
-        : 1)
-      particle(
-        kind,
-        x,
-        y,
-        size,
-        [
-          { transform: 'scale(.05)', opacity: 0 },
-          { transform: `${element(dx * 0.55, dy * 0.55)} scale(1.12)`, opacity: 1, offset: 0.3 },
-          {
-            transform: `${element(dx, dy + (kind === 'bubble'
-              ? -39
-              : 17))} rotate(70deg) scale(.22)`,
-            opacity: 0,
-          },
-        ],
-        random(520, 930),
-        delay + random(0, 85),
-      )
-    }
-  }
-  function rings({ x, y }, n = 3) {
-    for (let i = 0; i < n; i++) {
-      particle(
-        'ring',
-        x,
-        y,
-        74,
-        [
-          { transform: 'scale(.25)', opacity: 0 },
-          { transform: 'scale(1.22)', opacity: 0.95, offset: 0.35 },
-          { transform: `scale(${isMobile()
-            ? 2.8
-            : 4.5})`, opacity: 0 },
-        ],
-        980,
-        205 * i,
-      )
-    }
-  }
-  function rain({ x, y, w, h }) {
-    const drop = isMobile()
-      ? 95
-      : 154
-    for (let i = 0; i < 29; i++) {
-      const dx = random(-0.4, 0.4) * w
-      particle(
-        'drop',
-        x + dx,
-        y + h * 0.2,
-        4,
-        [
-          { opacity: 0, transform: 'translateY(0)' },
-          { opacity: 1, offset: 0.23 },
-          {
-            opacity: 0,
-            transform: element(-9, drop),
-          },
-        ],
-        random(450, 670),
-        i * 29,
-        '#4aa1f6',
-        random(11, 19),
-      )
-    }
-  }
-  function leap({ x, y, h, w }) {
-    for (let i = 0; i < 24; i++) {
-      const d = random(0.04, 0.66) * w * (i % 2
-        ? -1
-        : 1)
-      const high = h * random(0.8, 1.5)
-      particle(
-        'bubble',
-        x - w * 0.17,
-        y - h * 0.41,
-        random(7, 17),
-        [
-          { transform: 'scale(.15)', opacity: 1 },
-          {
-            transform: element(d * 0.27, -high * 0.84),
-            offset: 0.32,
-          },
-          {
-            transform: element(d * 0.48, -high),
-            offset: 0.47,
-          },
-          {
-            transform: element(d * 0.72, -high * 0.83),
-            offset: 0.67,
-          },
-          { transform: `${element(d, h * 0.18)} scale(.4)`, opacity: 0 },
-        ],
-        random(860, 1200),
-        100 + i * 12,
-      )
-    }
-  }
-  function meteor(x, y) {
-    const length = isMobile()
-      ? 76
-      : 145
-    particle(
-      'meteor',
-      x,
-      y,
-      length,
-      [
-        { opacity: 0, transform: 'rotate(-28deg) scaleX(.2)' },
-        { opacity: 1, transform: `${element(-length * 0.75, length * 0.4)} rotate(-28deg)`, offset: 0.35 },
-        { opacity: 0, transform: `${element(-length * 2.6, length * 1.38)} rotate(-28deg) scaleX(.3)` },
-      ],
-      940,
-      0,
-      '#fff79e',
-      4,
-    )
-  }
-  function fly(kind, x, y, width, start, via, end, time, delay = 0) {
-    if (paused() || fx.childElementCount >= 114)
-      return
-    const ship = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-    const whale = kind === 'happywhale'
-    ship.setAttribute('viewBox', whale ? '-149 -157 320 249' : '-38 -25 93 57')
-    ship.style.cssText = `width:${width}px;left:${x}px;top:${y}px;overflow:visible`
-    ship.innerHTML = `<use href="#${kind}"/>${
-      whale
-        ? '<use href="#bud" transform="translate(-30,-72) scale(.68)"/><use href="#crown" transform="translate(-30,-128) scale(.78)"/>'
-        : ''
-    }`
-    fx.append(ship)
-    const anim = ship.animate(
-      [
-        { transform: start, opacity: 0 },
-        { opacity: 1, offset: 0.09 },
-        { transform: via, opacity: 1, offset: 0.5 },
-        { opacity: 1, offset: 0.9 },
-        { transform: end, opacity: 0 },
-      ],
-      {
-        duration: time,
-        delay,
-        fill: 'both',
-        easing: 'ease-in-out',
-      },
-    )
-    anim.onfinish = anim.oncancel = () => ship.remove()
-  }
-  function shoal({ x, y }, count = 6) {
-    const dist = isMobile()
-      ? 110
-      : 189
-    for (let i = 0; i < count; i++) {
-      const row = random(-35, 32)
-      fly(
-        'fish',
-        x,
-        y + row,
-        random(20, 45),
-        `${element(dist, 0)} scale(.25)`,
-        `${element(-6, row)} rotate(-12deg)`,
-        `${element(-dist, 0)} scale(.6)`,
-        random(1350, 1850),
-        i * 108,
-      )
-    }
-  }
+// 同一部件只保留最后一次交互。避免每个雨滴在写入样式后都同步查询动画。
+const running = new WeakMap()
+function playEffect(el, frames, options) {
+  running.get(el)?.cancel()
+  const animation = el.animate(frames, options)
+  running.set(el, animation)
+  return animation
+}
 
+export function animatePart(el, frames, duration, delay = 0) {
+  el.style.transformBox = 'fill-box'
+  el.style.transformOrigin = 'center'
+  return playEffect(el, frames, {
+    duration,
+    delay,
+    easing: 'ease-in-out',
+  })
+}
+const sprites = [
+  '<path d="M4 49H55M16 68H42M28 30H48" fill="none" stroke="#fffcdf" stroke-width="8" stroke-linecap="round"/><path d="M52 24L91 49L52 74L62 49Z" stroke="#102e48" fill="#ffe456" stroke-width="5" stroke-linejoin="round"/>',
+  '<circle cx="51" cy="48" r="32" fill="#d6fbff" fill-opacity=".7" stroke="#fffef9" stroke-width="6"/><path d="M32 41Q34 30 49 28" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>',
+  '<g stroke="#133d47" stroke-width="5" stroke-linejoin="round"><path d="M49 95Q54 63 43 47" stroke-width="7" fill="none"/><path d="M51 66Q4 69 6 22Q49 22 51 66" fill="#7ae868"/><path d="M50 57Q50 11 95 10Q97 53 50 57" fill="#34db90"/></g>',
+  '<path d="M3 35Q35 28 51 54Q64 25 97 26Q74 35 55 67L46 68Q30 42 3 35Z" fill="#fffaf1" stroke="#163851" stroke-width="5" stroke-linejoin="round"/>',
+]
+export function flourish(b, i, reduce) {
+  const span = b.querySelector('.glyph')
+  b.querySelectorAll('.trick').forEach(o => o.remove())
+  const poses = [
+    [
+      'none',
+      'translateX(-.07em) skewX(7deg)',
+      'translateX(.11em) skewX(-9deg)',
+      'translateX(-.03em)',
+      'none',
+    ],
+    [
+      'none',
+      'translateY(.07em) scale(1.04,.9)',
+      'translateY(-.2em) rotate(5deg)',
+      'translateY(.025em)',
+      'none',
+    ],
+    [
+      'none',
+      'scale(1.11,.86)',
+      'scale(.94,1.13)',
+      'scale(1.05,.97)',
+      'none',
+    ],
+    [
+      'none',
+      'rotate(-11deg)',
+      'rotate(9deg)',
+      'rotate(-4deg)',
+      'none',
+    ],
+  ][i]
+  playEffect(span, reduce.matches
+    ? [
+        {
+          color: '#7cf5bc',
+        },
+        {
+          color: '#7cf5bc',
+          offset: 0.6,
+        },
+        {},
+      ]
+    : poses.map(transform => ({
+        transform,
+      })), {
+    duration: [670, 920, 810, 830][i],
+    easing: 'ease-in-out',
+  })
+  if (reduce.matches)
+    return
+  for (let j = 0; j < [1, 5, 1, 3][i]; j++) {
+    const item = document.createElement('span')
+    item.className = `trick t${i}`
+    item.setAttribute('aria-hidden', 'true')
+    item.innerHTML = `<svg viewBox="0 0 100 100">${sprites[i]}</svg>`
+    b.append(item)
+    const side = j % 2
+      ? -1
+      : 1
+    const path = [
+      ['translate(-42%,90%) scale(.2)', 'translate(5%,90%)', 'translate(160%,80%) scale(.7)'],
+      ['translate(0,220%) scale(.1)', `translate(${side * (50 + j * 30)}%,30%) scale(.74)`, `translate(${side * (85 + j * 40)}%,-130%)`],
+      [
+        'translateY(57%) scale(.05)',
+        'translateY(0) scale(1.07)',
+        'translateY(8%) scale(.92)',
+        'translateY(42%) scale(.2)',
+      ],
+      ['translate(-24%,130%) scale(.3)', `translate(${42 + j * 33}%,${j * 21}%)`, `translate(${203 + j * 65}%,-80%) scale(.52)`],
+    ][i]
+    const animation = item.animate(path.map((transform, k) => ({
+      transform,
+      opacity: k === 0 || k === path.length - 1
+        ? 0
+        : 1,
+    })), {
+      duration: [740, 1060, 1470, 1170][i],
+      delay: j * 82,
+      fill: 'both',
+      easing: 'ease-out',
+    })
+    animation.onfinish = animation.oncancel = () => item.remove()
+  }
+}
+export function sceneEffects(scene, reduce, isNight, sail) {
+  const $ = s => scene.querySelector(s)
+  const W = scene.querySelector('svg').viewBox.baseVal.width
+  function fx(selector, frames, ms, delay = 0) {
+    const el = $(selector)
+    if (reduce.matches) {
+      if (frames.some(f => f.opacity !== undefined)) {
+        playEffect(el, {
+          opacity: [0.9, 0.9, 0],
+        }, {
+          duration: 850,
+        })
+      }
+      return
+    }
+    animatePart(el, frames, ms, delay)
+  }
+  const balloon = $('#balloon')
+  function labels() {
+    balloon.setAttribute('aria-label', isNight()
+      ? '点亮星灯，按住再松手划过流星'
+      : '轻点放飞，按住蓄力后松手飞得更高')
+    $('#raincloud').setAttribute('aria-label', isNight()
+      ? '轻点云朵，落下星雨'
+      : '轻点云朵，雨后看彩虹')
+  }
+  labels()
+  function fly(power) {
+    balloon.classList.remove('filling')
+    const high = (W < 900
+      ? 111
+      : 79) + power * (W < 900
+      ? 111
+      : 94)
+    if (!reduce.matches) {
+      fx('#flight', [
+        {
+          transform: 'none',
+        },
+        {
+          transform: `translate(-16px,-${high}px) rotate(-8deg)`,
+          offset: 0.37,
+        },
+        {
+          transform: `translate(8px,-${high * 0.75}px) rotate(6deg)`,
+          offset: 0.65,
+        },
+        {
+          transform: 'none',
+        },
+      ], 2320 + power * 1050)
+      fx('#fire', [
+        {
+          opacity: 1,
+        },
+        {
+          opacity: 1,
+        },
+        {
+          opacity: 0,
+        },
+      ], 880 + power * 550)
+      fx('#birds', [
+        {
+          transform: 'none',
+        },
+        {
+          transform: 'translate(68px,-37px)',
+        },
+        {
+          transform: 'none',
+        },
+      ], 2200)
+      fx('#pennant', [
+        {
+          transform: 'none',
+        },
+        {
+          transform: 'skewY(-16deg) scale(1.19,.85)',
+        },
+        {
+          transform: 'none',
+        },
+      ], 985)
+    }
+    else {
+      playEffect($('#fire'), {
+        opacity: [1, 1, 0],
+      }, {
+        duration: 1100,
+      })
+    }
+    if (isNight())
+      meteors()
+  }
+  function meteors() {
+    scene.querySelectorAll('#meteors>g>g').forEach((o, i) => {
+      playEffect(o, reduce.matches
+        ? [
+            {
+              opacity: 0,
+            },
+            {
+              opacity: 1,
+            },
+            {
+              opacity: 0,
+            },
+          ]
+        : [
+            {
+              opacity: 0,
+              transform: 'translate(80px,-33px)',
+            },
+            {
+              opacity: 1,
+              offset: 0.35,
+            },
+            {
+              opacity: 0,
+              transform: 'translate(-224px,92px)',
+            },
+          ], {
+        delay: i * 140,
+        duration: 1090,
+        easing: 'ease-out',
+      })
+    })
+  }
+  function rain() {
+    const night = isNight()
+    $('#drops').setAttribute('opacity', '1')
+    $('#drops').querySelectorAll('path').forEach((d, i) => {
+      d.setAttribute('stroke', night ? '#fff6ad' : '#1481d1')
+      playEffect(d, reduce.matches
+        ? [
+            {
+              opacity: 0.9,
+            },
+            {
+              opacity: 0.9,
+            },
+            {
+              opacity: 0,
+            },
+          ]
+        : [
+            {
+              opacity: 0,
+              transform: 'translate(0,0)',
+            },
+            {
+              opacity: 1,
+              offset: 0.22,
+            },
+            {
+              opacity: 0,
+              transform: 'translate(-24px,127px)',
+            },
+          ], {
+        duration: reduce.matches
+          ? 1200
+          : 640 + i % 4 * 70,
+        iterations: reduce.matches ? 1 : 3,
+        delay: i * 257 % 503,
+        easing: 'ease-in',
+      })
+    })
+    fx('#puff', [
+      {
+        transform: 'none',
+      },
+      {
+        transform: 'scale(1.15,.74)',
+      },
+      {
+        transform: 'scale(.94,1.1)',
+      },
+      {
+        transform: 'none',
+      },
+    ], 743)
+    if (night) {
+      meteors()
+      return
+    }
+    const arc = $('#arc')
+    playEffect(arc, [
+      {
+        opacity: 0,
+      },
+      {
+        opacity: 0.89,
+        offset: 0.25,
+      },
+      {
+        opacity: 0.72,
+        offset: 0.7,
+      },
+      {
+        opacity: 0,
+      },
+    ], {
+      duration: 3460,
+      delay: reduce.matches ? 0 : 865,
+    })
+    if (!reduce.matches) {
+      arc.querySelectorAll('path').forEach((o, i) => {
+        playEffect(o, [
+          {
+            strokeDasharray: '0 1',
+          },
+          {
+            strokeDasharray: '1 1',
+          },
+        ], {
+          duration: 1310,
+          delay: 860 + i * 55,
+          easing: 'ease-out',
+          fill: 'backwards',
+        })
+      })
+    }
+  }
+  function ripple(x, y) {
+    const pool = $('#pool')
+    pool.setAttribute('transform', `translate(${x} ${y})`)
+    pool.innerHTML = `${Array.from({
+      length: 3,
+    }, (_, i) => `<ellipse rx="${62 + i * 13}" ry="${10 + i * 2}" fill="none" stroke="#ffffe7" stroke-width="2.2" opacity="0"/>`).join('')}<g opacity="0" id="jump"><path d="M-17 0Q-3 -14 15 -2L26 -10V9L14 2Q-3 14 -17 0" fill="#ffc75a"/><circle cx="-10" cy="-1" r="2" fill="#18314d"/></g>`
+    pool.querySelectorAll('ellipse').forEach((o, i) => {
+      o.style.transformOrigin = '0 0'
+      playEffect(o, [
+        {
+          opacity: 0,
+          transform: 'scale(.02)',
+        },
+        {
+          opacity: 1,
+          offset: 0.31,
+        },
+        {
+          opacity: 0,
+          transform: 'scale(1.32)',
+        },
+      ], {
+        duration: 1140,
+        delay: i * 202,
+      })
+    })
+    fx('#jump', [
+      {
+        opacity: 0,
+        transform: 'translate(40px,2px) rotate(60deg)',
+      },
+      {
+        opacity: 1,
+        transform: 'translate(25px,-28px) rotate(42deg)',
+      },
+      {
+        opacity: 1,
+        transform: 'translate(0,-38px)',
+      },
+      {
+        opacity: 1,
+        transform: 'translate(-25px,-28px) rotate(-47deg)',
+      },
+      {
+        opacity: 0,
+        transform: 'translate(-46px,4px) rotate(-80deg)',
+      },
+    ], 856, 136)
+  }
+  function signal() {
+    fx('#flash', [
+      {
+        opacity: 0,
+        transform: 'rotate(18deg)',
+      },
+      {
+        opacity: 1,
+        transform: 'rotate(-6deg)',
+      },
+      {
+        opacity: 0,
+        transform: 'rotate(-18deg)',
+      },
+    ], 1490)
+    fx('#surprise', [
+      {
+        opacity: 0,
+        transform: 'translateY(22px) scale(.25)',
+      },
+      {
+        opacity: 1,
+        transform: 'translateY(-15px) rotate(-13deg)',
+      },
+      {
+        opacity: 1,
+        transform: 'rotate(15deg)',
+      },
+      {
+        opacity: 0,
+        transform: 'translateY(15px) scale(.2)',
+      },
+    ], 1980, 355)
+    fx('#spray', [
+      {
+        opacity: 0,
+        transform: 'scale(.1)',
+      },
+      {
+        opacity: 0.93,
+        transform: 'scale(1.1)',
+      },
+      {
+        opacity: 0,
+        transform: 'scale(1.6,.35)',
+      },
+    ], 1350, 1440)
+  }
+  function wind(tap) {
+    if (tap)
+      sail()
+    fx('#hull', [
+      {
+        transform: 'none',
+      },
+      {
+        transform: 'translateY(-14px) rotate(-6deg)',
+      },
+      {
+        transform: 'none',
+      },
+    ], 960)
+    fx('#wake', [
+      {
+        transform: 'none',
+      },
+      {
+        transform: 'scale(1.7,1.35)',
+      },
+      {
+        transform: 'none',
+      },
+    ], 1340)
+    fx('#birds', [
+      {
+        transform: 'none',
+      },
+      {
+        transform: 'translate(72px,-25px)',
+      },
+      {
+        transform: 'none',
+      },
+    ], 2600)
+  }
+  function change() {
+    labels()
+    running.get($('#arc'))?.cancel()
+    $('#drops').setAttribute('opacity', '0')
+    if (!isNight())
+      scene.querySelectorAll('#meteors>g>g').forEach(o => running.get(o)?.cancel())
+  }
+  function letter(i) {
+    if (i === 0)
+      wind(true)
+    if (i === 1)
+      fly(0.62)
+    if (i === 2) {
+      fx('#grove', [
+        {
+          transform: 'none',
+        },
+        {
+          transform: 'skewX(-6deg) scaleY(1.08)',
+        },
+        {
+          transform: 'skewX(3deg)',
+        },
+        {
+          transform: 'none',
+        },
+      ], 1370)
+    }
+    if (i === 3) {
+      fx('#birds', [
+        {
+          transform: 'none',
+        },
+        {
+          transform: 'translate(90px,-52px) rotate(8deg)',
+        },
+        {
+          transform: 'translate(-24px,-23px)',
+        },
+        {
+          transform: 'none',
+        },
+      ], 2530)
+    }
+  }
   return {
-    particle,
-    pop,
-    rings,
     rain,
-    leap,
-    meteor,
+    ripple,
+    signal,
+    wind,
+    change,
+    letter,
     fly,
-    shoal,
   }
 }
