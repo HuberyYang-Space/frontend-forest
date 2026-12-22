@@ -2,10 +2,9 @@
 import ForestIcon from './ForestIcon.vue'
 
 const links = [
+  ['主页', 'https://react.huberyyang.site'],
   ['博客', 'https://blog.huberyyang.site'],
   ['GitHub', 'https://github.com/Hub-yang'],
-  ['主页', 'https://react.huberyyang.site'],
-  ['音乐', 'https://music.huberyyang.site'],
 ]
 </script>
 

@@ -286,6 +286,21 @@ async function run() {
     await page.locator('.brand').click()
   }
   async function panels(page, requests) {
+    const menu = page.getByRole('button', { name: '网站导航' })
+    const collapsed = await menu.isVisible()
+    if (collapsed)
+      await menu.click()
+    const links = page.getByRole('navigation').getByRole('link')
+    assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => [
+      a.textContent.trim(),
+      a.href,
+    ])), [
+      ['主页', 'https://react.huberyyang.site/'],
+      ['博客', 'https://blog.huberyyang.site/'],
+      ['GitHub', 'https://github.com/Hub-yang'],
+    ])
+    if (collapsed)
+      await page.keyboard.press('Escape')
     await page.locator('.search').click()
     const input = page.getByRole('textbox', { name: '关键词' })
     await input.fill('Vue')
@@ -381,7 +396,7 @@ async function run() {
       await catalog(page, requests)
       console.log(width, '目录、布局与图标通过')
       await panels(page, requests)
-      console.log(width, '搜索与播放器通过')
+      console.log(width, '导航、搜索与播放器通过')
       await page.close()
     }
     await recoverPlayer()

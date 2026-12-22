@@ -20,6 +20,10 @@
 - Vite 冷启动时首次打开播放器会因补做依赖优化而重载页面，取消歌单请求。将 APlayer 和 Axios 加入预构建后，独立无头 Chrome 在桌面、模拟窄屏空缓存及桌面已有缓存下，均只请求一次文档。首屏无歌单或媒体请求，打开后只查一次歌单。使用真实歌单和本地媒体夹具验证播放、歌词、封面和切歌通过。
 - `pnpm test` 18/18、`pnpm lint`、`CHOKIDAR_USEPOLLING=true pnpm build --outDir <临时目录>/dist`、`pnpm test:browser <临时目录>/dist` 均通过。新增[代理回归](../tests/playlist.test.mjs)可检出公开代理缺失、旧代理残留、目标错误和来源改写关闭。清理前后 453 个生产文件的相对路径及 SHA-256 逐项一致。
 
+### 2026-12-22 导航调整
+
+[代理清理发布](https://github.com/HuberyYang-Space/frontend-forest/actions/runs/50934286601)后，[桌面和手机导航](../src/components/Nav.vue)及交互稿统一改为「主页、博客、GitHub」，移除音乐外链，保留站内播放器。新增[浏览器回归](../tests/browser/harbor.mjs)在旧构建上检出顺序错误和多余链接。调整后复跑上方四项检查均通过。另用独立 Chrome 在 1440、961、390、320 像素宽度核对站点构建与交互稿，三个地址和点击区域均正确，无横向溢出。
+
 ### 2026-12-22 旧服务退役后复验
 
 在 `0fb82fd` 上使用 Node.js 26.15.1、pnpm 12.29.0、Chrome 159。线上首页和播放器 JS、CSS 与本地构建逐字节一致。
