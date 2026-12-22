@@ -5,6 +5,15 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>前端森林</title>
+    <style>
+      #app:empty::before,
+      #app > div:empty::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(#46bffa, #8ce0fa 24%, #fff0c4 48%, #ffbf92 67%, #89f2de 68%, #0988b2);
+      }
+    </style>
   </head>
   <body>
     <div id="app"></div>

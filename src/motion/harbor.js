@@ -1,6 +1,6 @@
 import { coralScene } from './art'
 import { daylight } from './daylight'
-import { animatePart, flourish } from './effects'
+import { animatePart, flourish, startVoyage } from './effects'
 import { bindScene } from './interaction'
 import { replaceScene } from './sceneColors'
 import { createSound } from './sound'
@@ -29,6 +29,7 @@ export function mountHarbor(root) {
   let anchor
   let scale
   let controls
+  let voyage
   const notes = createSound()
   let layers = []
   let raf = 0
@@ -93,6 +94,7 @@ export function mountHarbor(root) {
     const focus = scene.contains(document.activeElement)
       ? document.activeElement.id
       : null
+    voyage?.cancel()
     controls?.reset()
     replaceScene(scene, art.svg)
     anchor = art.anchor
@@ -109,11 +111,14 @@ export function mountHarbor(root) {
     paint()
   }
   function stopEffects() {
+    voyage?.cancel()
     controls.reset()
     // CSS 常驻动画由 off 或减少动态效果的媒体查询控制，只清掉临时交互。
-    for (const animation of scene.getAnimations({ subtree: true })) {
-      if (!('animationName' in animation || 'transitionProperty' in animation))
-        animation.cancel()
+    for (const part of [scene, title]) {
+      for (const animation of part.getAnimations({ subtree: true })) {
+        if (!('animationName' in animation || 'transitionProperty' in animation))
+          animation.cancel()
+      }
     }
   }
   function paint() {
@@ -148,8 +153,6 @@ export function mountHarbor(root) {
         dy -= phase * 46
       if (y === -139)
         dy -= phase * 25
-      if (y === -41)
-        dy += phase * 15
       const zoom = near && x !== 0
         ? 1 + phase * 0.063
         : 1
@@ -198,7 +201,11 @@ export function mountHarbor(root) {
     'pointerdown',
     'keydown',
   ]) {
-    listen(window, e, stop, {
+    listen(window, e, (event) => {
+      stop()
+      if (!event.target.closest?.('#yacht'))
+        voyage?.hurry()
+    }, {
       passive: true,
     })
   }
@@ -289,13 +296,15 @@ export function mountHarbor(root) {
   listen(cards, 'focusin', peek)
   listen(cards, 'focusout', leave)
   render()
+  if (!motion.matches && !document.hidden && !scrollY)
+    voyage = startVoyage(root, layers, W, scale)
   const observer = new ResizeObserver(render)
   for (const el of [hero, header, intro]) observer.observe(el)
   return {
     destroy() {
+      stopEffects()
       stop()
       cancelAnimationFrame(raf)
-      controls.reset()
       notes.dispose()
       face.stop()
       observer.disconnect()

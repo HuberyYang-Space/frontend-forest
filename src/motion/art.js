@@ -50,11 +50,16 @@ export function coralScene(W, depth, nightMode) {
     color('#006caa', '#112960'),
   ]
   const water = color('#ffefba', '#abedff')
-  const bottom = color('#06659c', '#112c52')
-  let defs = grad('sky', sky) + grad('sea', sea) + grad('dive', [sea[2], bottom, bottom]) + grad('sun', [
+  const bottom = 'var(--deep-water)'
+  let defs = grad('sky', sky) + grad('sea', sea) + grad('dive', [
+    color('#16bbca', '#215a94'),
+    color('#0b95bb', '#174275'),
+    bottom,
+    bottom,
+  ]) + grad('sun', [
     color('#fff59b', '#fff9dd'),
     color('#ffbd2f', '#ffecb6'),
-  ]) + grad('shine', ['#fff6b0', '#fff4a200'], true) + grad('ice', ['#a3f7ff88', '#b1e8ff00'], true) + grad('ray', ['#ffefadb3', '#fffbd300', '#fffbd300']) + grad('fog', [
+  ]) + grad('shine', ['#fff6b0', '#fff4a200'], true) + grad('ice', ['#a3f7ff88', '#b1e8ff00'], true) + grad('reefSun', ['#c2ffef40', '#b5fff700']) + grad('fog', [
     color('#ffedc6aa', '#9ad2df77'),
     '#fff9d700',
   ], true)
@@ -264,7 +269,7 @@ export function coralScene(W, depth, nightMode) {
 <path d="M-135 -51Q-45 -36 143 -81L103 -3Q-18 13 -104 0Z" fill="${wood}"/>
 <path d="M-135 -51Q-45 -36 143 -81L136 -65Q-9 -28 -129 -37Z" fill="#ffca5b"/><path d="M-119 -25Q-5 -16 122 -48" stroke="#ff9949" fill="none"/>
 ${rep(3, i => circle(-69 + i * 44, -20 - i * 3, 8, '#b6f8ff'))}</g>`
-  const anchor = W * (m ? 0.381 : 0.258)
+  const anchor = W * (m ? 0.452 : 0.406)
   const scale = m
     ? Math.min(W / 677, 0.74)
     : k * 0.955
@@ -314,15 +319,15 @@ ${fern(-41, 39, 0.82, 0)}${fern(-152, 57, 0.70, 0)}${flora(-75, 32, 0.87, '#ff74
       : k * 0.96, front))
   }
   const end = 900 + depth
-  a += layer(-190, 0, surf(955, 47, 'url(#dive)', 6) + rep(11, i => p(`M${pt(i * W / 10, 970)}l${pt(W * 0.04, -5)}l-140 500h-160Z`, 'url(#ray)', 'opacity=".21"')))
-  a += layer(-109, -26, rep(t ? 18 : 54, () => g(n(0, W), n(989, end + 65), 1, `<circle class="ups" r="${n(1, 7)}" fill="#ecfff436" stroke="#fff9" style="animation-delay:-${n(0, 6)}s"/>`)))
-  const fishes = rep(10, () => g(n(-120, 120), n(-46, 46), n(0.48, 1), ' <path d="M-22 0Q-8 -13 16 -2L28 -9L24 0L28 9L16 2Q-5 13 -22 0Z" fill="' + '#ffba4c' + '"/><circle cx="-12" cy="-1" r="2" fill="#0f3958"/>'))
-  a += layer(-41, -W * (m ? 0.055 : 0.158), g(W * 0.963, 900 + depth * 0.41, m
-    ? k * 0.52
-    : k * 0.84, `<g class="breeze">${fishes}</g>`))
-  const coral = `<g fill="none" stroke="${color('#ff8162', '#ee7694')}" stroke-width="10"><path d="M-4 15Q-8 -10 0 -42L-3 -107M-2 -48Q-35 -50 -34 -80L-41 -89M-33 -74L-19 -87V-109M-1 -75Q28 -70 28 -100L20 -118M27 -89Q46 -92 44 -104M-1 -32Q36 -31 38 -57"/></g>`
-  a += layer(0, 0, p(`M0 ${end - 80}h${W}v85H0Z`, 'url(#blend)') + g(W - 10, end + 26, k, fern(0, 0, 0.82, 0) + fern(-165, 16, 0.52, 0)) + g(W - 66 * k, end - 13, k * 0.76, coral))
-  defs += grad('blend', [bottom, 'var(--paper)']).replace('<stop offset="0"', '<stop stop-opacity="0" offset="0"')
+  const shimmer = rep(14, (i) => {
+    const x = (i + 0.35) * W / 13
+    const y = 956 - 23 * Math.sin((x + 220) * Math.PI / 262)
+    return p(`M${pt(x, y + 3)}l${pt(n(10, 75), 0)}l-54 192h-89Z`, 'url(#reefSun)', 'opacity=".55"')
+      + oval(x - 2, y + 9, n(4, 21), 1.7, '#c5fff0a6')
+      + oval(x - 22, y + 16, n(6, 29), 1.2, '#daffff6b')
+  })
+  a += layer(-190, 0, surf(955, 47, 'url(#dive)', 4) + shimmer)
+  a += layer(-109, -26, rep(t ? 14 : 34, () => g(n(0, W), n(1005, end + 12), 1, `<circle class="ups" r="${n(1, 5)}" fill="#ffffff22" stroke="#fff9" style="animation-delay:-${n(0, 6)}s"/>`)))
   const svg = `<svg class="vista" viewBox="0 0 ${W} ${end}" preserveAspectRatio="none"><style>#scene .vista{${day}}.night #scene .vista{${night}}</style><defs>${defs}<g id="bud"><path d="M-12-6L-36-8Q-53-8-42-24L-31-39Q-42-39-34-52L-8-85Q0-94 8-85L34-52Q41-41 31-39L43-24Q54-8 36-8H12V4H-12Z" fill="#57e391" stroke="#17324b" stroke-width="4.7"/><path d="M-22-51L-5-74" fill="none" stroke="#cbffb3" stroke-width="5"/><circle cx="-14" cy="-35" r="3.7" fill="#17324b" stroke="#17324b" stroke-width="0"/><circle cx="14" cy="-35" r="3.7" fill="#17324b" stroke="#17324b" stroke-width="0"/><path d="M-5-30Q0-23 5-30" fill="none" stroke="#17324b" stroke-width="3.6"/><circle cx="-25" cy="-27" r="4.5" fill="#ffa590" stroke="#17324b" stroke-width="0"/><circle cx="25" cy="-27" r="4.5" fill="#ffa590" stroke="#17324b" stroke-width="0"/></g><g id="fish"><path d="M-30 0Q-4-37 28-8L43-19Q51 0 43 19L28 8Q-4 37-30 0Z" fill="#ff915b" stroke="#17324b" stroke-width="3.4"/><path d="M-7-15Q-16-2-7 15M12-14Q5-2 12 14" fill="none" stroke="#fffef5" stroke-width="6"/><circle cx="-18" cy="-2" r="3" fill="#17324b" stroke="#17324b" stroke-width="0"/></g><g id="sparkle"><path d="M-7-29Q0-45 7-29L14-14 31-12Q46-10 34 3L22 15 25 32Q25 43 13 36L0 29-15 37Q-28 43-25 28L-22 15-34 3Q-46-10-31-12L-14-14Z" fill="#ffdb49" stroke="#17324b" stroke-width="4"/><path d="M-4-17L0-24" fill="none" stroke="#fffef5" stroke-width="4"/></g></defs>${a}</svg>`
   return {
     svg,

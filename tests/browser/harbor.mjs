@@ -106,6 +106,173 @@ async function run() {
     await page.waitForSelector('.vista')
     return { page, requests }
   }
+  async function entrance() {
+    const { page } = await open(1512, 781, false)
+    const boat = page.locator('#move')
+    const active = () => boat.evaluate(el => el.getAnimations().length)
+    assert.equal(await active(), 1, '根路径应播放入场')
+    await page.goto(`${origin}/#/`)
+    const routeReady = Promise.withResolvers()
+    await page.route('**/assets/pages-*.js', async (route) => {
+      await routeReady.promise
+      await route.fallback()
+    }, { times: 1 })
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    const sky = await page.locator('#app > div:empty').evaluate(el => getComputedStyle(el, '::before').backgroundImage)
+    routeReady.resolve()
+    assert.match(sky, /linear-gradient/, '等待首页分包时仍应显示海湾底色')
+    await page.waitForSelector('#move')
+    assert.equal(await active(), 1, '带 #/ 的链接也应播放入场')
+    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#sign b')).opacity) > 0.2)
+    const position = () => boat.evaluate(el => el.getScreenCTM().e)
+    const x = await position()
+    assert(x < 600, '小船应从左侧驶入')
+    await page.mouse.move(x, 660)
+    await page.mouse.down()
+    const before = await position()
+    assert.equal(await active(), 0)
+    assert(Math.abs(before - x) < 35, '拖动接管时船不能跳到终点')
+    await page.mouse.move(x + 60, 660, { steps: 5 })
+    await page.mouse.up()
+    await page.waitForFunction(() => !document.querySelector('#enter').getAnimations().length)
+    assert(Math.abs(await position() - before - 60) < 2)
+    await page.reload()
+    await page.waitForSelector('#move')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
+    assert.equal(await page.locator('#sign b').first().evaluate(el => getComputedStyle(el).opacity), '1')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.waitForFunction(() => document.querySelector('.vista').viewBox.baseVal.width === 1440)
+    assert.equal(await active(), 0)
+    await page.close()
+  }
+
+  async function waterline() {
+    const { page } = await open(1512, 781, true)
+    await page.locator('#enter').click()
+    const line = await page.locator('.intro').evaluate(el => Math.round(el.getBoundingClientRect().bottom))
+    // 在分类框左侧取样，避免漏掉被白色控件遮住的海水断层。
+    const strip = await page.screenshot({
+      clip: {
+        x: 5,
+        y: line - 8,
+        width: 12,
+        height: 32,
+      },
+    })
+    const red = await page.evaluate(async (src) => {
+      const img = new Image()
+      img.src = src
+      await img.decode()
+      const ctx = document.createElement('canvas').getContext('2d')
+      ctx.drawImage(img, 0, 0)
+      const pixels = ctx.getImageData(0, 0, img.width, img.height).data
+      return Array.from({ length: img.height }, (_, y) => {
+        let sum = 0
+        for (let x = 0; x < img.width; x++)sum += pixels[(y * img.width + x) * 4]
+        return sum / img.width
+      })
+    }, `data:image/png;base64,${strip.toString('base64')}`)
+    assert(Math.max(...red) < 100, '海水在分类栏处跳回浅色底板')
+    await page.close()
+  }
+
+  async function seabed() {
+    for (const [width, height] of [
+      [1512, 781],
+      [390, 844],
+      [320, 640],
+    ]) {
+      const { page } = await open(width, height, true)
+      const bed = page.locator('.reef .shelf')
+      await bed.waitFor({ state: 'attached' })
+      assert.equal(await bed.count(), 1, '海床应独立于资源卡片')
+      await page.locator('#enter').click()
+      for (const short of [false, true]) {
+        if (short) {
+          await page.locator('.rail .cat').filter({ hasText: '工具库' }).click()
+          await page.waitForFunction(() => document.querySelectorAll('#cards article').length === 2)
+          await page.locator('.views button').last().click()
+        }
+        await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
+        const box = await bed.boundingBox()
+        assert(Math.abs(box.y + box.height - height) < 2)
+        const star = await bed.locator('use[href="#t-star"]').boundingBox()
+        assert(star.x > width * 0.30 && star.x < width * 0.55 && star.y > box.y)
+        const last = await page.locator('#cards article').last().boundingBox()
+        assert(last.y + last.height < star.y)
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+        assert.equal(await page.locator('.reef').evaluate(el => el.getAnimations({ subtree: true }).length), 0)
+      }
+      await page.locator('.return').click()
+      assert.equal(await page.evaluate(() => scrollY), 0)
+      await page.close()
+    }
+  }
+
+  async function interruptions() {
+    const { page } = await open(1512, 781, false)
+    await page.waitForSelector('.reef')
+    await page.locator('[data-key="2"]').press('Enter')
+    await page.waitForSelector('#sign .trick', { state: 'attached' })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
+    const effects = await page.locator('#sign').evaluate(el => el.getAnimations({ subtree: true }).filter(a => a.constructor.name === 'Animation').length)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.reload()
+    await page.waitForSelector('.reef')
+    const ship = page.locator('#move')
+    const x = await ship.evaluate(el => el.getScreenCTM().e)
+    await page.mouse.move(x, 660)
+    await page.mouse.down()
+    await page.mouse.move(x + 80, 660, { steps: 5 })
+    await page.mouse.move(x, 660, { steps: 5 })
+    await page.mouse.up()
+    const sail = await ship.evaluate(el => el.getAnimations().length)
+    const atSea = () => page.locator('.reef').evaluate(el => el.getAnimations({ subtree: true }).filter(a => a.animationName && a.playState === 'running').length)
+    assert.deepEqual({ effects, sail, offscreen: await atSea() }, { effects: 0, sail: 0, offscreen: 0 })
+    await page.locator('#yacht').press('Enter')
+    assert.equal(await ship.evaluate(el => el.getAnimations().length), 1)
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
+    await page.waitForFunction(() => document.querySelector('.shelf .swim').getAnimations().some(a => a.playState === 'running'))
+    await page.evaluate(() => scrollTo(0, 0))
+    await page.waitForFunction(() => !document.querySelector('.reef').getAnimations({ subtree: true }).some(a => a.animationName && a.playState === 'running'))
+    await page.close()
+  }
+
+  async function landing() {
+    for (const [width, height, center, button] of [
+      [1512, 781, 606, 172],
+      [1440, 900, 576, 164],
+      [390, 844, 171, 125],
+    ]) {
+      const { page } = await open(width, height, true)
+      const ship = page.locator('#yacht')
+      const x = async () => ship.evaluate((el) => {
+        const box = el.getBoundingClientRect()
+        return box.left + box.width / 2
+      })
+      assert(Math.abs(await x() - center) <= 2, `船位偏移 ${width}`)
+      assert.equal((await page.locator('#enter').textContent()).trim(), '开始')
+      assert(Math.abs((await page.locator('#enter').boundingBox()).width - button) <= 2)
+      for (const edge of [width - 1, 1]) {
+        const box = await ship.boundingBox()
+        const y = box.y + box.height * 0.8
+        await page.mouse.move(await x(), y)
+        await page.mouse.down()
+        await page.mouse.move(edge, y, { steps: 4 })
+        await page.mouse.up()
+        const end = await x()
+        assert(edge === 1
+          ? end < center
+          : end > center)
+        const bounds = await ship.boundingBox()
+        assert(bounds.x >= 0 && bounds.x + bounds.width <= width)
+      }
+      await page.close()
+    }
+  }
   async function voyage(page) {
     assert.equal(await page.locator('#orb').count(), 1)
     assert.equal(await page.locator('.bayMenu, #logbook').count(), 0)
@@ -531,6 +698,11 @@ async function run() {
     await slow.close()
   }
   try {
+    await interruptions()
+    await entrance()
+    await waterline()
+    await seabed()
+    await landing()
     await playScene()
     await remount()
     await slowCategory()

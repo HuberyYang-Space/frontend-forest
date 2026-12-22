@@ -7,6 +7,121 @@ function playEffect(el, frames, options) {
   return animation
 }
 
+export function startVoyage(root, layers, width, scale) {
+  const active = new Set()
+  const layer = depth => layers.find(([, , y]) => y === depth)[0]
+  function ride(el, frames, duration, delay = 0, easing = 'cubic-bezier(.18,.77,.26,1)') {
+    const a = el.animate(frames, {
+      duration,
+      delay,
+      easing,
+      fill: 'backwards',
+    })
+    a.pause()
+    active.add(a)
+    a.onfinish = a.oncancel = () => active.delete(a)
+  }
+  // 独立位移保留滚动时写入图层的 transform。
+  for (const [depth, distance, duration, delay] of [
+    [226, 19, 810, 0],
+    [159, 26, 840, 40],
+    [95, 35, 870, 65],
+    [12, 42, 920, 40],
+    [-6, 37, 920, 40],
+    [-228, 48, 970, 90],
+    [-247, 52, 1000, 85],
+  ]) {
+    ride(layer(depth), {
+      translate: [`0 ${distance}px`, '0 0'],
+    }, duration, delay)
+  }
+  ride(layer(244), {
+    translate: ['-37px 4px', '0 0'],
+  }, 1040, 32)
+  ride(layer(126), {
+    translate: ['7px 55px', '0 0'],
+  }, 1280, 48)
+  ride(layer(330), {
+    translate: ['0 28px', '0 0'],
+    opacity: [0.3, 1],
+  }, 850)
+  // 船的水平运动留给拖动层，接手时仍然可以沿浪起伏。
+  const easing = 'cubic-bezier(.18,.55,.24,1)'
+  const offset = [0, 0.65, 1]
+  ride(layer(-48), {
+    translate: ['0 6px', '0 -7px', '0 0'],
+    offset,
+  }, 1450, 0, easing)
+  const transform = [
+    Math.max(-185, -0.18 * width),
+    -30,
+    0,
+  ].map(x => `translateX(${x / scale}px)`)
+  ride(root.querySelector('#move'), { transform, offset }, 1450, 0, easing)
+  const opacity = [0, 1]
+  ride(root.querySelector('header .bar'), {
+    opacity,
+    translate: ['0 -12px', '0 0'],
+  }, 540, 70)
+  root.querySelectorAll('#sign b').forEach((el, i) => ride(el, [
+    { translate: '0 36px', opacity: 0, scale: '.89' },
+    {
+      translate: '0 -6px',
+      opacity: 1,
+      scale: '1.02',
+      offset: 0.64,
+    },
+    { translate: '0 0', opacity: 1, scale: '1' },
+  ], 620, 118 + 71 * i, 'cubic-bezier(.25,.7,.26,1)'))
+  ride(root.querySelector('#sign p'), {
+    opacity,
+    translate: ['0 12px', '0 0'],
+  }, 510, 410)
+  ride(root.querySelector('#enter'), {
+    opacity,
+    translate: ['0 13px', '0 0'],
+    scale: ['.94', '1'],
+  }, 500, 525, 'cubic-bezier(.2,.94,.34,1.23)')
+
+  // 冷启动时连续两次 rAF 仍可能早于首次合成。等内容上屏再起播，缺少绘制事件时限时回退。
+  let observer
+  const fallback = setTimeout(play, 180)
+  function release() {
+    clearTimeout(fallback)
+    observer?.disconnect()
+    observer = undefined
+  }
+  function play() {
+    release()
+    for (const a of active) {
+      if (a.playState === 'paused')
+        a.play()
+    }
+  }
+  if (window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
+    observer = new PerformanceObserver((list) => {
+      if (list.getEntriesByName('first-contentful-paint').length)
+        play()
+    })
+    observer.observe({ type: 'paint', buffered: true })
+  }
+  return {
+    hurry() {
+      if (observer)
+        play()
+      for (const a of active) {
+        if (a.playState !== 'idle')
+          a.updatePlaybackRate(2.2)
+      }
+    },
+    cancel() {
+      release()
+      active.forEach(a => a.cancel())
+      active.clear()
+    },
+  }
+}
+
 export function animatePart(el, frames, duration, delay = 0) {
   el.style.transformBox = 'fill-box'
   el.style.transformOrigin = 'center'

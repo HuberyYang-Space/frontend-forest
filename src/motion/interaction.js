@@ -3,27 +3,37 @@ import { sceneEffects } from './effects'
 export function bindScene(scene, motion, night, W, anchor, scale, turn) {
   const $ = s => scene.querySelector(s)
   const ship = $('#yacht')
+  const move = $('#move')
   const balloon = $('#balloon')
   const tower = $('#signal')
   let dr = 0
   let start = null
+  let dragged = false
   let origin = 0
   let hold = null
   let timer = 0
   let dragId
   let holdId
   function pos(x) {
-    dr = Math.max(-anchor + 158 * scale, Math.min(W - anchor - 166 * scale, x))
-    $('#move').setAttribute('transform', `translate(${dr / scale} 0)`)
+    dr = Math.max(-anchor + 166 * scale, Math.min(W - anchor - 166 * scale, x))
+    move.setAttribute('transform', `translate(${dr / scale} 0)`)
     $('#wheel').setAttribute('transform', `rotate(${dr * 0.67})`)
   }
+  function takeHelm() {
+    const [sailing] = move.getAnimations()
+    if (!sailing)
+      return
+    // 接管入场或扬帆动画时，以当前显示的位置作为拖动起点。
+    const x = new DOMMatrixReadOnly(getComputedStyle(move).transform).e
+    sailing.cancel()
+    pos(x * scale)
+  }
   const actions = sceneEffects(scene, motion, night, () => {
+    takeHelm()
     const before = dr
     pos(dr + (anchor + dr > W * 0.58
       ? -1
       : 1) * W * 0.17)
-    const move = $('#move')
-    move.getAnimations().forEach(a => a.cancel())
     if (!motion.matches) {
       move.animate([
         {
@@ -55,19 +65,24 @@ export function bindScene(scene, motion, night, W, anchor, scale, turn) {
   ship.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0)
       return
+    takeHelm()
     start = e.clientX
+    dragged = false
     origin = dr
     dragId = e.pointerId
     ship.setPointerCapture(dragId)
   }
   ship.onpointermove = (e) => {
-    if (start !== null && e.pointerId === dragId)
+    if (start !== null && e.pointerId === dragId) {
+      // 往返拖动即使回到起点，也不能再触发轻点扬帆。
+      dragged ||= Math.abs(start - e.clientX) >= 5
       pos(origin + (e.clientX - start) * W / scene.clientWidth)
+    }
   }
   ship.onpointerup = (e) => {
     if (start === null || e.pointerId !== dragId)
       return
-    actions.wind(Math.abs(start - e.clientX) < 5)
+    actions.wind(!dragged && Math.abs(start - e.clientX) < 5)
     start = null
   }
   ship.onlostpointercapture = ship.onpointercancel = () => {

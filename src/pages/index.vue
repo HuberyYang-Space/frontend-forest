@@ -5,6 +5,7 @@ import ForestIcon from '~/components/ForestIcon.vue'
 import ForestMark from '~/components/ForestMark.vue'
 import Nav from '~/components/Nav.vue'
 import ResourceCatalog from '~/components/ResourceCatalog.vue'
+import SeaBackdrop from '~/components/SeaBackdrop.vue'
 import { resourceCategories } from '~/data/resource-categories'
 import { mountHarbor } from '~/motion/harbor'
 import '~/styles/harbor.css'
@@ -39,10 +40,19 @@ const resourceCount = resourceCategories.reduce((total, category) => total + cat
 const actions = ['扬帆出航', '飞上云端', '长出新芽', '惊起归鸟']
 const year = new Date().getFullYear()
 let harbor: ReturnType<typeof mountHarbor> | undefined
+const showSea = ref(false)
+let seaFrame = 0
 onMounted(() => {
   harbor = mountHarbor(root.value!)
+  // 分开首屏 SVG 和屏外插画的布局，在入场起播前完成海底挂载。
+  seaFrame = requestAnimationFrame(() => {
+    showSea.value = true
+  })
 })
-onBeforeUnmount(() => harbor?.destroy())
+onBeforeUnmount(() => {
+  cancelAnimationFrame(seaFrame)
+  harbor?.destroy()
+})
 </script>
 
 <template>
@@ -79,11 +89,12 @@ onBeforeUnmount(() => harbor?.destroy())
         </h1>
         <p>前端资源一站式导航</p>
         <button id="enter">
-          潜入资源海 <ForestIcon name="dive" />
+          开始 <ForestIcon name="dive" />
         </button>
       </div>
     </section>
     <main>
+      <SeaBackdrop v-if="showSea" />
       <div class="land">
         <div class="intro wrap">
           <div>

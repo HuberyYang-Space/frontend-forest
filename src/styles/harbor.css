@@ -1065,6 +1065,8 @@ body:has(.island dialog[open]) {
 }
 
 .island main {
+  isolation: isolate;
+  display: flow-root;
   pointer-events: none;
 }
 .island main .layout,
@@ -1100,11 +1102,14 @@ body:has(.island dialog[open]) {
 }
 
 div.island {
+  --deep-water: #0988b2;
+  background: var(--deep-water);
   --sub: #414969;
   --header: #fffef8;
   overflow-x: clip;
 }
 div.island.night {
+  --deep-water: #143669;
   --header: #152544;
   --paper: #193346;
 }
@@ -1131,7 +1136,7 @@ div.island.night {
   position: relative;
 }
 @media (prefers-reduced-motion: reduce) {
-  :where(.island) *:not(.vista *, #scene *),
+  :where(.island) *:not(.vista *, #scene *, .reef *),
   :where(.island) *:after,
   :where(.island) *:before {
     transform: none !important;
@@ -1359,8 +1364,10 @@ div.island #sign #enter {
   top: auto;
   font-size: clamp(16px, min(1.5vw, 2.65svh), 27px);
   line-height: 1.2;
-  letter-spacing: 0.08em;
-  padding: 0.75em 1.85em;
+  min-width: clamp(148px, 11.4vw, 202px);
+  justify-content: center;
+  letter-spacing: 0.14em;
+  padding: 0.75em 1.8em;
   gap: 0.62em;
   border: 2.5px solid #112e4c;
   background: linear-gradient(#ffe963, #ffd343);
@@ -1370,8 +1377,14 @@ div.island #sign #enter {
   color: #112e4c;
 }
 #sign #enter svg {
+  margin-right: -0.18em;
   width: 1em;
   height: 1em;
+}
+@media (max-width: 600px) {
+  div.island #sign #enter {
+    min-width: 125px;
+  }
 }
 div.island #sign #enter:hover {
   transform: translateY(-4px);
@@ -1961,18 +1974,39 @@ div.island .intro > div {
   background: #fff8dc99;
   border-radius: 3px;
 }
-div.island main footer.wrap {
-  padding: 25px 0;
-  margin-top: 42px;
-  min-height: 0;
-  border-top: 2px solid #17364d38;
-  color: var(--line);
-  font-weight: 550;
-  line-height: 20px;
+.island.night .totals i {
+  background: white;
 }
-div.island.night main footer.wrap {
-  color: #fffbea;
-  border-color: #ddf7ff52;
+div.island main {
+  --sand: #ffdfa1;
+  --crest: #fff1bd;
+  --warm: #ecb46b;
+  --glow: #fff6cf;
+  --base: #0c4478;
+  --far: #136499;
+  --shelf: #105483;
+  --inkbed: #102f53;
+  --bedHeight: clamp(178px, 15.8vw, 278px);
+}
+div.island.night main {
+  --sand: #244c75;
+  --crest: #4da0b6;
+  --warm: #193e68;
+  --glow: #74c4d5;
+  --base: #0b1e42;
+  --far: #1a3160;
+  --shelf: #122858;
+  --inkbed: #fffbea;
+}
+div.island main footer.wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--bedHeight);
+  border-top: 0;
+  color: var(--inkbed);
+  padding: 25px 0 27px;
+  font-weight: 650;
+  line-height: 20px;
 }
 div.island main footer .return {
   gap: 9px;
@@ -2330,8 +2364,6 @@ div.island .return:focus-visible svg {
   }
   div.island main footer.wrap {
     font-size: 12px;
-    padding: 20px 0;
-    margin-top: 28px;
   }
   div.island main footer.wrap .return {
     font-size: 13px;
@@ -3095,5 +3127,14 @@ div.island .radio .problem {
     top: -7px;
     width: 31px;
     height: 24px;
+  }
+}
+
+@media (max-width: 665px) {
+  div.island main {
+    --bedHeight: 124px;
+  }
+  div.island main footer.wrap {
+    padding: 18px 0 20px;
   }
 }
