@@ -10,7 +10,9 @@ interface TransitionState {
 }
 export function replaceScene(scene: HTMLElement, svg: string) {
   const colors = new Map<string, TransitionState>()
-  for (const animation of transitions(scene)) {
+  for (const animation of scene.firstElementChild
+    ? transitions(scene)
+    : []) {
     const effect = animation.effect as KeyframeEffect
     const el = effect.target
     if (!el || !el.closest('.vista'))

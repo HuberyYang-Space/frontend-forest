@@ -179,7 +179,7 @@ const resources = [
     title: 'Remirror',
     tags: ['富文本'],
     content: '基于 ProseMirror 的 React 编辑器工具集，支持扩展和协同编辑场景',
-    iconUrl: '/images/resource-icons/remirror-8ae205.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
   {
     id: '246',
@@ -199,7 +199,7 @@ const resources = [
     title: 'Monaco Editor',
     tags: ['代码编辑'],
     content: '源自 VS Code 的可嵌入浏览器代码编辑库，提供语言服务与编辑能力',
-    iconUrl: '/images/resource-icons/monaco-editor-72f169.png',
+    iconUrl: '/images/resource-icons/shared-d7c3684abf12.png',
   },
   {
     id: '283',

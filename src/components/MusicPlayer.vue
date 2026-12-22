@@ -26,25 +26,37 @@ function format(value: number) {
     Math.floor(value % 60),
   ].map(n => String(n).padStart(2, '0')).join(':')
 }
-function sync() {
+function sync(event?: Event) {
   if (!player)
+    return
+  // 关闭面板不打断音频。仅跳过高频进度事件，重新打开时同步当前时刻。
+  if (event?.type === 'timeupdate' && (document.hidden || !host.value?.closest('dialog[open]')))
     return
   const audio = player.audio
   playing.value = !audio.paused
   duration.value = Number.isFinite(audio.duration)
     ? audio.duration
     : 0
-  elapsed.value = audio.currentTime
+  const time = audio.currentTime
+  elapsed.value = time
   const lines = player.lrc.parsed[index.value]
-  lyric.value = lines ? '♪' : '等待歌词…'
-  if (lines) {
-    for (let i = lines.length - 1; i >= 0; i--) {
-      if (Number(lines[i][0]) <= audio.currentTime) {
-        lyric.value = lines[i][1]
-        break
-      }
-    }
+  if (!lines) {
+    lyric.value = '等待歌词…'
+    return
   }
+  // APlayer 按时间升序解析。取最后一条不晚于当前进度的歌词，兼容回拖和同时间戳。
+  let lo = 0
+  let hi = lines.length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    if (Number(lines[mid][0]) <= time)
+      lo = mid + 1
+    else
+      hi = mid
+  }
+  lyric.value = lo
+    ? lines[lo - 1][1]
+    : '♪'
 }
 function select(n: number) {
   if (!player)
@@ -61,6 +73,9 @@ function seek(e: Event) {
   sync()
 }
 function scrollActive() {
+  if (!host.value?.closest('dialog[open]'))
+    return
+  sync()
   const el = playlist.value?.children[index.value] as HTMLElement | undefined
   if (el && playlist.value)
     playlist.value.scrollTop = el.offsetTop - (playlist.value.clientHeight - el.offsetHeight) / 2
@@ -95,6 +110,10 @@ async function load() {
       void nextTick(scrollActive)
     })
     const options = { signal: controller.signal }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && host.value?.closest('dialog[open]'))
+        sync()
+    }, options)
     for (const name of [
       'timeupdate',
       'durationchange',

@@ -20,7 +20,10 @@ export function coralScene(W, depth, nightMode, status) {
   const btn = (id, name, ch) => `<g id="${id}" role="button" tabindex="0" aria-label="${name}">${ch}</g>`
   const grad = (id, l, rad = false) => `<${rad ? 'radial' : 'linear'}Gradient id="${id}" ${rad ? '' : 'x2="0" y2="1"'}>${l.map((c, i) => `<stop offset="${i / (l.length - 1)}" stop-color="${c}"/>`).join('')}</${rad ? 'radial' : 'linear'}Gradient>`
   const star = (x, y, s) => g(x, y, s, `<path class="glint" fill="#fffbe3" style="animation-delay:-${n(0, 4)}s" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/>`)
-  const pine = (x, y, s, c) => g(x, y, s, `<use href="#fir" fill="${c}"/>`)
+  const fir = 'M0 -100L-5 -78L-3 -79L-10 -68L-6 -69L-13 -58L-9 -59L-18 -47L-9 -50L-20 -36L-13 -38L-25 -22L-13 -26L-28 -10L-3 -15L-3 0H3V-14L26 -9L15 -25L23 -22L12 -38L21 -35L10 -52L17 -48L7 -62L12 -59L5 -76L8 -73Z'
+  const pine = (x, y, s, c) => `<path d="${fir}" transform="translate(${pt(x, y)}) scale(${s})"${c
+    ? ` fill="${c}"`
+    : ''}/>`
   const ink = '#102e48'
   const iv = '#fff4d9'
   const m = W < 900
@@ -69,10 +72,9 @@ export function coralScene(W, depth, nightMode, status) {
     color('#ffedc6aa', '#9ad2df77'),
     '#fff9d700',
   ], true)
-  defs += '<path id="fir" d="M0 -100L-5 -78L-3 -79L-10 -68L-6 -69L-13 -58L-9 -59L-18 -47L-9 -50L-20 -36L-13 -38L-25 -22L-13 -26L-28 -10L-3 -15L-3 0H3V-14L26 -9L15 -25L23 -22L12 -38L21 -35L10 -52L17 -48L7 -62L12 -59L5 -76L8 -73Z"/>'
   defs += '<path id="gull" d="M-27 -7Q-11 -11 0 1Q9 -13 27 -12Q9 -8 1 5L-2 5Q-11 -5 -27 -7"/>'
   let a = `<rect y="-5" width="${W}" height="660" fill="url(#sky)"/>`
-  a += layer(415, 0, `<g class="lit">${rep(W / 14, () => circle(n(0, W), n(12, 480), n(0.6, 2.1), '#fffbe9'))}${rep(W / 55, () => star(n(0, W), n(45, 460), n(0.2, 0.65)))}</g>`)
+  a += layer(415, 0, `<g id="stars" class="lit">${rep(W / 14, () => circle(n(0, W), n(12, 480), n(0.6, 2.1), '#fffbe9'))}${rep(W / 55, () => star(n(0, W), n(45, 460), n(0.2, 0.65)))}</g>`)
   function cloud(x, y, s) {
     const z = color('#fffef2', '#878ac0')
     const c = color('#ffdcc6', '#535b96')
@@ -156,9 +158,14 @@ export function coralScene(W, depth, nightMode, status) {
           : 0) + rough * (Math.sin(x / 12) * 0.44 + Math.sin(x / 25) * 0.7 + n(-0.56, 0.56))])
       }
     }
-    return p(`M${edge.map(([x, y]) => pt(x, y)).join('L')}V680H-120Z`, fill) + edge.map(([x, y]) => trees && n(0, 1) < 0.76
-      ? pine(x, y + 6, trees * n(0.08, 0.35) * k, fill)
+    const slope = p(`M${edge.map(([x, y]) => pt(x, y)).join('L')}V680H-120Z`, fill)
+    if (!trees)
+      return slope
+    // 由整片松林完成一次换色，树木只继承颜色，保留每棵树的坐标和比例。
+    const forest = edge.map(([x, y]) => n(0, 1) < 0.76
+      ? pine(x, y + 6, trees * n(0.08, 0.35) * k)
       : '').join('')
+    return `${slope}<g fill="${fill}">${forest}</g>`
   }
 
   const mountain = color('#7dc6c1', '#535b8c')
@@ -219,7 +226,7 @@ export function coralScene(W, depth, nightMode, status) {
     return oval(n(0, W), y, n(2, 29), n(0.45, 2.2), n(0, 1) > 0.28
       ? 'white'
       : ink, `opacity="${n(0.09, 0.43)}"`)
-  })}${g(sunX - W * 0.22, hz + 4, 1, rep(88, i => oval(n(-25 - i * 0.78, 25 + i * 0.78), i * 3, n(6, 54), n(0.7, 2.4), water, `opacity="${n(0.29, 0.84)}"`)))}`)
+  })}${g(sunX - W * 0.22, hz + 4, 1, rep(88, i => oval(n(-25 - i * 0.78, 25 + i * 0.78), i * 3, n(6, 54), n(0.7, 2.4), 'inherit', `opacity="${n(0.29, 0.84)}"`)), `fill="${water}"`)}`)
   const dark = color('#137474', '#143651')
   const moss = color('#23b67b', '#15506a')
   const light = color('#9ad941', '#257763')

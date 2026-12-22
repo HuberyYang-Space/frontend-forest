@@ -40,7 +40,7 @@ const resources = [
     title: 'Hermes',
     tags: ['react-native'],
     content: '为 React Native 优化的底层 JavaScript 引擎，通过提前编译改善启动与内存使用',
-    iconUrl: '/images/resource-icons/hermes-66e098.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
   {
     id: '147',

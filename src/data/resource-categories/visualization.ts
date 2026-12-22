@@ -19,7 +19,7 @@ const resources = [
     title: 'D3',
     tags: ['图表'],
     content: '用于定制数据可视化的 JavaScript 工具集，覆盖数据映射、形状、交互和布局',
-    iconUrl: '/images/resource-icons/d3-bed7ab.png',
+    iconUrl: '/images/resource-icons/d3-bed7ab.webp',
   },
   {
     id: '155',
@@ -99,7 +99,7 @@ const resources = [
     title: 'Vega',
     tags: ['图表'],
     content: '通过声明式 JSON 规格描述交互可视化，并使用 Canvas 或 SVG 生成视图',
-    iconUrl: '/images/resource-icons/vega-06bf3f.ico',
+    iconUrl: '/images/resource-icons/shared-a214be3cb6dd.ico',
   },
   {
     id: '163',
@@ -109,7 +109,7 @@ const resources = [
     title: 'Vega-Lite',
     tags: ['图表'],
     content: '以简洁声明式语法描述统计图形，自动生成坐标轴、图例与交互',
-    iconUrl: '/images/resource-icons/vega-lite-81cbb0.ico',
+    iconUrl: '/images/resource-icons/shared-a214be3cb6dd.ico',
   },
   {
     id: '164',
@@ -119,7 +119,7 @@ const resources = [
     title: 'Observable Plot',
     tags: ['图表'],
     content: '由 D3 团队维护、使用简洁代码创建探索性数据图表的 JavaScript 库',
-    iconUrl: '/images/resource-icons/observable-plot-6d4da4.png',
+    iconUrl: '/images/resource-icons/observable-plot-6d4da4.webp',
   },
   {
     id: '165',
@@ -139,7 +139,7 @@ const resources = [
     title: 'AntV G2',
     tags: ['图表'],
     content: '蚂蚁 AntV 的图形语法可视化引擎，用声明式配置组合统计图表',
-    iconUrl: '/images/resource-icons/antv-g2-adf51f.png',
+    iconUrl: '/images/resource-icons/shared-5184e70a52d7.png',
   },
   {
     id: '167',
@@ -149,7 +149,7 @@ const resources = [
     title: 'AntV G6',
     tags: ['图表'],
     content: '蚂蚁 AntV 的关系图可视化引擎，提供图布局、交互与节点定制',
-    iconUrl: '/images/resource-icons/antv-g6-c2d8bd.png',
+    iconUrl: '/images/resource-icons/shared-5184e70a52d7.png',
   },
   {
     id: '168',
@@ -159,7 +159,7 @@ const resources = [
     title: 'AntV X6',
     tags: ['流程图'],
     content: '基于 SVG 与 HTML 的图编辑引擎，可构建流程图、DAG 和数据血缘图',
-    iconUrl: '/images/resource-icons/antv-x6-f618da.png',
+    iconUrl: '/images/resource-icons/shared-5184e70a52d7.png',
   },
   {
     id: '169',
@@ -169,7 +169,7 @@ const resources = [
     title: 'AntV F2',
     tags: ['图表'],
     content: '面向移动场景的图形语法可视化引擎，提供图表、动画和交互扩展',
-    iconUrl: '/images/resource-icons/antv-f2-890ce7.png',
+    iconUrl: '/images/resource-icons/shared-5184e70a52d7.png',
   },
   {
     id: '170',
@@ -199,7 +199,7 @@ const resources = [
     title: 'uPlot',
     tags: ['图表'],
     content: '侧重性能与小体积的 Canvas 图表库，适用于时间序列、折线和金融数据',
-    iconUrl: '/images/resource-icons/uplot-22ab20.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '173',
@@ -239,7 +239,7 @@ const resources = [
     title: 'Cytoscape.js',
     tags: ['关系图'],
     content: '用于关系网络可视化与分析的 JavaScript 图论库',
-    iconUrl: '/images/resource-icons/cytoscape-js-836195.png',
+    iconUrl: '/images/resource-icons/cytoscape-js-836195.webp',
   },
   {
     id: '177',
@@ -389,7 +389,7 @@ const resources = [
     title: 'Mermaid',
     tags: ['流程图'],
     content: '通过文本语法生成流程图、时序图、关系图和其他图形的 JavaScript 工具',
-    iconUrl: '/images/resource-icons/mermaid-1356a5.png',
+    iconUrl: '/images/resource-icons/mermaid-1356a5.webp',
   },
   {
     id: '258',
@@ -419,7 +419,7 @@ const resources = [
     title: 'Galacean Engine',
     tags: ['3D', '2D'],
     content: '蚂蚁开源的 TypeScript 交互引擎，支持二维、三维、动画和物理效果',
-    iconUrl: '/images/resource-icons/galacean-engine-df3954.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
   {
     id: '267',
@@ -439,7 +439,7 @@ const resources = [
     title: 'Ant Design Charts',
     tags: ['图表'],
     content: '基于 AntV 可视化引擎的 React 图表组件，支持统计图、关系图与地图',
-    iconUrl: '/images/resource-icons/ant-design-charts-34bdd7.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
   {
     id: '269',
@@ -449,7 +449,7 @@ const resources = [
     title: 'AntV G2Plot',
     tags: ['图表'],
     content: '基于 G2 的开箱即用统计图表库；属于既有 G2 4 生态',
-    iconUrl: '/images/resource-icons/antv-g2plot-428185.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
   {
     id: '270',
@@ -459,7 +459,7 @@ const resources = [
     title: 'AntV L7',
     tags: ['地图', 'GIS'],
     content: '基于 WebGL 的大规模地理空间数据可视化引擎，可组合点线面等图层',
-    iconUrl: '/images/resource-icons/antv-l7-2a6851.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
   {
     id: '271',
@@ -539,7 +539,7 @@ const resources = [
     title: 'mxGraph',
     tags: ['流程图'],
     content: '传统客户端 JavaScript 图形编辑库；公开版本已结束维护，可用于查询存量项目',
-    iconUrl: '/images/resource-icons/mxgraph-e37709.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
   {
     id: '284',

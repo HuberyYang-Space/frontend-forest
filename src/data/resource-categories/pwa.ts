@@ -19,7 +19,7 @@ const resources = [
     title: 'Vite PWA',
     tags: ['PWA', 'vite'],
     content: '为 Vite 项目生成 Web App Manifest 与 Service Worker 的 PWA 插件',
-    iconUrl: '/images/resource-icons/vite-pwa-c5bd77.ico',
+    iconUrl: '/images/resource-icons/shared-5003c60fadd6.ico',
   },
   {
     id: '223',
@@ -29,7 +29,7 @@ const resources = [
     title: 'Vite PWA Nuxt',
     tags: ['PWA', 'Nuxt'],
     content: '将 Vite PWA 集成到 Nuxt 的模块，支持离线缓存和应用安装能力',
-    iconUrl: '/images/resource-icons/vite-pwa-nuxt-d9f2c6.ico',
+    iconUrl: '/images/resource-icons/shared-5003c60fadd6.ico',
   },
   {
     id: '224',
@@ -49,7 +49,7 @@ const resources = [
     title: 'next-pwa',
     tags: ['PWA'],
     content: '基于 Workbox 的 Next.js PWA 插件，适合核对既有项目的缓存与安装配置',
-    iconUrl: '/images/resource-icons/next-pwa-7da273.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '226',
@@ -59,7 +59,7 @@ const resources = [
     title: 'Angular Service Worker',
     tags: ['PWA'],
     content: 'Angular 官方的基础离线缓存工具，现阶段仅接受安全修复',
-    iconUrl: '/images/resource-icons/angular-service-worker-25b287.png',
+    iconUrl: '/images/resource-icons/shared-03531c694cdc.png',
   },
   {
     id: '227',
@@ -69,7 +69,7 @@ const resources = [
     title: 'PWABuilder',
     tags: ['PWA', '工具'],
     content: '微软的 PWA 检查与应用商店打包工具，辅助完善和分发渐进式 Web 应用',
-    iconUrl: '/images/resource-icons/pwabuilder-d6ad73.png',
+    iconUrl: '/images/resource-icons/pwabuilder-d6ad73.webp',
   },
   {
     id: '285',
@@ -79,7 +79,7 @@ const resources = [
     title: 'next-pwa（DuCanhGH 分支）',
     tags: ['PWA'],
     content: '基于 Workbox 的 Next.js PWA 集成分支，用于维护既有应用的离线能力',
-    iconUrl: '/images/resource-icons/next-pwa-ducanhgh-a58f7d.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
 ] as const satisfies readonly Resource[]
 

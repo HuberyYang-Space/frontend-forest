@@ -72,7 +72,7 @@ const resources = [
     title: 'AVA',
     tags: ['单元测试', 'js'],
     content: '面向 Node.js 的 JavaScript 测试运行器，支持并发执行与直观断言差异',
-    iconUrl: '/images/resource-icons/ava-7b7ca8.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '361',
@@ -212,7 +212,7 @@ const resources = [
     title: 'jsdom',
     tags: ['DOM环境'],
     content: '在 Node.js 中实现 DOM 和 HTML 等 Web 标准，为前端测试提供模拟环境',
-    iconUrl: '/images/resource-icons/jsdom-338410.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '375',
@@ -222,7 +222,7 @@ const resources = [
     title: 'Happy DOM',
     tags: ['DOM环境'],
     content: '用于测试的 JavaScript DOM 实现，提供无图形界面的浏览器 API 模拟',
-    iconUrl: '/images/resource-icons/happy-dom-687611.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '376',
@@ -242,7 +242,7 @@ const resources = [
     title: 'c8',
     tags: ['覆盖率'],
     content: '使用 V8 原生覆盖率收集能力生成 JavaScript 测试覆盖率报告',
-    iconUrl: '/images/resource-icons/c8-7ed6a8.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '378',
@@ -272,7 +272,7 @@ const resources = [
     title: 'axe-core',
     tags: ['无障碍测试'],
     content: 'Web UI 自动无障碍测试引擎，可集成现有功能测试与浏览器自动化工具',
-    iconUrl: '/images/resource-icons/axe-core-0663d1.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '392',

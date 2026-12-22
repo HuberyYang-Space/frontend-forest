@@ -1131,6 +1131,9 @@ div.island #hero {
   position: absolute;
   inset: 0 0 auto;
   overflow: hidden;
+  /* 让整幅视差图独立合成，避免为每个 SVG 图层创建全屏缓冲。 */
+  contain: paint;
+  transform: translateZ(0);
   /* 视差图层持续移动，不能让浏览器跟随它修正滚动位置。 */
   overflow-anchor: none;
 }
@@ -1156,13 +1159,10 @@ div.island #hero {
 #scene #yacht:active {
   cursor: grabbing;
 }
-#scene path,
-#scene ellipse,
-#scene polygon,
-#scene rect,
-#scene stop,
-#scene use,
-#scene g {
+#scene #drops path,
+#scene [fill^='var('],
+#scene [stroke^='var('],
+#scene [stop-color^='var('] {
   transition:
     fill 1.55s,
     stroke 1.55s,
@@ -1500,9 +1500,6 @@ div.island #hero #sign h1 {
 div.island #hero #sign h1 {
   transition: color 1.3s;
 }
-#scene circle {
-  transition: fill 1.55s;
-}
 @media (max-height: 680px) and (orientation: landscape) {
   div.island {
     --bar: 56px;
@@ -1648,6 +1645,13 @@ div.island #sign #enter {
   to {
     transform: translate(-42px, 5px);
   }
+}
+#scene:not(.underway) .ups,
+.island:not(.night) #stars:not(.fading) .glint {
+  animation-play-state: paused;
+}
+#scene.off {
+  transform: none;
 }
 #scene.off * {
   animation-play-state: paused !important;

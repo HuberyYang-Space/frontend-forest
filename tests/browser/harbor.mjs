@@ -416,6 +416,13 @@ async function run() {
   }
   async function moving() {
     const { page } = await open(1440, 900, false)
+    const running = selector => page.locator(selector).first().evaluate(el => el.getAnimations().some(a => a.playState === 'running'))
+    const star = '#scene .lit .glint'
+    const bubble = '#scene .ups'
+    assert.deepEqual(await Promise.all([
+      running(star),
+      running(bubble),
+    ]), [false, false], '白昼首屏不运行隐藏的星光和水下气泡')
     const sun = page.locator('#orb')
     const turn = async () => {
       const b = await sun.boundingBox()
@@ -429,6 +436,11 @@ async function run() {
       const alpha = Number(getComputedStyle(document.querySelector(sel)).opacity)
       return alpha > 0.18 && alpha < 0.65
     }, lit)
+    assert(await running(star), '入夜过程中星光恢复')
+    const fills = await page.locator('#scene').evaluate(el =>
+      el.getAnimations({ subtree: true }).filter(a => a.transitionProperty === 'fill').length,
+    )
+    assert(fills > 0 && fills < 250, `同色松林和水面反光应分组渐变，实际 ${fills} 个填色过渡`)
     await page.setViewportSize({ width: 1280, height: 780 })
     await page.waitForFunction(() => Math.abs(document.querySelector('.vista').viewBox.baseVal.width - 1280 * 900 / 780) < 1)
     const light = await page.locator(lit).first().evaluate(el => Number(getComputedStyle(el).opacity))
@@ -443,15 +455,22 @@ async function run() {
     await page.waitForTimeout(190)
     const before = await page.locator(lit).first().evaluate(el => Number(getComputedStyle(el).opacity))
     assert(before > 0)
+    assert(await running(star), '回昼渐隐期间星光应继续闪烁')
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.waitForFunction(() => document.querySelector('.vista').viewBox.baseVal.width === 1440)
+    await page.waitForFunction(() => {
+      const opacity = Number(getComputedStyle(document.querySelector('#stars')).opacity)
+      return opacity > 0 && opacity < 1 && document.querySelector('#stars .glint').getAnimations().some(a => a.playState === 'running')
+    }, null, { timeout: 1200 })
     assert(await page.locator(lit).first().evaluate(el => Number(getComputedStyle(el).opacity)) <= before + 0.001)
     await page.waitForFunction(sel => getComputedStyle(document.querySelector(sel)).opacity === '0', lit)
     for (let i = 0; i < 30; i++) await turn()
     await page.waitForFunction(sel => getComputedStyle(document.querySelector(sel)).opacity === '0', lit)
     assert.equal(await page.locator('.island.night').count(), 0)
+    await page.waitForFunction(s => document.querySelector(s).getAnimations().every(a => a.playState !== 'running'), star)
     await page.locator('#enter').click()
     await page.waitForFunction(() => scrollY > 200)
+    assert(await running(bubble), '气泡进入可见范围时已恢复')
     await page.mouse.wheel(0, -100)
     await page.waitForTimeout(220)
     const mid = await page.evaluate(() => scrollY)
@@ -599,8 +618,9 @@ async function run() {
     assert(
       !requests.some(s => s.startsWith('/public/') || s.includes('/api/') || s.includes('forest-search') || s.includes('/images/search-icons/') || s.includes('MusicPlayer')),
     )
-    const icons = () => new Set(requests.filter(s => s.startsWith('/images/resource-icons/')))
-    assert(icons().size < 46)
+    const unique = await page.locator('#cards article img').evaluateAll(images => new Set(images.map(img => img.src)).size)
+    const requested = new Set(requests.filter(s => s.startsWith('/images/resource-icons/')))
+    assert(requested.size < unique, '屏外卡片的图标应按需加载')
     await page.locator('#enter').click()
     const top = await page.evaluate(() => scrollY)
     assert.equal(
@@ -776,6 +796,13 @@ async function run() {
     assert.equal(new Set(arrows).size, 2)
     await page.locator('.track button').click()
     await page.waitForFunction(() => document.querySelector('.lyric')?.textContent.includes('看见灯塔'))
+    await page.keyboard.press('Escape')
+    const progress = () => page.locator('.seek input').evaluate(el => el.valueAsNumber)
+    const hidden = await progress()
+    await page.waitForTimeout(650)
+    assert.equal(await progress(), hidden, '隐藏的面板无需逐次更新进度')
+    await page.locator('.sound').click()
+    assert(await progress() > hidden, '后台继续播放，重新打开时立即同步')
     await page.getByRole('button', { name: '下一首' }).click()
     assert.equal(await page.locator('.playlist button').nth(1).getAttribute('aria-current'), 'true')
     await page.waitForFunction(() => document.querySelector('.seek input')?.max === '6')

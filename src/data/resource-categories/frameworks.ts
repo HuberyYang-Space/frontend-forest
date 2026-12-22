@@ -63,7 +63,7 @@ const resources = [
     title: 'Next.js',
     tags: ['nextjs'],
     content: '基于 React 的全栈应用框架，支持 App Router、服务端组件与混合渲染',
-    iconUrl: '/images/resource-icons/original-010.ico',
+    iconUrl: '/images/resource-icons/shared-c28fdd2a4f31.ico',
   },
   {
     id: '011',
@@ -85,7 +85,7 @@ const resources = [
     title: 'Svelte',
     tags: ['svelte', 'js'],
     content: '通过编译生成界面更新代码的组件框架，使用符文表达响应式状态',
-    iconUrl: '/images/resource-icons/original-012.png',
+    iconUrl: '/images/resource-icons/shared-65749e563def.png',
   },
   {
     id: '014',
@@ -136,7 +136,7 @@ const resources = [
     title: 'SvelteKit',
     tags: ['svelte'],
     content: 'Svelte 的应用框架，提供文件路由、服务端渲染与部署适配器',
-    iconUrl: '/images/resource-icons/sveltekit-b62200.png',
+    iconUrl: '/images/resource-icons/shared-65749e563def.png',
   },
   {
     id: '030',
@@ -156,7 +156,7 @@ const resources = [
     title: 'TanStack Start',
     tags: ['react'],
     content: '面向 React 和 Solid 的类型安全应用框架，提供服务端渲染、流式传输与服务器函数',
-    iconUrl: '/images/resource-icons/tanstack-start-8d26fe.png',
+    iconUrl: '/images/resource-icons/shared-a2193cf6a35b.png',
   },
   {
     id: '032',
@@ -187,7 +187,7 @@ const resources = [
     title: 'Docusaurus',
     tags: ['react'],
     content: '基于 React 的文档网站框架，支持版本化文档、博客与国际化',
-    iconUrl: '/images/resource-icons/docusaurus-cea9bf.ico',
+    iconUrl: '/images/resource-icons/shared-7fe55819f147.ico',
   },
   {
     id: '035',
@@ -410,7 +410,7 @@ const resources = [
     title: 'Garfish',
     tags: ['微前端'],
     content: '提供应用加载、隔离与生命周期管理的微前端框架',
-    iconUrl: '/images/resource-icons/garfish-646338.png',
+    iconUrl: '/images/resource-icons/shared-7fc2b22af8cf.png',
   },
   {
     id: '062',
@@ -431,7 +431,7 @@ const resources = [
     title: 'TanStack Router',
     tags: ['react', '路由'],
     content: '提供类型安全路由、搜索参数与数据加载的路由库',
-    iconUrl: '/images/resource-icons/tanstack-router-039fcd.png',
+    iconUrl: '/images/resource-icons/shared-a2193cf6a35b.png',
   },
   {
     id: '148',
@@ -442,7 +442,7 @@ const resources = [
     title: 'Modern.js',
     tags: ['react'],
     content: '面向 React 的渐进式应用框架，提供路由、渲染、构建和部署能力',
-    iconUrl: '/images/resource-icons/modern-js-d22bb1.png',
+    iconUrl: '/images/resource-icons/shared-7fc2b22af8cf.png',
   },
   {
     id: '149',

@@ -70,7 +70,7 @@ const resources = [
     title: 'Autoprefixer',
     tags: ['css'],
     content: '根据浏览器兼容数据为 CSS 添加或清理厂商前缀的 PostCSS 插件',
-    iconUrl: '/images/resource-icons/autoprefixer-c8faa8.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '295',
@@ -132,7 +132,7 @@ const resources = [
     title: 'Foundation',
     tags: ['css'],
     content: '提供响应式布局、无障碍组件和 Sass 工具的前端框架；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/foundation-df42a4.png',
+    iconUrl: '/images/resource-icons/foundation-df42a4.webp',
   },
   {
     id: '300',
@@ -212,7 +212,7 @@ const resources = [
     title: 'styled-components',
     tags: ['css'],
     content: '通过模板字符串编写组件样式；处于维护模式，仍有广泛使用',
-    iconUrl: '/images/resource-icons/styled-components-b0d6a3.png',
+    iconUrl: '/images/resource-icons/styled-components-b0d6a3.webp',
   },
   {
     id: '306',
@@ -282,7 +282,7 @@ const resources = [
     title: 'CSS Modules',
     tags: ['css'],
     content: '通过局部作用域类名组织 CSS 的模块约定，可与多种构建工具集成',
-    iconUrl: '/images/resource-icons/css-modules-391cd9.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '313',
@@ -302,7 +302,7 @@ const resources = [
     title: 'modern-normalize',
     tags: ['css'],
     content: '面向现代浏览器的轻量基础样式归一化方案；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/modern-normalize-9b7f62.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '316',
@@ -313,7 +313,7 @@ const resources = [
     title: 'MDN CSS 参考',
     tags: ['css'],
     content: '查询 CSS 属性、选择器、布局、函数和浏览器兼容性的参考资料',
-    iconUrl: '/images/resource-icons/mdn-css-8b3219.png',
+    iconUrl: '/images/resource-icons/shared-5a777406a408.png',
   },
   {
     id: '317',
@@ -324,7 +324,7 @@ const resources = [
     title: 'MDN CSS 学习',
     tags: ['css'],
     content: '从层叠、选择器和盒模型开始学习 CSS 的系统课程',
-    iconUrl: '/images/resource-icons/mdn-css-a21658.png',
+    iconUrl: '/images/resource-icons/shared-5a777406a408.png',
   },
   {
     id: '318',
@@ -444,7 +444,7 @@ const resources = [
     title: 'styled-jsx',
     tags: ['css'],
     content: '为 React 组件提供作用域样式，支持服务端渲染与构建优化；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/styled-jsx-c95b53.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '330',
@@ -474,7 +474,7 @@ const resources = [
     title: 'Pigment CSS',
     tags: ['css'],
     content: '由 MUI 开发的构建期样式提取方案，目前仍处于实验阶段',
-    iconUrl: '/images/resource-icons/pigment-css-87722c.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '333',

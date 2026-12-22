@@ -9,7 +9,7 @@ const resources = [
     title: 'i18next',
     tags: ['国际化'],
     content: '跨框架 JavaScript 国际化方案，支持翻译、复数、格式化和插件扩展',
-    iconUrl: '/images/resource-icons/i18next-de5bae.png',
+    iconUrl: '/images/resource-icons/shared-3fe22524a208.png',
   },
   {
     id: '211',
@@ -19,7 +19,7 @@ const resources = [
     title: 'react-i18next',
     tags: ['国际化'],
     content: 'i18next 的 React 集成，提供 Hooks、组件和异步翻译资源加载',
-    iconUrl: '/images/resource-icons/react-i18next-b75720.png',
+    iconUrl: '/images/resource-icons/shared-3fe22524a208.png',
   },
   {
     id: '212',
@@ -49,7 +49,7 @@ const resources = [
     title: 'next-i18next',
     tags: ['国际化'],
     content: '为 Next.js 集成 i18next 翻译资源、服务端渲染与路由本地化',
-    iconUrl: '/images/resource-icons/next-i18next-9437bb.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '215',

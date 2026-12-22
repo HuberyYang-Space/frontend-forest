@@ -49,7 +49,7 @@ const resources = [
     title: 'Lottie Web',
     tags: ['动画', 'Lottie'],
     content: '将 Lottie 动画数据渲染到网页的播放库，支持 SVG、Canvas 和 HTML 渲染',
-    iconUrl: '/images/resource-icons/lottie-web-43c27e.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '187',

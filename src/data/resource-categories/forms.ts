@@ -19,7 +19,7 @@ const resources = [
     title: 'TanStack Form',
     tags: ['表单', '校验'],
     content: '支持 React、Vue 等框架的类型安全表单状态与校验方案',
-    iconUrl: '/images/resource-icons/tanstack-form-956f40.png',
+    iconUrl: '/images/resource-icons/shared-a2193cf6a35b.png',
   },
   {
     id: '191',
@@ -69,7 +69,7 @@ const resources = [
     title: 'Formily',
     tags: ['表单', '校验'],
     content: '阿里巴巴的 schema 驱动表单方案，支持表单状态管理与多组件体系适配',
-    iconUrl: '/images/resource-icons/formily-50d205.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
   {
     id: '196',
@@ -79,7 +79,7 @@ const resources = [
     title: 'React JSON Schema Form',
     tags: ['表单'],
     content: '根据 JSON Schema 生成 React 表单，支持主题、自定义组件和校验',
-    iconUrl: '/images/resource-icons/react-json-schema-form-9882b0.ico',
+    iconUrl: '/images/resource-icons/shared-7fe55819f147.ico',
   },
   {
     id: '197',
@@ -119,7 +119,7 @@ const resources = [
     title: 'Zod',
     tags: ['校验'],
     content: '面向 TypeScript 的 schema 校验库，支持静态类型推导与运行时数据验证',
-    iconUrl: '/images/resource-icons/zod-4fc9d1.png',
+    iconUrl: '/images/resource-icons/zod-4fc9d1.webp',
   },
   {
     id: '201',
@@ -129,7 +129,7 @@ const resources = [
     title: 'Yup',
     tags: ['校验'],
     content: '用于对象 schema 解析、转换和异步校验的 JavaScript 库',
-    iconUrl: '/images/resource-icons/yup-a1ca57.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '202',
@@ -269,7 +269,7 @@ const resources = [
     title: 'validator.js',
     tags: ['校验'],
     content: '提供邮箱、URL、日期等字符串校验与清理能力的 JavaScript 库',
-    iconUrl: '/images/resource-icons/validator-js-109e35.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
 ] as const satisfies readonly Resource[]
 

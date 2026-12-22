@@ -39,6 +39,13 @@ export function mountHarbor(root, status) {
   let previous = -1
   const point = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`
   const night = () => root.classList.contains('night')
+  // 只在星空实际渐隐时继续闪烁。快速折返可能取消过渡，甚至不会触发过渡。
+  for (const type of ['transitionrun', 'transitionend', 'transitioncancel']) {
+    listen(scene, type, (e) => {
+      if (e.target.id === 'stars' && e.propertyName === 'opacity')
+        e.target.classList.toggle('fading', type === 'transitionrun')
+    })
+  }
   function turn() {
     const dark = root.classList.toggle('night')
     face.turn(dark)
@@ -140,6 +147,7 @@ export function mountHarbor(root, status) {
     const f = Math.max(0, Math.min(1, y / height))
     const v = motion.matches ? 0 : f
     root.classList.toggle('scrolled', y > 32)
+    scene.classList.toggle('underway', y > 0)
     const off = document.hidden || y > height + depth
     if (scene.classList.contains('off') !== off) {
       scene.classList.toggle('off', off)

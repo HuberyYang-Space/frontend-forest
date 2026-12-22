@@ -102,7 +102,7 @@ const resources = [
     title: 'Arco Design React',
     tags: ['react'],
     content: '字节跳动的 React 企业级 UI 组件库',
-    iconUrl: '/images/resource-icons/arco-design-react-2316c8.ico',
+    iconUrl: '/images/resource-icons/shared-01719bfc0646.ico',
   },
   {
     id: '091',
@@ -112,7 +112,7 @@ const resources = [
     title: 'Arco Design Vue',
     tags: ['vue', '组件库'],
     content: '字节跳动的 Vue 3 企业级 UI 组件库',
-    iconUrl: '/images/resource-icons/arco-design-vue-3c9ebb.ico',
+    iconUrl: '/images/resource-icons/shared-01719bfc0646.ico',
   },
   {
     id: '092',
@@ -122,7 +122,7 @@ const resources = [
     title: 'TDesign React',
     tags: ['react'],
     content: '腾讯 TDesign 的 React 企业级组件库',
-    iconUrl: '/images/resource-icons/tdesign-react-5a7dcb.ico',
+    iconUrl: '/images/resource-icons/shared-46a2c4e33540.ico',
   },
   {
     id: '093',
@@ -132,7 +132,7 @@ const resources = [
     title: 'TDesign Vue Next',
     tags: ['vue', '组件库'],
     content: '腾讯 TDesign 的 Vue 3 企业级组件库',
-    iconUrl: '/images/resource-icons/tdesign-vue-next-c7b6c6.ico',
+    iconUrl: '/images/resource-icons/shared-46a2c4e33540.ico',
   },
   {
     id: '094',
@@ -143,7 +143,7 @@ const resources = [
     title: 'Vant',
     tags: ['vue', '移动端'],
     content: '面向 Vue 的移动端 UI 组件库',
-    iconUrl: '/images/resource-icons/vant-55f840.png',
+    iconUrl: '/images/resource-icons/vant-55f840.webp',
   },
   {
     id: '095',
@@ -154,7 +154,7 @@ const resources = [
     title: 'NutUI',
     tags: ['vue', '移动端'],
     content: '京东的移动端 Vue 组件库，支持多端开发；当前 latest 为 4.x Beta 版本',
-    iconUrl: '/images/resource-icons/nutui-a25c64.png',
+    iconUrl: '/images/resource-icons/nutui-a25c64.webp',
   },
   {
     id: '096',
@@ -174,7 +174,7 @@ const resources = [
     title: 'PrimeVue',
     tags: ['vue', '组件库'],
     content: '面向 Vue 的 UI 组件库，支持预设与无样式主题方案',
-    iconUrl: '/images/resource-icons/primevue-07c13f.png',
+    iconUrl: '/images/resource-icons/shared-393f5182b99a.png',
   },
   {
     id: '099',
@@ -184,7 +184,7 @@ const resources = [
     title: 'PrimeReact',
     tags: ['react'],
     content: '面向 React 的 UI 组件库，提供主题与应用界面组件',
-    iconUrl: '/images/resource-icons/primereact-ec3532.png',
+    iconUrl: '/images/resource-icons/shared-393f5182b99a.png',
   },
   {
     id: '100',
@@ -194,7 +194,7 @@ const resources = [
     title: 'PrimeNG',
     tags: ['angular'],
     content: '面向 Angular 的 UI 组件库',
-    iconUrl: '/images/resource-icons/primeng-21d62c.png',
+    iconUrl: '/images/resource-icons/shared-393f5182b99a.png',
   },
   {
     id: '101',
@@ -284,7 +284,7 @@ const resources = [
     title: 'Fluent UI React',
     tags: ['react'],
     content: '微软 Fluent 设计系统的 React 组件库',
-    iconUrl: '/images/resource-icons/fluent-ui-react-08fa0c.png',
+    iconUrl: '/images/resource-icons/shared-d7c3684abf12.png',
   },
   {
     id: '110',
@@ -294,7 +294,7 @@ const resources = [
     title: 'Angular Material',
     tags: ['angular'],
     content: 'Angular 官方 Material Design 组件库与 CDK',
-    iconUrl: '/images/resource-icons/angular-material-c6c937.png',
+    iconUrl: '/images/resource-icons/shared-03531c694cdc.png',
   },
   {
     id: '111',

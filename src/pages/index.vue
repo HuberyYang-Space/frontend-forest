@@ -12,9 +12,11 @@ const year = new Date().getFullYear()
 const showSea = ref(false)
 let seaFrame = 0
 onMounted(() => {
-  // 分开首屏 SVG 和屏外插画的布局，在入场起播前完成海底挂载。
+  // 让海湾先绘制一帧，避免屏外插画与首屏 SVG 在同一帧布局。
   seaFrame = requestAnimationFrame(() => {
-    showSea.value = true
+    seaFrame = requestAnimationFrame(() => {
+      showSea.value = true
+    })
   })
 })
 onBeforeUnmount(() => {

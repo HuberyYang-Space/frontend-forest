@@ -52,7 +52,7 @@ const resources = [
     title: 'Expo',
     tags: ['react-native'],
     content: '围绕 React Native 构建、运行和交付应用的平台与工具集',
-    iconUrl: '/images/resource-icons/expo-f5e5ca.png',
+    iconUrl: '/images/resource-icons/expo-f5e5ca.webp',
   },
   {
     id: '132',

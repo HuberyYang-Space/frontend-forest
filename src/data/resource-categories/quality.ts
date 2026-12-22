@@ -61,7 +61,7 @@ const resources = [
     title: 'Oxlint',
     tags: ['代码检查'],
     content: 'Oxc 项目的 Rust 代码检查工具，提供 ESLint 兼容规则与类型感知检查',
-    iconUrl: '/images/resource-icons/oxlint-32a409.svg',
+    iconUrl: '/images/resource-icons/shared-de80ce084bc8.svg',
   },
   {
     id: '387',
@@ -71,7 +71,7 @@ const resources = [
     title: 'Oxfmt',
     tags: ['格式化'],
     content: 'Oxc 项目的 Prettier 兼容格式化工具（Beta），支持代码整理与 Tailwind 类排序',
-    iconUrl: '/images/resource-icons/oxfmt-a8c34a.svg',
+    iconUrl: '/images/resource-icons/shared-de80ce084bc8.svg',
   },
   {
     id: '388',
@@ -112,7 +112,7 @@ const resources = [
     title: 'lint-staged',
     tags: ['提交检查'],
     content: '仅针对 Git 暂存文件运行格式化、代码检查等任务，提高提交检查效率',
-    iconUrl: '/images/resource-icons/lint-staged-3be64c.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '394',
@@ -143,7 +143,7 @@ const resources = [
     title: 'XO',
     tags: ['代码检查'],
     content: '具有预设规则的 JavaScript 和 TypeScript 检查工具，封装 ESLint 并提供自动修复',
-    iconUrl: '/images/resource-icons/xo-8c71fa.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '408',
@@ -163,7 +163,7 @@ const resources = [
     title: 'markdownlint',
     tags: ['代码检查'],
     content: '用于 Markdown 和 CommonMark 文档的规则检查工具，可发现格式与风格问题',
-    iconUrl: '/images/resource-icons/markdownlint-aba107.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '410',
@@ -173,7 +173,7 @@ const resources = [
     title: 'simple-git-hooks',
     tags: ['Git钩子'],
     content: '轻量 Git hooks 管理器，通过 package.json 或独立配置运行提交检查',
-    iconUrl: '/images/resource-icons/simple-git-hooks-ec142e.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '411',
@@ -203,7 +203,7 @@ const resources = [
     title: 'Antfu ESLint Config',
     tags: ['代码规范'],
     content: '覆盖 JavaScript、TypeScript、Vue 等项目的 ESLint 扁平配置预设',
-    iconUrl: '/images/resource-icons/antfu-eslint-config-aa39f9.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
 ] as const satisfies readonly Resource[]
 

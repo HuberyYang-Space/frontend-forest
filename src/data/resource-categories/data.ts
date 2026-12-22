@@ -143,7 +143,7 @@ const resources = [
     title: 'TanStack Query',
     tags: ['数据请求'],
     content: '提供异步数据缓存、请求状态和同步能力，支持多种前端框架',
-    iconUrl: '/images/resource-icons/tanstack-query-a5bb89.png',
+    iconUrl: '/images/resource-icons/shared-a2193cf6a35b.png',
   },
   {
     id: '075',
@@ -204,7 +204,7 @@ const resources = [
     title: 'Ky',
     tags: ['javascript'],
     content: '基于 Fetch API 的 HTTP 客户端，提供请求配置、重试与响应处理',
-    iconUrl: '/images/resource-icons/ky-360c6d.png',
+    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
   },
   {
     id: '081',
@@ -214,7 +214,7 @@ const resources = [
     title: 'ofetch',
     tags: ['javascript'],
     content: '支持浏览器、Node.js 与其他运行时的 Fetch 封装',
-    iconUrl: '/images/resource-icons/ofetch-50557f.ico',
+    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
   },
   {
     id: '083',
@@ -224,7 +224,7 @@ const resources = [
     title: 'Nano Stores',
     tags: ['状态管理'],
     content: '支持多种前端框架的小型原子状态管理库',
-    iconUrl: '/images/resource-icons/nano-stores-ba14bb.svg',
+    iconUrl: '/images/resource-icons/shared-6b57161592c8.svg',
   },
   {
     id: '084',

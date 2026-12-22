@@ -35,12 +35,19 @@ const entries = shallowRef<typeof import('virtual:forest-search').default>()
 const failed = ref(false)
 const composing = ref(false)
 const limit = ref(24)
+const keywords = computed(() => entries.value?.map(([title, description]) => [
+  title.toLowerCase(),
+  description.toLowerCase(),
+]))
 const matches = computed(() => {
   const q = keyword.value.trim().toLowerCase()
   const data = entries.value || []
-  return q
-    ? data.filter(([t, d]) => t.toLowerCase().includes(q) || d.toLowerCase().includes(q))
-    : data.slice(0, 5)
+  if (!q)
+    return data.slice(0, 5)
+  const index = keywords.value
+  return index
+    ? data.filter((_, i) => index[i][0].includes(q) || index[i][1].includes(q))
+    : []
 })
 watch([keyword, source], () => {
   limit.value = 24
