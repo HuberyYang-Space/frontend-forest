@@ -171,6 +171,7 @@ export function coralScene(W, depth, nightMode, status) {
   const mountain = color('#7dc6c1', '#535b8c')
   const snow = color('#fff5d7', '#a6abda')
   const crownY = m ? 401 : 376
+  a += '<g class="ridges">'
   a += layer(226, -54, ridge([
     [-0.12, 442],
     [0.03, 357],
@@ -217,6 +218,7 @@ export function coralScene(W, depth, nightMode, status) {
     [0.804, 491],
     [1.1, 505],
   ], color('#2a9795', '#244372'), 0.85, 5) + oval(W * 0.45, 594, W * 0.36, 50, 'url(#fog)'))
+  a += '</g>'
   a += layer(244, -74, g(cx, cy, cs, fleck + btn('raincloud', '轻点云朵，下一场太阳雨', rainArt)))
   a += layer(126, 50, g(bx, by, bs, btn('balloon', '轻点放飞，按住蓄力后松手飞得更高', flight + oval(0, 0, 67, 100, 'transparent'))))
   const bird = g(W * 0.734, m ? 472 : 326, k * 0.76, `<g id="birds" fill="${'#fffef5'}">${rep(4, i => `<use href="#gull" transform="translate(${[-34, 24, 57, 94][i]} ${[0, -33, 16, -6][i]}) scale(${[0.85, 0.65, 0.42, 0.38][i]})"/>`)}</g>`)
@@ -261,9 +263,11 @@ export function coralScene(W, depth, nightMode, status) {
     ? dark
     : moss)) + p('M-90 -180 Q15 -98 83 -87T191 -26L304 3H-90Z', dark) + p('M-90 -63Q72 -26 147 -20T298 2H-90Z', moss)))
   a += layer(0, 0, g(W * (m ? 0.60 : 0.585), hz + 76, k, `<g id="surprise" opacity="0">${'<path fill="#3a91de" stroke="#0e385e" stroke-width="4" d="M-13 8Q-6 -25 -51 -28Q-75 -28 -90 -65Q-22 -65 0 -39Q24 -68 81 -65Q72 -32 42 -29Q9 -23 13 8"/><path stroke="#90d7fc" stroke-width="5" fill="none" d="M-73 -57Q-27 -54 -8 -35"/>'}</g><g id="spray" opacity="0">${rep(20, () => circle(n(-93, 93), n(-28, 4), n(1, 5), '#fffcea'))}${oval(0, 7, 109, 6, '#fffbe6')}</g>`))
+  // 浪面从 -220 起笔，右侧需留出视差 139 和摆动 42 的最大左移。
+  const waves = Math.ceil((W + 220 + 139 + 42) / 524)
   function surf(y, amp, c, j) {
     let e = `M-220 ${y}`
-    for (let i = 0; i < 8; i++) e += `q131 ${-amp} 262 0t262 0`
+    for (let i = 0; i < waves; i++) e += `q131 ${-amp} 262 0t262 0`
     return p(`${e}v460H-220Z`, c) + p(e, 'none', `stroke="` + `#ccffec` + `" stroke-width="${j}"`)
   }
   a += layer(-31, -122, `<g class="swell">${surf(731, 41, color('#0bb6c0', '#14548a'), 3)}</g>`)

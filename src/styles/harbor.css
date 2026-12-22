@@ -1108,13 +1108,23 @@ div.island header {
   inset: 0 0 auto;
   background: transparent;
   border: none;
-  transition:
-    background 0.45s,
-    box-shadow 0.45s;
+  transition: background-color 0.45s;
 }
-div.island.scrolled header {
+div.island header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background: var(--header);
   box-shadow: 0 1px 10px #001b3015;
+  opacity: 0;
+  transition:
+    opacity 0.45s,
+    background-color 0.45s;
+}
+div.island.scrolled header::before {
+  opacity: 1;
 }
 div.island header .sound {
   box-shadow: none;
@@ -1646,6 +1656,12 @@ div.island #sign #enter {
 @keyframes waves {
   to {
     transform: translate(-42px, 5px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 入场结束后三层山林仍以不同速度移动，避免合并后随滚动重绘整片松林。 */
+  #scene:not(.off) .ridges > g {
+    will-change: transform;
   }
 }
 #scene:not(.underway) .ups,

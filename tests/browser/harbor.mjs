@@ -139,6 +139,19 @@ async function run() {
     assert(Math.abs(await position() - before - 60) < 2)
     await page.reload()
     await page.waitForSelector('#move')
+    const rates = await boat.evaluate((el) => {
+      const [animation] = el.getAnimations()
+      const update = animation.updatePlaybackRate.bind(animation)
+      const calls = []
+      animation.updatePlaybackRate = (rate) => {
+        calls.push(rate)
+        update(rate)
+      }
+      for (let i = 0; i < 3; i++)
+        window.dispatchEvent(new WheelEvent('wheel', { deltaY: 5 }))
+      return calls
+    })
+    assert.deepEqual(rates, [2.2], '连续滚轮输入只需加速一次入场')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
     assert.equal(await page.locator('#sign b').first().evaluate(el => getComputedStyle(el).opacity), '1')
@@ -458,6 +471,65 @@ async function run() {
       assert.equal(await page.locator('#visiting').count(), 0)
     }
 
+    await page.close()
+  }
+  async function manualScroll() {
+    const { page } = await open(1512, 816, false, 2)
+    // 在入场期间直接滚动，不能借用「开始」的自动下潜路径。
+    const firstWheel = await page.evaluateHandle(() => {
+      const sample = { entering: false }
+      window.addEventListener('wheel', () => {
+        sample.entering = document.querySelector('#move').getAnimations().length > 0
+      }, { once: true, passive: true })
+      return sample
+    })
+    await page.mouse.wheel(0, 340)
+    await page.waitForFunction(() => scrollY >= 330)
+    assert((await firstWheel.jsonValue()).entering, '首次滚轮必须命中入场动画')
+    await page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
+    const sample = () => page.evaluate(() => {
+      const layer = document.querySelector('#scene [data-y="-190"]')
+      const matrix = layer.ownerSVGElement.getScreenCTM().inverse().multiply(layer.getScreenCTM())
+      const progress = scrollY / document.querySelector('#hero').offsetHeight
+      return { progress, shift: matrix.f }
+    })
+    const { progress, shift } = await sample()
+    assert(progress > 0 && progress < 1)
+    assert(Math.abs(shift + 190 * progress + 46 * Math.sin(Math.PI * progress)) < 0.15, '手动滚动应保持近景波浪的视差轨迹')
+    await page.mouse.wheel(0, 1160)
+    await page.waitForSelector('#scene.off')
+    await page.mouse.wheel(0, -1600)
+    await page.waitForFunction(() => scrollY === 0 && !document.querySelector('#scene.off'))
+    assert(Math.abs((await sample()).shift) < 0.15, '滚回顶部时近景应归位')
+    for (const [width, height] of [
+      [1512, 816],
+      [390, 844],
+      [2880, 600],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.waitForFunction(w => Math.abs(document.querySelector('.vista').viewBox.baseVal.width - w) < 0.1, width * 900 / height)
+      const margins = await page.locator('.swell path').evaluateAll(paths => paths.map((wave) => {
+        const box = wave.getBBox()
+        return box.x + box.width - wave.ownerSVGElement.viewBox.baseVal.width
+      }))
+      assert(margins.length && margins.every(m => m >= 181 && m < 181 + 524), `浪面需覆盖最大左移，余量不足一个波长，视口宽度 ${width}`)
+    }
+    await page.close()
+  }
+  async function headerFade() {
+    const { page } = await open(980, 550, false)
+    await page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
+    const header = page.locator('header')
+    const color = () => header.evaluate(el => getComputedStyle(el).backgroundColor)
+    const solid = await color()
+    await page.setViewportSize({ width: 980, height: 615 })
+    const fade = await header.evaluate(el => el.getAnimations().find(a => a.transitionProperty === 'background-color')?.effect.getTiming().duration)
+    assert.equal(fade, 450, '离开矮横屏时页头底色仍应淡出')
+    await page.waitForFunction(() => !document.querySelector('header').getAnimations().length)
+    assert.notEqual(await color(), solid)
+    await page.setViewportSize({ width: 980, height: 550 })
+    await page.waitForFunction(() => !document.querySelector('header').getAnimations().length)
+    assert.equal(await color(), solid)
     await page.close()
   }
   async function diveAlignment() {
@@ -961,6 +1033,8 @@ async function run() {
   }
   try {
     await shoreline()
+    await manualScroll()
+    await headerFade()
     await interruptions()
     await entrance()
     await waterline()

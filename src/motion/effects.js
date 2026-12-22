@@ -85,6 +85,7 @@ export function startVoyage(root, layers, width, scale) {
 
   // 冷启动时连续两次 rAF 仍可能早于首次合成。等内容上屏再起播，缺少绘制事件时限时回退。
   let observer
+  let hurried = false
   const fallback = setTimeout(play, 180)
   function release() {
     clearTimeout(fallback)
@@ -107,6 +108,10 @@ export function startVoyage(root, layers, width, scale) {
   }
   return {
     hurry() {
+      // 同一次入场只接管一次，避免惯性滚动逐帧重设所有动画的播放速率。
+      if (hurried)
+        return
+      hurried = true
       if (observer)
         play()
       for (const a of active) {
