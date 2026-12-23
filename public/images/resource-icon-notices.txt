@@ -5,9 +5,52 @@ Sources are recorded in docs/ff-03-resource-audit.md. Assets may be resized,
 trimmed, recolored for legibility, optimized or re-encoded. Project licenses
 are reproduced for attribution and do not confer trademark rights.
 
+CSS Tools / csstools/cssdb (PostCSS Preset Env)
+Copyright © CSS Tools Contributors. MIT-0.
+https://github.com/csstools/cssdb/blob/main/public/images/css.png
+https://github.com/csstools/cssdb/blob/main/LICENSE.md
+
+VisActor mark used by VChart
+The VChart README references the light logo in VisActor/.github.
+The standalone symbol is used here to identify the project. The MIT
+notice below covers the VChart project, not a separate trademark license.
+https://github.com/VisActor/VChart#readme
+https://github.com/VisActor/.github/blob/main/profile/logo_500_200_light.svg
+
 SVG Logos (gilbarbara/logos) and Simple Icons via Iconify
 https://github.com/gilbarbara/logos
 https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md
+
+vega/logos (Vega-Lite)
+BSD 3-Clause License
+
+Copyright (c) 2019, Vega
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the copyright holder nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 pure-css/pure
 Software License Agreement (BSD License)
@@ -41,6 +84,9 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 rjsf-team/react-jsonschema-form
+UnJS Logos by UnJS via Iconify (ofetch and unbuild, optimized SVG markup)
+https://github.com/iconify/icon-sets/blob/master/json/unjs.json
+
 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -302,6 +348,41 @@ software or this license, under any kind of legal claim._**
 
 
 MIT License
+
+NervJS/taro-docs
+Copyright (c) 2018
+
+capricorn86/happy-dom
+Copyright (c) 2019 David Ortner (capricorn86)
+
+galacean/engine
+Copyright (c) 2020 - present Ant Group
+
+ianstormtaylor/slate
+Copyright © 2016–2023, Ian Storm Taylor (https://ianstormtaylor.com)
+
+nanostores/nanostores
+Copyright 2020 Andrey Sitnik <andrey@sitnik.es>
+
+nodejs/corepack
+Copyright © Corepack contributors
+
+Rete.js website (https://retejs.org/, retejs/retejs.org)
+Copyright © 2018-2026 Vitaliy Stoliarov
+
+serwist/serwist
+Copyright (c) 2018-2023 Google LLC, 2019-2023 ShadowWalker w@weiw.io https://weiw.io, 2020-2023 Anthony Fu <https://github.com/antfu>, 2023-PRESENT Serwist
+
+sindresorhus/modern-normalize
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+Copyright (c) Jonathan Neal
+Copyright (c) Nicolas Gallagher
+
+utooland/utoo
+Copyright (c) 2025-present Ant UED, https://xtech.antfin.com/
+
+VisActor/VChart (VisActor project)
+Copyright (c) 2023 Bytedance, Inc. and its affiliates.
 
 Devicon
 Copyright (c) 2015 konpa

@@ -214,7 +214,7 @@ const resources = [
     title: 'ofetch',
     tags: ['javascript'],
     content: '支持浏览器、Node.js 与其他运行时的 Fetch 封装',
-    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
+    iconUrl: '/images/resource-icons/ofetch-7c05a8b90d.svg',
   },
   {
     id: '083',
@@ -224,7 +224,7 @@ const resources = [
     title: 'Nano Stores',
     tags: ['状态管理'],
     content: '支持多种前端框架的小型原子状态管理库',
-    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
+    iconUrl: '/images/resource-icons/nano-stores-92050f3942.svg',
   },
   {
     id: '084',

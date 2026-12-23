@@ -62,7 +62,7 @@ const resources = [
     title: 'Taro',
     tags: ['react'],
     content: '使用 React 等技术开发多端应用与小程序的跨端框架',
-    iconUrl: '/images/resource-icons/taro-1fd2414dbb.webp',
+    iconUrl: '/images/resource-icons/taro-cfe34e175c.webp',
   },
   {
     id: '133',

@@ -39,7 +39,7 @@ const resources = [
     title: 'Serwist',
     tags: ['PWA'],
     content: 'Service Worker 开发工具集，提供缓存策略与 Next.js、Vite、Nuxt 等集成',
-    iconUrl: '/images/resource-icons/serwist-83cf2c78fd.webp',
+    iconUrl: '/images/resource-icons/serwist-c72ae7e7c6.webp',
   },
   {
     id: '225',

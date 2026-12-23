@@ -302,7 +302,7 @@ const resources = [
     title: 'modern-normalize',
     tags: ['css'],
     content: '面向现代浏览器的轻量基础样式归一化方案；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
+    iconUrl: '/images/resource-icons/modern-normalize-f1f267501e.svg',
   },
   {
     id: '316',
@@ -484,7 +484,7 @@ const resources = [
     title: 'PostCSS Preset Env',
     tags: ['css'],
     content: '根据目标浏览器将现代 CSS 特性转换为兼容样式',
-    iconUrl: '/images/resource-icons/postcss-preset-env-9c4834588b.webp',
+    iconUrl: '/images/resource-icons/postcss-preset-env-a5f40b4b40.webp',
   },
   {
     id: '334',

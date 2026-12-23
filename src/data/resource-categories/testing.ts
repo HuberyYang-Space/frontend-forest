@@ -222,7 +222,7 @@ const resources = [
     title: 'Happy DOM',
     tags: ['DOM环境'],
     content: '用于测试的 JavaScript DOM 实现，提供无图形界面的浏览器 API 模拟',
-    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
+    iconUrl: '/images/resource-icons/happy-dom-cf7ad8183d.webp',
   },
   {
     id: '376',

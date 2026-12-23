@@ -109,7 +109,7 @@ const resources = [
     title: 'Vega-Lite',
     tags: ['图表'],
     content: '以简洁声明式语法描述统计图形，自动生成坐标轴、图例与交互',
-    iconUrl: '/images/resource-icons/vega-lite-389b423e08.webp',
+    iconUrl: '/images/resource-icons/vega-lite-c7628f7163.svg',
   },
   {
     id: '164',
@@ -179,7 +179,7 @@ const resources = [
     title: 'VisActor VChart',
     tags: ['图表'],
     content: '字节跳动 VisActor 的跨端图表库，覆盖常见二维和三维统计图表',
-    iconUrl: '/images/resource-icons/visactor-vchart-a7f9d3c0d7.webp',
+    iconUrl: '/images/resource-icons/visactor-4ed9023532.svg',
   },
   {
     id: '171',
@@ -419,7 +419,7 @@ const resources = [
     title: 'Galacean Engine',
     tags: ['3D', '2D'],
     content: '蚂蚁开源的 TypeScript 交互引擎，支持二维、三维、动画和物理效果',
-    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
+    iconUrl: '/images/resource-icons/galacean-314c16c269.svg',
   },
   {
     id: '267',
@@ -509,7 +509,7 @@ const resources = [
     title: 'Rete.js',
     tags: ['流程图'],
     content: '用于可视化编程的 TypeScript 节点编辑框架，支持图处理和多框架集成',
-    iconUrl: '/images/resource-icons/rete-js-fa9c979276.webp',
+    iconUrl: '/images/resource-icons/rete-js-7067e67b45.webp',
   },
   {
     id: '276',

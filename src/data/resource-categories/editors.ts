@@ -39,7 +39,7 @@ const resources = [
     title: 'Slate',
     tags: ['富文本'],
     content: '可高度定制的富文本编辑器框架，官方仍标注 Beta 状态',
-    iconUrl: '/images/resource-icons/slate-dd2bc4f386.webp',
+    iconUrl: '/images/resource-icons/slate-fc05a73728.webp',
   },
   {
     id: '232',

@@ -190,7 +190,7 @@ const resources = [
     title: 'unbuild',
     tags: ['库构建'],
     content: 'UnJS 的 JavaScript 库构建系统，支持 Rollup 打包、类型声明与开发桩',
-    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
+    iconUrl: '/images/resource-icons/unbuild-370a5bde25.svg',
   },
   {
     id: '347',
@@ -314,7 +314,7 @@ const resources = [
     title: 'Corepack',
     tags: ['包管理'],
     content: '为 Node.js 项目管理并分发指定版本的包管理器，协助统一开发环境',
-    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
+    iconUrl: '/images/resource-icons/corepack-3c783b235a.svg',
   },
   {
     id: '403',
@@ -364,7 +364,7 @@ const resources = [
     title: 'Utoo Pack',
     tags: ['打包工具'],
     content: '基于 Turbopack 的前端打包工具，属于 Utoo 工具链；与旧 Mako 引擎区分',
-    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
+    iconUrl: '/images/resource-icons/utoo-fdaf91ca8b.svg',
   },
   {
     id: '415',
