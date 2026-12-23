@@ -10,7 +10,11 @@
 
 - **离线检查**　用本机 Chrome 运行 `pnpm check:icons`，直接读取分类列表，检查路径、缺失、重复、无引用、解码及常见 SVG 外链、嵌图和脚本。低于 70px 的位图仅提示。另需人工核对品牌、裁切、留白与白底对比度。
 
-### 第二轮 · 已验收
+### 第二轮 · 已发布
+
+2026-12-23，`0b47886` 已随 [Deploy #53](https://github.com/HuberyYang-Space/frontend-forest/actions/runs/51227272173) 发布。Linux 部署测试 9 项通过。[正式站](https://forest.huberyyang.site/#/) 412 个文件均返回 HTTP 200，与验收构建逐字节一致。Chrome 桌面 1512 × 816 和模拟触屏 390 × 844 各核对 411 项标题与图标，并复测 8 个改动分类的列表视图，未出现页面错误。
+
+已核对当前站点与正式回滚副本的目录身份，保留 `/www/.frontend-forest-deploy/releases/51227272173-1`、同名 JSON 和回滚脚本，可回退至 Deploy #52。服务器上传归档已清理。
 
 2026-12-23，以 `bff8928` 为基线。7 项小图换用更清晰的项目素材，Taro 和 Vega-Lite 已分别换成项目自身标志。另有 8 项从 GitHub 通用标识换为项目或所属品牌标志。共 9 份 SVG、6 份 WebP。以 35px 白底核对图形边界，保留 Happy DOM 的完整字标。独立评审后补齐两份 UnJS SVG 内的修改声明，并复核来源和许可记录。
 
