@@ -107,6 +107,19 @@ async function run() {
     await page.waitForSelector('.vista')
     return { page, requests }
   }
+  function waitForBoatSettled(page) {
+    return page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
+  }
+  async function resizeScene(page, width, height) {
+    await page.setViewportSize({ width, height })
+    // 等待场景按新视口重建，避免量到旧的 SVG。非整数宽度允许浮点误差。
+    await page.waitForFunction((expected) => {
+      const actual = document.querySelector('.vista').viewBox.baseVal.width
+      return Number.isInteger(expected)
+        ? actual === expected
+        : Math.abs(actual - expected) < 0.1
+    }, width * 900 / height)
+  }
   async function entrance() {
     const { page, requests } = await open(1512, 781, false)
     const boat = page.locator('#move')
@@ -153,11 +166,10 @@ async function run() {
     })
     assert.deepEqual(rates, [2.2], '连续滚轮输入只需加速一次入场')
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
+    await waitForBoatSettled(page)
     assert.equal(await page.locator('#sign b').first().evaluate(el => getComputedStyle(el).opacity), '1')
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await page.setViewportSize({ width: 1440, height: 900 })
-    await page.waitForFunction(() => document.querySelector('.vista').viewBox.baseVal.width === 1440)
+    await resizeScene(page, 1440, 900)
     assert.equal(await active(), 0)
     await checkHomePreload(page, requests)
     await page.close()
@@ -297,7 +309,7 @@ async function run() {
     await page.locator('[data-key="2"]').press('Enter')
     await page.waitForSelector('#sign .trick', { state: 'attached' })
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
+    await waitForBoatSettled(page)
     const effects = await page.locator('#sign').evaluate(el => el.getAnimations({ subtree: true }).filter(a => a.constructor.name === 'Animation').length)
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.reload()
@@ -374,8 +386,7 @@ async function run() {
       [2560, 1080],
       [390, 844],
     ]) {
-      await page.setViewportSize({ width, height })
-      await page.waitForFunction(w => Math.abs(document.querySelector('.vista').viewBox.baseVal.width - w) < 0.1, width * 900 / height)
+      await resizeScene(page, width, height)
       await page.locator('#raincloud').click()
       await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#arc')).opacity) > 0.6)
       const arc = await page.locator('#arc').evaluate(el => el.getBoundingClientRect().toJSON())
@@ -486,39 +497,43 @@ async function run() {
     await page.mouse.wheel(0, 340)
     await page.waitForFunction(() => scrollY >= 330)
     assert((await firstWheel.jsonValue()).entering, '首次滚轮必须命中入场动画')
-    await page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
-    const sample = () => page.evaluate(() => {
+    await waitForBoatSettled(page)
+    const sampleWave = () => page.evaluate(() => {
       const layer = document.querySelector('#scene [data-y="-190"]')
       const matrix = layer.ownerSVGElement.getScreenCTM().inverse().multiply(layer.getScreenCTM())
       const progress = scrollY / document.querySelector('#hero').offsetHeight
       return { progress, shift: matrix.f }
     })
-    const { progress, shift } = await sample()
+    const { progress, shift } = await sampleWave()
     assert(progress > 0 && progress < 1)
     assert(Math.abs(shift + 190 * progress + 46 * Math.sin(Math.PI * progress)) < 0.15, '手动滚动应保持近景波浪的视差轨迹')
     await page.mouse.wheel(0, 1160)
     await page.waitForSelector('#scene.off')
     await page.mouse.wheel(0, -1600)
     await page.waitForFunction(() => scrollY === 0 && !document.querySelector('#scene.off'))
-    assert(Math.abs((await sample()).shift) < 0.15, '滚回顶部时近景应归位')
+    assert(Math.abs((await sampleWave()).shift) < 0.15, '滚回顶部时近景应归位')
+    await checkWaveCoverage(page)
+    await page.close()
+  }
+  async function checkWaveCoverage(page) {
+    const maxLeftShift = 139 + 42
+    const wavelength = 524
     for (const [width, height] of [
       [1512, 816],
       [390, 844],
       [2880, 600],
     ]) {
-      await page.setViewportSize({ width, height })
-      await page.waitForFunction(w => Math.abs(document.querySelector('.vista').viewBox.baseVal.width - w) < 0.1, width * 900 / height)
+      await resizeScene(page, width, height)
       const margins = await page.locator('.swell path').evaluateAll(paths => paths.map((wave) => {
         const box = wave.getBBox()
         return box.x + box.width - wave.ownerSVGElement.viewBox.baseVal.width
       }))
-      assert(margins.length && margins.every(m => m >= 181 && m < 181 + 524), `浪面需覆盖最大左移，余量不足一个波长，视口宽度 ${width}`)
+      assert(margins.length && margins.every(m => m >= maxLeftShift && m < maxLeftShift + wavelength), `浪面需覆盖最大左移且多余部分应小于一个波长，视口宽度 ${width}`)
     }
-    await page.close()
   }
   async function headerFade() {
     const { page } = await open(980, 550, false)
-    await page.waitForFunction(() => !document.querySelector('#move').getAnimations().length)
+    await waitForBoatSettled(page)
     const header = page.locator('header')
     const color = () => header.evaluate(el => getComputedStyle(el).backgroundColor)
     const solid = await color()
@@ -581,8 +596,7 @@ async function run() {
       el.getAnimations({ subtree: true }).filter(a => a.transitionProperty === 'fill').length,
     )
     assert(fills > 0 && fills < 250, `同色松林和水面反光应分组渐变，实际 ${fills} 个填色过渡`)
-    await page.setViewportSize({ width: 1280, height: 780 })
-    await page.waitForFunction(() => Math.abs(document.querySelector('.vista').viewBox.baseVal.width - 1280 * 900 / 780) < 1)
+    await resizeScene(page, 1280, 780)
     const light = await page.locator(lit).first().evaluate(el => Number(getComputedStyle(el).opacity))
     assert(light > 0 && light < 1)
     assert.notEqual(await sky(), day)
@@ -596,8 +610,7 @@ async function run() {
     const before = await page.locator(lit).first().evaluate(el => Number(getComputedStyle(el).opacity))
     assert(before > 0)
     assert(await running(star), '回昼渐隐期间星光应继续闪烁')
-    await page.setViewportSize({ width: 1440, height: 900 })
-    await page.waitForFunction(() => document.querySelector('.vista').viewBox.baseVal.width === 1440)
+    await resizeScene(page, 1440, 900)
     await page.waitForFunction(() => {
       const opacity = Number(getComputedStyle(document.querySelector('#stars')).opacity)
       return opacity > 0 && opacity < 1 && document.querySelector('#stars .glint').getAnimations().some(a => a.playState === 'running')
