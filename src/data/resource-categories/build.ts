@@ -10,7 +10,7 @@ const resources = [
     title: 'webpack',
     tags: ['webpack'],
     content: '支持模块依赖图、代码拆分和插件扩展的 JavaScript 静态模块打包器',
-    iconUrl: '/images/resource-icons/original-020.ico',
+    iconUrl: '/images/resource-icons/webpack-a57dcb991f.svg',
   },
   {
     id: '021',
@@ -32,7 +32,7 @@ const resources = [
     title: 'esbuild',
     tags: ['esbuild'],
     content: '使用 Go 编写的 JavaScript 与 TypeScript 打包器、转译器和压缩器',
-    iconUrl: '/images/resource-icons/original-022.svg',
+    iconUrl: '/images/resource-icons/esbuild-b31f492fab.svg',
   },
   {
     id: '023',
@@ -42,7 +42,7 @@ const resources = [
     title: 'Parcel',
     tags: ['parceljs'],
     content: '内置多语言转换、代码拆分与资源优化的零配置 Web 构建工具',
-    iconUrl: '/images/resource-icons/original-023.avif',
+    iconUrl: '/images/resource-icons/parcel-ad915caa56.svg',
   },
   {
     id: '024',
@@ -64,7 +64,7 @@ const resources = [
     title: 'Babel',
     tags: ['babeljs'],
     content: '通过插件与预设转换 JavaScript 语法的编译工具链',
-    iconUrl: '/images/resource-icons/original-025.svg',
+    iconUrl: '/images/resource-icons/babel-99465cd588.webp',
   },
   {
     id: '026',
@@ -75,7 +75,7 @@ const resources = [
     title: 'Grunt',
     tags: ['gruntjs'],
     content: '使用配置和插件自动化执行构建任务的 JavaScript 工具，仍有大量存量项目使用',
-    iconUrl: '/images/resource-icons/original-026.png',
+    iconUrl: '/images/resource-icons/grunt-cfdbd7d848.webp',
   },
   {
     id: '027',
@@ -86,7 +86,7 @@ const resources = [
     title: 'gulp',
     tags: ['gulpjs'],
     content: '使用 JavaScript 函数与流组合任务的自动化构建工具，适合定制资源处理管线',
-    iconUrl: '/images/resource-icons/original-027.png',
+    iconUrl: '/images/resource-icons/gulp-b3aecb6ebc.svg',
   },
   {
     id: '337',
@@ -97,7 +97,7 @@ const resources = [
     title: 'Rspack',
     tags: ['打包工具'],
     content: '基于 Rust 的 Web 打包器，提供现代化 webpack 兼容接口',
-    iconUrl: '/images/resource-icons/rspack-cf51c1.png',
+    iconUrl: '/images/resource-icons/rspack-8ced54e843.webp',
   },
   {
     id: '338',
@@ -108,7 +108,7 @@ const resources = [
     title: 'Rsbuild',
     tags: ['构建工具'],
     content: '基于 Rspack 的应用构建工具，内置开发服务器与常用构建能力',
-    iconUrl: '/images/resource-icons/rsbuild-f776b7.png',
+    iconUrl: '/images/resource-icons/rsbuild-af4a1e6395.webp',
   },
   {
     id: '339',
@@ -128,7 +128,7 @@ const resources = [
     title: 'SWC',
     tags: ['编译工具'],
     content: '基于 Rust 的 JavaScript 和 TypeScript 编译工具链，支持转译与压缩',
-    iconUrl: '/images/resource-icons/swc-3a9db9.ico',
+    iconUrl: '/images/resource-icons/swc-85b7c71f15.svg',
   },
   {
     id: '341',
@@ -138,7 +138,7 @@ const resources = [
     title: 'Oxc',
     tags: ['编译工具'],
     content: '基于 Rust 的 JavaScript 工具集合，提供解析、转换、压缩与模块解析能力',
-    iconUrl: '/images/resource-icons/shared-de80ce084bc8.svg',
+    iconUrl: '/images/resource-icons/shared-2946416680.svg',
   },
   {
     id: '342',
@@ -148,7 +148,7 @@ const resources = [
     title: 'Terser',
     tags: ['压缩工具', 'js'],
     content: 'JavaScript 压缩与混淆工具，支持命令行和 Node.js API',
-    iconUrl: '/images/resource-icons/terser-7eee8c.webp',
+    iconUrl: '/images/resource-icons/terser-7427f2ee65.svg',
   },
   {
     id: '343',
@@ -190,7 +190,7 @@ const resources = [
     title: 'unbuild',
     tags: ['库构建'],
     content: 'UnJS 的 JavaScript 库构建系统，支持 Rollup 打包、类型声明与开发桩',
-    iconUrl: '/images/resource-icons/shared-6b57161592c8.svg',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '347',
@@ -200,7 +200,7 @@ const resources = [
     title: 'Turborepo',
     tags: ['Monorepo'],
     content: 'JavaScript 和 TypeScript 构建任务系统，支持依赖编排与本地、远程缓存',
-    iconUrl: '/images/resource-icons/turborepo-9dc95f.webp',
+    iconUrl: '/images/resource-icons/turborepo-7b1aa65f4a.svg',
   },
   {
     id: '348',
@@ -210,7 +210,7 @@ const resources = [
     title: 'Nx',
     tags: ['Monorepo'],
     content: '面向 Monorepo 的构建系统，提供项目图、任务编排、缓存与框架集成',
-    iconUrl: '/images/resource-icons/nx-d2592b.png',
+    iconUrl: '/images/resource-icons/nx-5a2860f32d.svg',
   },
   {
     id: '349',
@@ -221,7 +221,7 @@ const resources = [
     title: 'Rush',
     tags: ['Monorepo'],
     content: '大型 JavaScript Monorepo 管理器，统一依赖安装、增量构建与多包发布',
-    iconUrl: '/images/resource-icons/shared-d7c3684abf12.png',
+    iconUrl: '/images/resource-icons/shared-ec04ea891c.svg',
   },
   {
     id: '350',
@@ -231,7 +231,7 @@ const resources = [
     title: 'Lerna',
     tags: ['Monorepo'],
     content: 'JavaScript 和 TypeScript 多包仓库工具，整合 Nx 任务缓存与版本发布',
-    iconUrl: '/images/resource-icons/lerna-879ff5.png',
+    iconUrl: '/images/resource-icons/lerna-f5fa09e84d.webp',
   },
   {
     id: '351',
@@ -242,7 +242,7 @@ const resources = [
     title: 'pnpm',
     tags: ['包管理'],
     content: '节省磁盘空间的包管理器，支持工作区、内容寻址存储与严格依赖管理',
-    iconUrl: '/images/resource-icons/pnpm-2e5aa0.png',
+    iconUrl: '/images/resource-icons/pnpm-1c08bd6233.svg',
   },
   {
     id: '352',
@@ -252,7 +252,7 @@ const resources = [
     title: 'npm',
     tags: ['包管理', 'js'],
     content: 'JavaScript 包管理器与公共包注册服务的官方文档入口',
-    iconUrl: '/images/resource-icons/npm-d79677.png',
+    iconUrl: '/images/resource-icons/npm-80b370f280.svg',
   },
   {
     id: '353',
@@ -272,7 +272,7 @@ const resources = [
     title: 'Turbopack',
     tags: ['打包工具'],
     content: '内置于 Next.js 的 Rust 增量打包器，缓存编译结果并按需构建模块',
-    iconUrl: '/images/resource-icons/shared-c28fdd2a4f31.ico',
+    iconUrl: '/images/resource-icons/turbopack-3a4525f741.svg',
   },
   {
     id: '399',
@@ -283,7 +283,7 @@ const resources = [
     title: 'Farm',
     tags: ['构建工具'],
     content: '基于 Rust 的 Web 构建引擎，支持持久缓存、部分打包与 JavaScript 插件',
-    iconUrl: '/images/resource-icons/farm-3457b1.ico',
+    iconUrl: '/images/resource-icons/farm-b97c3a7863.webp',
   },
   {
     id: '400',
@@ -293,7 +293,7 @@ const resources = [
     title: 'Mako',
     tags: ['打包工具'],
     content: '旧 Mako 构建引擎的已发布包；原仓库已迁移至 Utoo，使用前核对后继与迁移说明',
-    iconUrl: '/images/resource-icons/mako-643036.png',
+    iconUrl: '/images/resource-icons/mako-f3546827a6.webp',
   },
   {
     id: '401',
@@ -304,7 +304,7 @@ const resources = [
     title: 'Rsdoctor',
     tags: ['构建分析'],
     content: '面向 Rspack 的构建分析工具，可查看编译耗时、模块关系与产物差异',
-    iconUrl: '/images/resource-icons/rsdoctor-fec7bd.webp',
+    iconUrl: '/images/resource-icons/rsdoctor-84f69cd2c2.webp',
   },
   {
     id: '402',
@@ -314,7 +314,7 @@ const resources = [
     title: 'Corepack',
     tags: ['包管理'],
     content: '为 Node.js 项目管理并分发指定版本的包管理器，协助统一开发环境',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '403',
@@ -324,7 +324,7 @@ const resources = [
     title: 'concurrently',
     tags: ['任务编排'],
     content: '跨平台并行执行多个命令，集中处理日志、进程结束与失败状态',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '404',
@@ -334,7 +334,7 @@ const resources = [
     title: 'npm-run-all2',
     tags: ['任务编排'],
     content: '串行或并行运行多条 npm 脚本，是 npm-run-all 的维护分支',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '405',
@@ -344,7 +344,7 @@ const resources = [
     title: 'npm-run-all',
     tags: ['任务编排'],
     content: '跨平台串行或并行执行 npm 脚本的传统任务编排工具',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '413',
@@ -354,7 +354,7 @@ const resources = [
     title: 'obuild',
     tags: ['库构建', 'ts'],
     content: '基于 Rolldown 的零配置 ESM 和 TypeScript 包构建工具（Beta），支持打包与逐文件转译',
-    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '414',
@@ -364,7 +364,7 @@ const resources = [
     title: 'Utoo Pack',
     tags: ['打包工具'],
     content: '基于 Turbopack 的前端打包工具，属于 Utoo 工具链；与旧 Mako 引擎区分',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '415',
@@ -375,7 +375,7 @@ const resources = [
     title: 'TypeScript',
     tags: ['编译工具'],
     content: '为 JavaScript 添加类型系统与开发工具支持，并可编译输出标准 JavaScript',
-    iconUrl: '/images/resource-icons/typescript-ed0504.png',
+    iconUrl: '/images/resource-icons/typescript-c1b67eec71.svg',
   },
 ] as const satisfies readonly Resource[]
 

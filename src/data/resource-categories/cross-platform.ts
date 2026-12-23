@@ -10,7 +10,7 @@ const resources = [
     title: 'React Native',
     tags: ['react native'],
     content: '使用 React 和平台原生组件开发 Android、iOS 等平台应用',
-    iconUrl: '/images/resource-icons/original-005.png',
+    iconUrl: '/images/resource-icons/shared-bb72c137b2.svg',
   },
   {
     id: '013',
@@ -21,7 +21,7 @@ const resources = [
     title: 'Flutter',
     tags: ['flutter', '框架'],
     content: 'Flutter 是 Google 开源的应用开发框架，仅通过一套代码库，就能构建精美的、原生平台编译的多平台应用',
-    iconUrl: '/images/resource-icons/original-013.png',
+    iconUrl: '/images/resource-icons/flutter-f91daa05c9.svg',
   },
   {
     id: '016',
@@ -32,7 +32,7 @@ const resources = [
     title: 'uni-app',
     tags: ['uni-app'],
     content: '使用 Vue 开发 Web、移动端和多种小程序的一套代码多端应用框架',
-    iconUrl: '/images/resource-icons/original-016.png',
+    iconUrl: '/images/resource-icons/uni-app-7475c52ba6.webp',
   },
   {
     id: '097',
@@ -42,7 +42,7 @@ const resources = [
     title: 'Quasar',
     tags: ['vue', '组件库'],
     content: '基于 Vue 的组件库与跨平台应用开发框架',
-    iconUrl: '/images/resource-icons/quasar-d9bb68.png',
+    iconUrl: '/images/resource-icons/quasar-36e7553442.svg',
   },
   {
     id: '131',
@@ -52,7 +52,7 @@ const resources = [
     title: 'Expo',
     tags: ['react-native'],
     content: '围绕 React Native 构建、运行和交付应用的平台与工具集',
-    iconUrl: '/images/resource-icons/expo-f5e5ca.webp',
+    iconUrl: '/images/resource-icons/expo-f3a2f79764.svg',
   },
   {
     id: '132',
@@ -62,7 +62,7 @@ const resources = [
     title: 'Taro',
     tags: ['react'],
     content: '使用 React 等技术开发多端应用与小程序的跨端框架',
-    iconUrl: '/images/resource-icons/taro-3664bb.ico',
+    iconUrl: '/images/resource-icons/taro-1fd2414dbb.webp',
   },
   {
     id: '133',
@@ -72,7 +72,7 @@ const resources = [
     title: 'Capacitor',
     tags: ['移动端'],
     content: '将 Web 应用与原生平台能力连接起来的跨平台原生运行时',
-    iconUrl: '/images/resource-icons/capacitor-6bf4bb.png',
+    iconUrl: '/images/resource-icons/capacitor-e12070f4b9.svg',
   },
   {
     id: '134',
@@ -82,7 +82,7 @@ const resources = [
     title: 'NativeScript',
     tags: ['移动端'],
     content: '使用 JavaScript 或 TypeScript 开发原生移动界面与应用',
-    iconUrl: '/images/resource-icons/nativescript-d2ac13.png',
+    iconUrl: '/images/resource-icons/nativescript-420f8cea84.svg',
   },
   {
     id: '135',
@@ -93,7 +93,7 @@ const resources = [
     title: 'Electron',
     tags: ['桌面', '跨端'],
     content: '结合 Chromium 与 Node.js 使用 Web 技术构建桌面应用',
-    iconUrl: '/images/resource-icons/electron-61a62a.ico',
+    iconUrl: '/images/resource-icons/electron-ea787be1ae.svg',
   },
   {
     id: '136',
@@ -104,7 +104,7 @@ const resources = [
     title: 'Tauri',
     tags: ['桌面'],
     content: '结合 Web 前端、系统 WebView 与 Rust 构建跨平台应用',
-    iconUrl: '/images/resource-icons/tauri-039af0.svg',
+    iconUrl: '/images/resource-icons/tauri-011c0fdf09.svg',
   },
   {
     id: '137',
@@ -114,7 +114,7 @@ const resources = [
     title: 'Wails',
     tags: ['桌面', '跨端'],
     content: '使用 Go 与 Web 前端技术构建桌面应用的框架',
-    iconUrl: '/images/resource-icons/wails-e073cd.png',
+    iconUrl: '/images/resource-icons/wails-160447f85c.svg',
   },
   {
     id: '138',
@@ -124,7 +124,7 @@ const resources = [
     title: 'Neutralinojs',
     tags: ['桌面', '跨端'],
     content: '使用系统 WebView 与 JavaScript 原生 API 构建轻量桌面应用',
-    iconUrl: '/images/resource-icons/neutralinojs-543c9a.png',
+    iconUrl: '/images/resource-icons/neutralinojs-ae3bd5f4b9.webp',
   },
   {
     id: '139',
@@ -134,7 +134,7 @@ const resources = [
     title: 'NW.js',
     tags: ['桌面', '跨端'],
     content: '结合 Chromium 与 Node.js 的桌面应用运行时',
-    iconUrl: '/images/resource-icons/nw-js-e63909.png',
+    iconUrl: '/images/resource-icons/nw-js-f64a45e157.webp',
   },
   {
     id: '142',
@@ -145,7 +145,7 @@ const resources = [
     title: 'Lynx',
     tags: ['react'],
     content: '支持使用 Web 风格技术构建跨平台原生界面的开源技术栈',
-    iconUrl: '/images/resource-icons/lynx-dfb929.png',
+    iconUrl: '/images/resource-icons/lynx-cbc77b5dce.svg',
   },
 ] as const satisfies readonly Resource[]
 

@@ -9,7 +9,7 @@ const resources = [
     title: 'Semantic UI',
     tags: ['css', '组件库'],
     content: '采用语义化类名的传统 Web UI 组件与样式库',
-    iconUrl: '/images/resource-icons/semantic-ui-8f60b1.ico',
+    iconUrl: '/images/resource-icons/semantic-ui-ce2c83eaf0.svg',
   },
   {
     id: '289',
@@ -19,7 +19,7 @@ const resources = [
     title: 'Sass',
     tags: ['css'],
     content: '支持模块、变量、嵌套与混入的样式表语言，采用 Dart Sass 实现',
-    iconUrl: '/images/resource-icons/sass-5744cc.png',
+    iconUrl: '/images/resource-icons/sass-497b49e9be.svg',
   },
   {
     id: '290',
@@ -30,7 +30,7 @@ const resources = [
     title: 'Less',
     tags: ['css'],
     content: '通过变量、混入和运算扩展 CSS 的动态样式语言',
-    iconUrl: '/images/resource-icons/less-ae5239.ico',
+    iconUrl: '/images/resource-icons/less-d3f7d75839.svg',
   },
   {
     id: '291',
@@ -50,7 +50,7 @@ const resources = [
     title: 'PostCSS',
     tags: ['css'],
     content: '通过 JavaScript 插件转换样式的工具，可组合兼容处理和语法扩展',
-    iconUrl: '/images/resource-icons/postcss-1c2515.ico',
+    iconUrl: '/images/resource-icons/postcss-ca4acc75ec.webp',
   },
   {
     id: '293',
@@ -70,7 +70,7 @@ const resources = [
     title: 'Autoprefixer',
     tags: ['css'],
     content: '根据浏览器兼容数据为 CSS 添加或清理厂商前缀的 PostCSS 插件',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/autoprefixer-1820e1e8ad.svg',
   },
   {
     id: '295',
@@ -80,7 +80,7 @@ const resources = [
     title: 'cssnano',
     tags: ['css'],
     content: '通过可组合的 PostCSS 插件优化和压缩 CSS',
-    iconUrl: '/images/resource-icons/cssnano-9b02ce.svg',
+    iconUrl: '/images/resource-icons/cssnano-e90dcd43ae.svg',
   },
   {
     id: '296',
@@ -91,7 +91,7 @@ const resources = [
     title: 'Tailwind CSS',
     tags: ['css'],
     content: '以工具类组合界面的 CSS 框架，支持设计令牌和响应式变体',
-    iconUrl: '/images/resource-icons/tailwind-css-6fec5b.ico',
+    iconUrl: '/images/resource-icons/tailwind-css-dd4fa36604.svg',
   },
   {
     id: '297',
@@ -112,7 +112,7 @@ const resources = [
     title: 'Bootstrap',
     tags: ['css'],
     content: '提供响应式栅格、样式工具和交互组件的前端框架',
-    iconUrl: '/images/resource-icons/bootstrap-faab0d.png',
+    iconUrl: '/images/resource-icons/bootstrap-31955b6c88.svg',
   },
   {
     id: '298',
@@ -122,7 +122,7 @@ const resources = [
     title: 'Bulma',
     tags: ['css'],
     content: '基于 Flexbox 的响应式 CSS 框架，提供模块化组件与布局工具',
-    iconUrl: '/images/resource-icons/bulma-fb4b30.png',
+    iconUrl: '/images/resource-icons/bulma-6289144564.svg',
   },
   {
     id: '299',
@@ -132,7 +132,7 @@ const resources = [
     title: 'Foundation',
     tags: ['css'],
     content: '提供响应式布局、无障碍组件和 Sass 工具的前端框架；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/foundation-df42a4.webp',
+    iconUrl: '/images/resource-icons/foundation-5cc70580b7.webp',
   },
   {
     id: '300',
@@ -142,7 +142,7 @@ const resources = [
     title: 'UIkit',
     tags: ['css'],
     content: '模块化前端框架，提供响应式布局、样式和交互组件',
-    iconUrl: '/images/resource-icons/uikit-447340.png',
+    iconUrl: '/images/resource-icons/uikit-319627836b.svg',
   },
   {
     id: '301',
@@ -182,7 +182,7 @@ const resources = [
     title: 'Pure.css',
     tags: ['css'],
     content: '提供小体积响应式布局与组件样式的 CSS 模块集合',
-    iconUrl: '/images/resource-icons/pure-css-16f467.ico',
+    iconUrl: '/images/resource-icons/pure-css-4ad6294a2b.webp',
   },
   {
     id: '304',
@@ -202,7 +202,7 @@ const resources = [
     title: 'Fomantic UI',
     tags: ['css'],
     content: '从 Semantic UI 延续的社区框架，提供语义化组件与主题',
-    iconUrl: '/images/resource-icons/fomantic-ui-51ae12.ico',
+    iconUrl: '/images/resource-icons/fomantic-ui-438222673a.webp',
   },
   {
     id: '305',
@@ -212,7 +212,7 @@ const resources = [
     title: 'styled-components',
     tags: ['css'],
     content: '通过模板字符串编写组件样式；处于维护模式，仍有广泛使用',
-    iconUrl: '/images/resource-icons/styled-components-b0d6a3.webp',
+    iconUrl: '/images/resource-icons/styled-components-9ad5889615.svg',
   },
   {
     id: '306',
@@ -222,7 +222,7 @@ const resources = [
     title: 'Emotion',
     tags: ['css'],
     content: '支持样式对象和模板字符串的组件样式库，提供缓存与主题能力；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/emotion-aca7d7.png',
+    iconUrl: '/images/resource-icons/emotion-922154f2d1.webp',
   },
   {
     id: '307',
@@ -232,7 +232,7 @@ const resources = [
     title: 'vanilla-extract',
     tags: ['css'],
     content: '使用 TypeScript 定义样式并在构建时生成静态 CSS',
-    iconUrl: '/images/resource-icons/vanilla-extract-ebab74.png',
+    iconUrl: '/images/resource-icons/vanilla-extract-5b364390c2.svg',
   },
   {
     id: '308',
@@ -242,7 +242,7 @@ const resources = [
     title: 'Panda CSS',
     tags: ['css'],
     content: '通过静态分析生成原子样式，提供类型安全令牌、配方与模式',
-    iconUrl: '/images/resource-icons/panda-css-7b1d66.ico',
+    iconUrl: '/images/resource-icons/panda-css-ce72824e75.svg',
   },
   {
     id: '309',
@@ -262,7 +262,7 @@ const resources = [
     title: 'Linaria',
     tags: ['css'],
     content: '在构建时提取 CSS 的样式库，支持使用 JavaScript 表达样式',
-    iconUrl: '/images/resource-icons/linaria-023378.png',
+    iconUrl: '/images/resource-icons/linaria-b5aaf60e3a.webp',
   },
   {
     id: '311',
@@ -272,7 +272,7 @@ const resources = [
     title: 'Compiled',
     tags: ['css'],
     content: '通过构建期编译生成原子 CSS 的组件样式方案',
-    iconUrl: '/images/resource-icons/compiled-c12575.png',
+    iconUrl: '/images/resource-icons/compiled-da443f9b2d.webp',
   },
   {
     id: '312',
@@ -282,7 +282,7 @@ const resources = [
     title: 'CSS Modules',
     tags: ['css'],
     content: '通过局部作用域类名组织 CSS 的模块约定，可与多种构建工具集成',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/css-modules-9e0f45aa96.svg',
   },
   {
     id: '313',
@@ -292,7 +292,7 @@ const resources = [
     title: 'normalize.css',
     tags: ['css'],
     content: '保留合理默认样式并统一常见浏览器元素表现的 CSS 基础样式；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/normalize-css-289feb.ico',
+    iconUrl: '/images/resource-icons/normalize-css-eb18fbee76.svg',
   },
   {
     id: '314',
@@ -302,7 +302,7 @@ const resources = [
     title: 'modern-normalize',
     tags: ['css'],
     content: '面向现代浏览器的轻量基础样式归一化方案；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '316',
@@ -313,7 +313,7 @@ const resources = [
     title: 'MDN CSS 参考',
     tags: ['css'],
     content: '查询 CSS 属性、选择器、布局、函数和浏览器兼容性的参考资料',
-    iconUrl: '/images/resource-icons/shared-5a777406a408.png',
+    iconUrl: '/images/resource-icons/shared-b8b11c5d34.svg',
   },
   {
     id: '317',
@@ -324,7 +324,7 @@ const resources = [
     title: 'MDN CSS 学习',
     tags: ['css'],
     content: '从层叠、选择器和盒模型开始学习 CSS 的系统课程',
-    iconUrl: '/images/resource-icons/shared-5a777406a408.png',
+    iconUrl: '/images/resource-icons/shared-b8b11c5d34.svg',
   },
   {
     id: '318',
@@ -334,7 +334,7 @@ const resources = [
     title: 'web.dev Learn CSS',
     tags: ['css'],
     content: '由浏览器开发者维护的 CSS 课程，覆盖布局、交互与现代样式能力',
-    iconUrl: '/images/resource-icons/web-dev-learn-css-98569b.png',
+    iconUrl: '/images/resource-icons/web-dev-learn-css-4d535f6ed1.png',
   },
   {
     id: '319',
@@ -344,7 +344,7 @@ const resources = [
     title: 'CSS-Tricks',
     tags: ['css'],
     content: '围绕 CSS 与前端实践的教程、技术文章和布局指南',
-    iconUrl: '/images/resource-icons/css-tricks-37c154.ico',
+    iconUrl: '/images/resource-icons/css-tricks-ffa01ff375.svg',
   },
   {
     id: '320',
@@ -354,7 +354,7 @@ const resources = [
     title: 'Modern CSS Solutions',
     tags: ['css'],
     content: '通过现代 CSS 解决实际界面、布局与无障碍问题的系列教程',
-    iconUrl: '/images/resource-icons/modern-css-solutions-86fc12.png',
+    iconUrl: '/images/resource-icons/modern-css-solutions-3e64db1bf8.webp',
   },
   {
     id: '321',
@@ -364,7 +364,7 @@ const resources = [
     title: 'Every Layout',
     tags: ['css'],
     content: '使用内在布局和组合原则构建可适应内容与空间的 CSS 布局',
-    iconUrl: '/images/resource-icons/every-layout-d2c452.png',
+    iconUrl: '/images/resource-icons/every-layout-bd97f2954f.webp',
   },
   {
     id: '322',
@@ -374,7 +374,7 @@ const resources = [
     title: 'SmolCSS',
     tags: ['css'],
     content: '聚焦简短、可组合的现代 CSS 布局与界面模式',
-    iconUrl: '/images/resource-icons/smolcss-e2892b.png',
+    iconUrl: '/images/resource-icons/smolcss-e19759ceeb.webp',
   },
   {
     id: '323',
@@ -384,7 +384,7 @@ const resources = [
     title: 'Can I use',
     tags: ['css'],
     content: '查询 CSS、HTML 和 Web API 在主流浏览器中的支持情况',
-    iconUrl: '/images/resource-icons/can-i-use-d9da4d.png',
+    iconUrl: '/images/resource-icons/can-i-use-f22ff4c93c.webp',
   },
   {
     id: '324',
@@ -394,7 +394,7 @@ const resources = [
     title: 'Web Platform Status',
     tags: ['css'],
     content: '按 Baseline 状态查询 Web 平台功能的跨浏览器可用性',
-    iconUrl: '/images/resource-icons/web-platform-status-8e0a6c.png',
+    iconUrl: '/images/resource-icons/web-platform-status-d10fffd7af.webp',
   },
   {
     id: '325',
@@ -404,7 +404,7 @@ const resources = [
     title: 'CSS Working Group',
     tags: ['css'],
     content: '访问 CSS 工作组的标准草案、模块状态和规范进展',
-    iconUrl: '/images/resource-icons/css-working-group-66222f.ico',
+    iconUrl: '/images/resource-icons/css-working-group-ac2532c02e.svg',
   },
   {
     id: '326',
@@ -414,7 +414,7 @@ const resources = [
     title: 'CSS Diner',
     tags: ['css'],
     content: '通过交互练习学习 CSS 选择器',
-    iconUrl: '/images/resource-icons/css-diner-a75f6f.png',
+    iconUrl: '/images/resource-icons/css-diner-2bd033a746.webp',
   },
   {
     id: '327',
@@ -424,7 +424,7 @@ const resources = [
     title: 'Flexbox Froggy',
     tags: ['css'],
     content: '通过青蛙布局练习学习 Flexbox 对齐与分布',
-    iconUrl: '/images/resource-icons/flexbox-froggy-896762.ico',
+    iconUrl: '/images/resource-icons/flexbox-froggy-db24d21f92.webp',
   },
   {
     id: '328',
@@ -434,7 +434,7 @@ const resources = [
     title: 'Grid Garden',
     tags: ['css'],
     content: '通过网格花园练习学习 CSS Grid 布局',
-    iconUrl: '/images/resource-icons/grid-garden-e97fc0.ico',
+    iconUrl: '/images/resource-icons/grid-garden-185a07e238.webp',
   },
   {
     id: '329',
@@ -444,7 +444,7 @@ const resources = [
     title: 'styled-jsx',
     tags: ['css'],
     content: '为 React 组件提供作用域样式，支持服务端渲染与构建优化；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '330',
@@ -454,7 +454,7 @@ const resources = [
     title: 'JSS',
     tags: ['css'],
     content: '使用 JavaScript 对象定义样式的传统方案，适用于维护既有项目；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/jss-870bad.ico',
+    iconUrl: '/images/resource-icons/jss-1a1a27b7f2.svg',
   },
   {
     id: '331',
@@ -464,7 +464,7 @@ const resources = [
     title: 'Styled System',
     tags: ['css'],
     content: '将主题令牌与组件属性映射为样式的工具集，适用于既有设计系统；稳定发布间隔较长，仍有存量采用',
-    iconUrl: '/images/resource-icons/styled-system-bd85be.png',
+    iconUrl: '/images/resource-icons/styled-system-8c5e94f595.svg',
   },
   {
     id: '332',
@@ -474,7 +474,7 @@ const resources = [
     title: 'Pigment CSS',
     tags: ['css'],
     content: '由 MUI 开发的构建期样式提取方案，目前仍处于实验阶段',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/pigment-css-c04f43b4e6.svg',
   },
   {
     id: '333',
@@ -484,7 +484,7 @@ const resources = [
     title: 'PostCSS Preset Env',
     tags: ['css'],
     content: '根据目标浏览器将现代 CSS 特性转换为兼容样式',
-    iconUrl: '/images/resource-icons/postcss-preset-env-6955bc.ico',
+    iconUrl: '/images/resource-icons/postcss-preset-env-9c4834588b.webp',
   },
   {
     id: '334',
@@ -494,7 +494,7 @@ const resources = [
     title: 'PurgeCSS',
     tags: ['css'],
     content: '分析模板与内容并移除未使用 CSS 的构建期工具',
-    iconUrl: '/images/resource-icons/purgecss-eb259d.png',
+    iconUrl: '/images/resource-icons/purgecss-448ac377a8.svg',
   },
   {
     id: '335',
@@ -504,7 +504,7 @@ const resources = [
     title: 'Materialize',
     tags: ['css'],
     content: '基于 Material Design 的响应式样式与交互组件框架',
-    iconUrl: '/images/resource-icons/materialize-ccec8c.png',
+    iconUrl: '/images/resource-icons/materialize-7a619674fc.svg',
   },
   {
     id: '336',
@@ -514,7 +514,7 @@ const resources = [
     title: 'Josh W. Comeau CSS',
     tags: ['css'],
     content: '通过交互示例讲解 CSS 布局、动画与界面实现的系列文章',
-    iconUrl: '/images/resource-icons/josh-w-comeau-css-a18ce5.png',
+    iconUrl: '/images/resource-icons/josh-w-comeau-css-a7a7344e87.webp',
   },
 ] as const satisfies readonly Resource[]
 

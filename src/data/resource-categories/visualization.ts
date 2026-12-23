@@ -9,7 +9,7 @@ const resources = [
     title: 'Apache ECharts',
     tags: ['图表'],
     content: 'Apache 的交互式数据可视化库，提供常见统计图表与 Canvas、SVG 渲染',
-    iconUrl: '/images/resource-icons/apache-echarts-ac91db.ico',
+    iconUrl: '/images/resource-icons/apache-echarts-e5aa04e1c5.svg',
   },
   {
     id: '154',
@@ -19,7 +19,7 @@ const resources = [
     title: 'D3',
     tags: ['图表'],
     content: '用于定制数据可视化的 JavaScript 工具集，覆盖数据映射、形状、交互和布局',
-    iconUrl: '/images/resource-icons/d3-bed7ab.webp',
+    iconUrl: '/images/resource-icons/d3-f94e9882f2.svg',
   },
   {
     id: '155',
@@ -29,7 +29,7 @@ const resources = [
     title: 'Chart.js',
     tags: ['图表'],
     content: '基于 Canvas 的图表库，提供响应式图表、动画和插件机制',
-    iconUrl: '/images/resource-icons/chart-js-fe4a7e.ico',
+    iconUrl: '/images/resource-icons/chart-js-73d98f095f.svg',
   },
   {
     id: '156',
@@ -39,7 +39,7 @@ const resources = [
     title: 'Highcharts',
     tags: ['图表'],
     content: '提供统计、金融、地图和甘特图等图表能力的 JavaScript 数据可视化库',
-    iconUrl: '/images/resource-icons/highcharts-ed4d42.png',
+    iconUrl: '/images/resource-icons/highcharts-e1c6a299d4.svg',
   },
   {
     id: '157',
@@ -49,7 +49,7 @@ const resources = [
     title: 'ApexCharts',
     tags: ['图表'],
     content: '提供响应式交互图表与多框架集成的 JavaScript 图表库',
-    iconUrl: '/images/resource-icons/apexcharts-b072f3.png',
+    iconUrl: '/images/resource-icons/apexcharts-c0f331dee9.webp',
   },
   {
     id: '158',
@@ -59,7 +59,7 @@ const resources = [
     title: 'Recharts',
     tags: ['图表'],
     content: '基于 React 组件和 SVG 的可组合图表库',
-    iconUrl: '/images/resource-icons/recharts-002459.png',
+    iconUrl: '/images/resource-icons/recharts-4e85916235.webp',
   },
   {
     id: '159',
@@ -69,7 +69,7 @@ const resources = [
     title: 'Nivo',
     tags: ['图表'],
     content: '基于 React 与 D3 的数据可视化组件，支持多种统计图与 SVG、Canvas 渲染',
-    iconUrl: '/images/resource-icons/nivo-be8738.png',
+    iconUrl: '/images/resource-icons/nivo-56a9eff6f4.webp',
   },
   {
     id: '160',
@@ -79,7 +79,7 @@ const resources = [
     title: 'visx',
     tags: ['图表'],
     content: 'Airbnb 的 React 可视化组件集合，结合 D3 计算能力构建定制图表',
-    iconUrl: '/images/resource-icons/visx-f3b8db.png',
+    iconUrl: '/images/resource-icons/visx-ecd2966207.svg',
   },
   {
     id: '161',
@@ -89,7 +89,7 @@ const resources = [
     title: 'Victory',
     tags: ['图表'],
     content: '用于 React 的可组合图表组件库，提供区域图、散点图等图表',
-    iconUrl: '/images/resource-icons/victory-2e9b5a.ico',
+    iconUrl: '/images/resource-icons/victory-3e3bff73ec.svg',
   },
   {
     id: '162',
@@ -99,7 +99,7 @@ const resources = [
     title: 'Vega',
     tags: ['图表'],
     content: '通过声明式 JSON 规格描述交互可视化，并使用 Canvas 或 SVG 生成视图',
-    iconUrl: '/images/resource-icons/shared-a214be3cb6dd.ico',
+    iconUrl: '/images/resource-icons/vega-d684873a1e.svg',
   },
   {
     id: '163',
@@ -109,7 +109,7 @@ const resources = [
     title: 'Vega-Lite',
     tags: ['图表'],
     content: '以简洁声明式语法描述统计图形，自动生成坐标轴、图例与交互',
-    iconUrl: '/images/resource-icons/shared-a214be3cb6dd.ico',
+    iconUrl: '/images/resource-icons/vega-lite-389b423e08.webp',
   },
   {
     id: '164',
@@ -119,7 +119,7 @@ const resources = [
     title: 'Observable Plot',
     tags: ['图表'],
     content: '由 D3 团队维护、使用简洁代码创建探索性数据图表的 JavaScript 库',
-    iconUrl: '/images/resource-icons/observable-plot-6d4da4.webp',
+    iconUrl: '/images/resource-icons/observable-plot-09d8991001.webp',
   },
   {
     id: '165',
@@ -129,7 +129,7 @@ const resources = [
     title: 'Plotly.js',
     tags: ['图表'],
     content: '支持统计、科学、金融和三维图表的声明式 JavaScript 图表库',
-    iconUrl: '/images/resource-icons/plotly-js-6c50ca.ico',
+    iconUrl: '/images/resource-icons/plotly-js-0f36ca900f.svg',
   },
   {
     id: '166',
@@ -139,7 +139,7 @@ const resources = [
     title: 'AntV G2',
     tags: ['图表'],
     content: '蚂蚁 AntV 的图形语法可视化引擎，用声明式配置组合统计图表',
-    iconUrl: '/images/resource-icons/shared-5184e70a52d7.png',
+    iconUrl: '/images/resource-icons/shared-ebdc0cd584.svg',
   },
   {
     id: '167',
@@ -149,7 +149,7 @@ const resources = [
     title: 'AntV G6',
     tags: ['图表'],
     content: '蚂蚁 AntV 的关系图可视化引擎，提供图布局、交互与节点定制',
-    iconUrl: '/images/resource-icons/shared-5184e70a52d7.png',
+    iconUrl: '/images/resource-icons/shared-ebdc0cd584.svg',
   },
   {
     id: '168',
@@ -159,7 +159,7 @@ const resources = [
     title: 'AntV X6',
     tags: ['流程图'],
     content: '基于 SVG 与 HTML 的图编辑引擎，可构建流程图、DAG 和数据血缘图',
-    iconUrl: '/images/resource-icons/shared-5184e70a52d7.png',
+    iconUrl: '/images/resource-icons/shared-ebdc0cd584.svg',
   },
   {
     id: '169',
@@ -169,7 +169,7 @@ const resources = [
     title: 'AntV F2',
     tags: ['图表'],
     content: '面向移动场景的图形语法可视化引擎，提供图表、动画和交互扩展',
-    iconUrl: '/images/resource-icons/shared-5184e70a52d7.png',
+    iconUrl: '/images/resource-icons/shared-ebdc0cd584.svg',
   },
   {
     id: '170',
@@ -179,7 +179,7 @@ const resources = [
     title: 'VisActor VChart',
     tags: ['图表'],
     content: '字节跳动 VisActor 的跨端图表库，覆盖常见二维和三维统计图表',
-    iconUrl: '/images/resource-icons/visactor-vchart-7c4394.png',
+    iconUrl: '/images/resource-icons/visactor-vchart-a7f9d3c0d7.webp',
   },
   {
     id: '171',
@@ -189,7 +189,7 @@ const resources = [
     title: 'Unovis',
     tags: ['图表'],
     content: '模块化数据可视化组件库，支持 React、Vue、Angular、Svelte 和原生 JavaScript',
-    iconUrl: '/images/resource-icons/unovis-7ffafe.svg',
+    iconUrl: '/images/resource-icons/unovis-8473660898.svg',
   },
   {
     id: '172',
@@ -199,7 +199,7 @@ const resources = [
     title: 'uPlot',
     tags: ['图表'],
     content: '侧重性能与小体积的 Canvas 图表库，适用于时间序列、折线和金融数据',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/uplot-ea4977e4f8.svg',
   },
   {
     id: '173',
@@ -209,7 +209,7 @@ const resources = [
     title: 'Lightweight Charts',
     tags: ['图表', '金融'],
     content: 'TradingView 的轻量交互式金融图表库，支持系列、指标和插件扩展',
-    iconUrl: '/images/resource-icons/lightweight-charts-6fd382.png',
+    iconUrl: '/images/resource-icons/lightweight-charts-3370042f68.svg',
   },
   {
     id: '174',
@@ -219,7 +219,7 @@ const resources = [
     title: 'AG Charts',
     tags: ['图表'],
     content: '支持 JavaScript、React、Vue 和 Angular 的图表库，提供社区版与企业版',
-    iconUrl: '/images/resource-icons/ag-charts-e2b1fc.png',
+    iconUrl: '/images/resource-icons/ag-charts-662284b3e2.webp',
   },
   {
     id: '175',
@@ -229,7 +229,7 @@ const resources = [
     title: 'billboard.js',
     tags: ['图表'],
     content: 'NAVER 基于 D3 的可复用图表库，提供 SVG 和 Canvas 渲染',
-    iconUrl: '/images/resource-icons/billboard-js-8f459c.ico',
+    iconUrl: '/images/resource-icons/billboard-js-89edcf71df.webp',
   },
   {
     id: '176',
@@ -239,7 +239,7 @@ const resources = [
     title: 'Cytoscape.js',
     tags: ['关系图'],
     content: '用于关系网络可视化与分析的 JavaScript 图论库',
-    iconUrl: '/images/resource-icons/cytoscape-js-836195.webp',
+    iconUrl: '/images/resource-icons/cytoscape-js-789b344317.svg',
   },
   {
     id: '177',
@@ -249,7 +249,7 @@ const resources = [
     title: 'Sigma.js',
     tags: ['关系图'],
     content: '基于 WebGL 与 Graphology 的大规模交互关系图可视化库',
-    iconUrl: '/images/resource-icons/sigma-js-34039c.png',
+    iconUrl: '/images/resource-icons/sigma-js-5f062e9072.svg',
   },
   {
     id: '178',
@@ -259,7 +259,7 @@ const resources = [
     title: 'Three.js',
     tags: ['3D', 'WebGL'],
     content: '用于构建浏览器三维场景的 JavaScript 库，提供模型、材质、灯光和渲染能力',
-    iconUrl: '/images/resource-icons/three-js-86f64e.ico',
+    iconUrl: '/images/resource-icons/three-js-203bdb72a9.svg',
   },
   {
     id: '179',
@@ -269,7 +269,7 @@ const resources = [
     title: 'Babylon.js',
     tags: ['3D', 'WebGL'],
     content: '支持 WebGL、WebGPU 与丰富三维工具链的开源 Web 3D 引擎',
-    iconUrl: '/images/resource-icons/babylon-js-1d5b89.ico',
+    iconUrl: '/images/resource-icons/babylon-js-0b871f2b56.svg',
   },
   {
     id: '180',
@@ -279,7 +279,7 @@ const resources = [
     title: 'PixiJS',
     tags: ['2D', '图形'],
     content: '基于 WebGL 和 WebGPU 的二维图形渲染引擎，可构建游戏与交互内容',
-    iconUrl: '/images/resource-icons/pixijs-8ef5d1.png',
+    iconUrl: '/images/resource-icons/pixijs-89c509a7d9.svg',
   },
   {
     id: '181',
@@ -289,7 +289,7 @@ const resources = [
     title: 'React Three Fiber',
     tags: ['3D', 'react'],
     content: 'Three.js 的 React 渲染器，以组件方式构建可交互的三维场景',
-    iconUrl: '/images/resource-icons/react-three-fiber-d51783.ico',
+    iconUrl: '/images/resource-icons/react-three-fiber-dfbd9e585b.webp',
   },
   {
     id: '248',
@@ -309,7 +309,7 @@ const resources = [
     title: 'MapLibre GL JS',
     tags: ['地图', 'GIS'],
     content: '基于 WebGL 的开源地图渲染库，支持矢量瓦片、样式与交互',
-    iconUrl: '/images/resource-icons/maplibre-gl-js-7f5bb2.ico',
+    iconUrl: '/images/resource-icons/maplibre-gl-js-fd928f8484.svg',
   },
   {
     id: '250',
@@ -319,7 +319,7 @@ const resources = [
     title: 'OpenLayers',
     tags: ['地图', 'GIS'],
     content: '支持地图瓦片、矢量数据和多种地理格式的开源 Web 地图库',
-    iconUrl: '/images/resource-icons/openlayers-ad044b.svg',
+    iconUrl: '/images/resource-icons/openlayers-d00abeb018.svg',
   },
   {
     id: '251',
@@ -339,7 +339,7 @@ const resources = [
     title: 'Mapbox GL JS',
     tags: ['地图', 'GIS'],
     content: '用于交互式矢量地图与三维地图的 WebGL 渲染库',
-    iconUrl: '/images/resource-icons/mapbox-gl-js-4cf2f7.png',
+    iconUrl: '/images/resource-icons/mapbox-gl-js-bb7540fd51.svg',
   },
   {
     id: '253',
@@ -349,7 +349,7 @@ const resources = [
     title: 'deck.gl',
     tags: ['地图', 'GIS'],
     content: '以可组合 GPU 图层展示大规模地理和空间数据的可视化框架',
-    iconUrl: '/images/resource-icons/deck-gl-e704a9.png',
+    iconUrl: '/images/resource-icons/deck-gl-ccfec0762a.webp',
   },
   {
     id: '254',
@@ -359,7 +359,7 @@ const resources = [
     title: 'React Flow',
     tags: ['流程图'],
     content: '用于构建节点编辑器、工作流与交互关系图的 React 库',
-    iconUrl: '/images/resource-icons/react-flow-a7b58e.ico',
+    iconUrl: '/images/resource-icons/react-flow-6ce2c93171.svg',
   },
   {
     id: '255',
@@ -369,7 +369,7 @@ const resources = [
     title: 'Vue Flow',
     tags: ['流程图'],
     content: '用于构建可交互节点、连线和流程编辑界面的 Vue 库',
-    iconUrl: '/images/resource-icons/vue-flow-7eb401.png',
+    iconUrl: '/images/resource-icons/vue-flow-e9634982b9.svg',
   },
   {
     id: '256',
@@ -379,7 +379,7 @@ const resources = [
     title: 'LogicFlow',
     tags: ['流程图'],
     content: '滴滴开源的流程图编辑框架，支持节点定制、插件和业务流程编排',
-    iconUrl: '/images/resource-icons/logicflow-51b720.png',
+    iconUrl: '/images/resource-icons/logicflow-72ea8ee791.webp',
   },
   {
     id: '257',
@@ -389,7 +389,7 @@ const resources = [
     title: 'Mermaid',
     tags: ['流程图'],
     content: '通过文本语法生成流程图、时序图、关系图和其他图形的 JavaScript 工具',
-    iconUrl: '/images/resource-icons/mermaid-1356a5.webp',
+    iconUrl: '/images/resource-icons/mermaid-76844468de.svg',
   },
   {
     id: '258',
@@ -399,7 +399,7 @@ const resources = [
     title: 'JointJS',
     tags: ['流程图'],
     content: '基于 SVG 的 JavaScript 图形与流程编辑库，提供社区版及商业扩展',
-    iconUrl: '/images/resource-icons/jointjs-404f04.png',
+    iconUrl: '/images/resource-icons/jointjs-93315720c6.webp',
   },
   {
     id: '265',
@@ -409,7 +409,7 @@ const resources = [
     title: 'TresJS',
     tags: ['3D', 'vue'],
     content: '在 Three.js 之上以 Vue 组件和声明式方式构建交互三维场景',
-    iconUrl: '/images/resource-icons/tresjs-796bc3.ico',
+    iconUrl: '/images/resource-icons/tresjs-c6f90caaa7.svg',
   },
   {
     id: '266',
@@ -419,7 +419,7 @@ const resources = [
     title: 'Galacean Engine',
     tags: ['3D', '2D'],
     content: '蚂蚁开源的 TypeScript 交互引擎，支持二维、三维、动画和物理效果',
-    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '267',
@@ -429,7 +429,7 @@ const resources = [
     title: 'A-Frame',
     tags: ['3D', 'AR'],
     content: '使用 HTML 和实体组件模型构建 Web 三维、AR 和 VR 体验的框架',
-    iconUrl: '/images/resource-icons/a-frame-90820c.png',
+    iconUrl: '/images/resource-icons/a-frame-3b24acdd3b.svg',
   },
   {
     id: '268',
@@ -439,7 +439,7 @@ const resources = [
     title: 'Ant Design Charts',
     tags: ['图表'],
     content: '基于 AntV 可视化引擎的 React 图表组件，支持统计图、关系图与地图',
-    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
+    iconUrl: '/images/resource-icons/shared-29335eb595.svg',
   },
   {
     id: '269',
@@ -449,7 +449,7 @@ const resources = [
     title: 'AntV G2Plot',
     tags: ['图表'],
     content: '基于 G2 的开箱即用统计图表库；属于既有 G2 4 生态',
-    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
+    iconUrl: '/images/resource-icons/shared-ebdc0cd584.svg',
   },
   {
     id: '270',
@@ -459,7 +459,7 @@ const resources = [
     title: 'AntV L7',
     tags: ['地图', 'GIS'],
     content: '基于 WebGL 的大规模地理空间数据可视化引擎，可组合点线面等图层',
-    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
+    iconUrl: '/images/resource-icons/shared-ebdc0cd584.svg',
   },
   {
     id: '271',
@@ -469,7 +469,7 @@ const resources = [
     title: '高德地图 JS API',
     tags: ['地图', 'GIS'],
     content: '提供地图展示、地理数据、搜索与路线等能力的网页地图开发接口',
-    iconUrl: '/images/resource-icons/js-api-ae4fb8.ico',
+    iconUrl: '/images/resource-icons/js-api-97502d1426.webp',
   },
   {
     id: '272',
@@ -479,7 +479,7 @@ const resources = [
     title: '百度地图 JSAPI',
     tags: ['地图', 'GIS'],
     content: '百度地图的网页地图开发接口，支持地图展示、交互、覆盖物和位置服务',
-    iconUrl: '/images/resource-icons/jsapi-b81e75.ico',
+    iconUrl: '/images/resource-icons/jsapi-9c5ae195b0.webp',
   },
   {
     id: '273',
@@ -489,7 +489,7 @@ const resources = [
     title: '腾讯地图 JavaScript API GL',
     tags: ['地图', 'GIS'],
     content: '腾讯位置服务基于 WebGL 的网页地图开发接口，支持地图与覆盖物交互',
-    iconUrl: '/images/resource-icons/javascript-api-gl-47955a.ico',
+    iconUrl: '/images/resource-icons/javascript-api-gl-91647695be.webp',
   },
   {
     id: '274',
@@ -499,7 +499,7 @@ const resources = [
     title: 'GoJS',
     tags: ['流程图'],
     content: '用于构建交互流程图、组织图、业务模型与定制节点编辑器的图形库',
-    iconUrl: '/images/resource-icons/gojs-032837.ico',
+    iconUrl: '/images/resource-icons/gojs-0e75cebe3c.webp',
   },
   {
     id: '275',
@@ -509,7 +509,7 @@ const resources = [
     title: 'Rete.js',
     tags: ['流程图'],
     content: '用于可视化编程的 TypeScript 节点编辑框架，支持图处理和多框架集成',
-    iconUrl: '/images/resource-icons/rete-js-d8ef60.ico',
+    iconUrl: '/images/resource-icons/rete-js-fa9c979276.webp',
   },
   {
     id: '276',
@@ -519,7 +519,7 @@ const resources = [
     title: 'bpmn-js',
     tags: ['流程图'],
     content: '可嵌入网页的 BPMN 2.0 流程图查看与编辑工具集',
-    iconUrl: '/images/resource-icons/bpmn-js-996eb9.png',
+    iconUrl: '/images/resource-icons/bpmn-js-d26e554d3f.webp',
   },
   {
     id: '277',
@@ -529,7 +529,7 @@ const resources = [
     title: 'maxGraph',
     tags: ['流程图'],
     content: 'mxGraph 的 TypeScript 后继库，用于显示、定制和交互编辑矢量图形',
-    iconUrl: '/images/resource-icons/maxgraph-81651b.png',
+    iconUrl: '/images/resource-icons/maxgraph-4929a30e34.webp',
   },
   {
     id: '278',
@@ -539,7 +539,7 @@ const resources = [
     title: 'mxGraph',
     tags: ['流程图'],
     content: '传统客户端 JavaScript 图形编辑库；公开版本已结束维护，可用于查询存量项目',
-    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '284',
@@ -549,7 +549,7 @@ const resources = [
     title: 'Svelte Flow',
     tags: ['流程图'],
     content: '用于构建节点编辑器、流程和可交互关系图的 Svelte 库',
-    iconUrl: '/images/resource-icons/svelte-flow-4458b0.ico',
+    iconUrl: '/images/resource-icons/svelte-flow-53c0277b87.svg',
   },
   {
     id: '286',
@@ -559,7 +559,7 @@ const resources = [
     title: 'Konva',
     tags: ['2D', '图形'],
     content: '基于 Canvas 场景图构建交互二维图形，支持事件、拖动、变换和动画',
-    iconUrl: '/images/resource-icons/konva-a58150.ico',
+    iconUrl: '/images/resource-icons/konva-d243c46fbc.svg',
   },
   {
     id: '287',
@@ -569,7 +569,7 @@ const resources = [
     title: 'Fabric.js',
     tags: ['2D', '图形'],
     content: '为 Canvas 提供交互对象模型、文本编辑、SVG 转换和动画能力的图形库',
-    iconUrl: '/images/resource-icons/fabric-js-6d8134.ico',
+    iconUrl: '/images/resource-icons/fabric-js-34070f3df0.webp',
   },
   {
     id: '288',
@@ -579,7 +579,7 @@ const resources = [
     title: 'p5.js',
     tags: ['2D', '图形'],
     content: '面向创意编程的 JavaScript 图形库，可创建绘画、动画和交互作品',
-    iconUrl: '/images/resource-icons/p5-js-8c8feb.png',
+    iconUrl: '/images/resource-icons/p5-js-9eaf969d46.svg',
   },
 ] as const satisfies readonly Resource[]
 

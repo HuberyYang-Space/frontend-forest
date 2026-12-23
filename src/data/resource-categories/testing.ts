@@ -10,7 +10,7 @@ const resources = [
     title: 'Vitest',
     tags: ['单元测试'],
     content: '基于 Vite 的测试框架，支持 TypeScript、快照、覆盖率与浏览器测试',
-    iconUrl: '/images/resource-icons/vitest-7fc39e.ico',
+    iconUrl: '/images/resource-icons/vitest-2d45ac8925.svg',
   },
   {
     id: '355',
@@ -21,7 +21,7 @@ const resources = [
     title: 'Jest',
     tags: ['单元测试', 'js'],
     content: 'JavaScript 测试框架，集成断言、Mock、快照与覆盖率功能',
-    iconUrl: '/images/resource-icons/jest-1f30f0.ico',
+    iconUrl: '/images/resource-icons/jest-7fdb5061a0.svg',
   },
   {
     id: '356',
@@ -41,7 +41,7 @@ const resources = [
     title: 'Jasmine',
     tags: ['单元测试'],
     content: '可在浏览器和 Node.js 中运行的 JavaScript 行为驱动测试框架',
-    iconUrl: '/images/resource-icons/jasmine-7876ab.ico',
+    iconUrl: '/images/resource-icons/jasmine-997278d4fa.svg',
   },
   {
     id: '358',
@@ -52,7 +52,7 @@ const resources = [
     title: 'Rstest',
     tags: ['单元测试'],
     content: '基于 Rspack 的 JavaScript 和 TypeScript 测试框架，支持组件与真实浏览器测试',
-    iconUrl: '/images/resource-icons/rstest-1f18dd.svg',
+    iconUrl: '/images/resource-icons/rstest-a512d4364f.webp',
   },
   {
     id: '359',
@@ -72,7 +72,7 @@ const resources = [
     title: 'AVA',
     tags: ['单元测试', 'js'],
     content: '面向 Node.js 的 JavaScript 测试运行器，支持并发执行与直观断言差异',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/ava-6107e9fa2e.svg',
   },
   {
     id: '361',
@@ -82,7 +82,7 @@ const resources = [
     title: 'node-tap',
     tags: ['单元测试'],
     content: '基于 TAP 协议的 JavaScript 测试框架，集成断言、快照、Mock 与覆盖率',
-    iconUrl: '/images/resource-icons/node-tap-d720d9.ico',
+    iconUrl: '/images/resource-icons/node-tap-878b638396.webp',
   },
   {
     id: '362',
@@ -92,7 +92,7 @@ const resources = [
     title: 'Web Test Runner',
     tags: ['浏览器测试'],
     content: '在真实浏览器中运行 Web 测试，支持原生模块与多种浏览器启动器',
-    iconUrl: '/images/resource-icons/web-test-runner-1c46e0.png',
+    iconUrl: '/images/resource-icons/web-test-runner-eb9068b83a.svg',
   },
   {
     id: '363',
@@ -102,7 +102,7 @@ const resources = [
     title: 'Playwright',
     tags: ['E2E', '浏览器'],
     content: '跨 Chromium、Firefox 和 WebKit 的端到端测试框架，内置自动等待与追踪',
-    iconUrl: '/images/resource-icons/playwright-9b7555.ico',
+    iconUrl: '/images/resource-icons/playwright-7d53becaba.svg',
   },
   {
     id: '364',
@@ -122,7 +122,7 @@ const resources = [
     title: 'WebdriverIO',
     tags: ['E2E'],
     content: '基于 WebDriver 与 WebDriver BiDi 的自动化框架，支持浏览器与组件测试',
-    iconUrl: '/images/resource-icons/webdriverio-00c717.png',
+    iconUrl: '/images/resource-icons/webdriverio-12476422ce.svg',
   },
   {
     id: '366',
@@ -132,7 +132,7 @@ const resources = [
     title: 'Nightwatch',
     tags: ['E2E'],
     content: '支持真实浏览器、移动端和并行执行的 JavaScript 端到端测试框架',
-    iconUrl: '/images/resource-icons/nightwatch-353082.ico',
+    iconUrl: '/images/resource-icons/nightwatch-916499d755.svg',
   },
   {
     id: '367',
@@ -142,7 +142,7 @@ const resources = [
     title: 'Puppeteer',
     tags: ['浏览器'],
     content: '通过 DevTools Protocol 或 WebDriver BiDi 控制 Chrome 和 Firefox 的 JavaScript 库',
-    iconUrl: '/images/resource-icons/puppeteer-57f940.ico',
+    iconUrl: '/images/resource-icons/puppeteer-49d4c75457.svg',
   },
   {
     id: '368',
@@ -162,7 +162,7 @@ const resources = [
     title: 'Testing Library',
     tags: ['组件测试'],
     content: '从用户操作与可访问性语义出发测试 UI 的轻量工具集合，提供多框架适配',
-    iconUrl: '/images/resource-icons/testing-library-0a037d.png',
+    iconUrl: '/images/resource-icons/testing-library-753d2f3b1e.webp',
   },
   {
     id: '370',
@@ -192,7 +192,7 @@ const resources = [
     title: 'Chai',
     tags: ['断言库'],
     content: '可与任意 JavaScript 测试框架搭配的 BDD 和 TDD 断言库',
-    iconUrl: '/images/resource-icons/chai-b1e160.ico',
+    iconUrl: '/images/resource-icons/chai-cddecbe802.svg',
   },
   {
     id: '373',
@@ -202,7 +202,7 @@ const resources = [
     title: 'Sinon.JS',
     tags: ['Mock'],
     content: '独立的 JavaScript 测试替身库，提供 spies、stubs、mocks 与假时钟',
-    iconUrl: '/images/resource-icons/sinon-js-a8acd0.png',
+    iconUrl: '/images/resource-icons/sinon-js-b79d68827f.webp',
   },
   {
     id: '374',
@@ -212,7 +212,7 @@ const resources = [
     title: 'jsdom',
     tags: ['DOM环境'],
     content: '在 Node.js 中实现 DOM 和 HTML 等 Web 标准，为前端测试提供模拟环境',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/jsdom-62acdb7688.svg',
   },
   {
     id: '375',
@@ -222,7 +222,7 @@ const resources = [
     title: 'Happy DOM',
     tags: ['DOM环境'],
     content: '用于测试的 JavaScript DOM 实现，提供无图形界面的浏览器 API 模拟',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '376',
@@ -232,7 +232,7 @@ const resources = [
     title: 'Istanbul / nyc',
     tags: ['覆盖率'],
     content: '基于代码插桩统计 JavaScript 测试覆盖率，提供命令行与多种报告格式',
-    iconUrl: '/images/resource-icons/istanbul-nyc-99c65f.png',
+    iconUrl: '/images/resource-icons/istanbul-nyc-4f12ab0f5f.webp',
   },
   {
     id: '377',
@@ -242,7 +242,7 @@ const resources = [
     title: 'c8',
     tags: ['覆盖率'],
     content: '使用 V8 原生覆盖率收集能力生成 JavaScript 测试覆盖率报告',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '378',
@@ -252,7 +252,7 @@ const resources = [
     title: 'fast-check',
     tags: ['属性测试'],
     content: 'JavaScript 和 TypeScript 属性测试库，自动生成并收缩测试输入以发现边界缺陷',
-    iconUrl: '/images/resource-icons/fast-check-aff39b.png',
+    iconUrl: '/images/resource-icons/fast-check-5822d31683.webp',
   },
   {
     id: '379',
@@ -272,7 +272,7 @@ const resources = [
     title: 'axe-core',
     tags: ['无障碍测试'],
     content: 'Web UI 自动无障碍测试引擎，可集成现有功能测试与浏览器自动化工具',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '392',
@@ -282,7 +282,7 @@ const resources = [
     title: 'Karma',
     tags: ['浏览器测试'],
     content: '在多个真实浏览器中运行 JavaScript 测试的传统运行器；已弃用，供存量项目维护参考',
-    iconUrl: '/images/resource-icons/karma-296e71.png',
+    iconUrl: '/images/resource-icons/karma-4b9560f72a.svg',
   },
   {
     id: '393',
@@ -292,7 +292,7 @@ const resources = [
     title: 'Protractor',
     tags: ['E2E'],
     content: '面向 Angular 与 AngularJS 的传统端到端测试框架；2023 年已结束维护',
-    iconUrl: '/images/resource-icons/protractor-fd6b2b.ico',
+    iconUrl: '/images/resource-icons/protractor-9331751770.svg',
   },
   {
     id: '395',
@@ -302,7 +302,7 @@ const resources = [
     title: 'Enzyme',
     tags: ['组件测试'],
     content: '传统 React 组件测试工具，提供输出操作、遍历与模拟接口；正式适配停留在 React 16',
-    iconUrl: '/images/resource-icons/enzyme-9b60b3.png',
+    iconUrl: '/images/resource-icons/enzyme-a6f309a81e.webp',
   },
   {
     id: '397',
@@ -312,7 +312,7 @@ const resources = [
     title: 'Testcontainers for Node.js',
     tags: ['集成测试'],
     content: '用于全栈容器集成测试，通过一次性 Docker 容器提供数据库、浏览器与服务等真实依赖',
-    iconUrl: '/images/resource-icons/testcontainers-for-node-js-2c14ce.ico',
+    iconUrl: '/images/resource-icons/testcontainers-for-node-js-3cc27ea721.svg',
   },
 ] as const satisfies readonly Resource[]
 

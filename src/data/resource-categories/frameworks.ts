@@ -32,7 +32,7 @@ const resources = [
     title: 'React',
     tags: ['react', 'js'],
     content: '用于构建用户界面的 JavaScript 库',
-    iconUrl: '/images/resource-icons/original-005.png',
+    iconUrl: '/images/resource-icons/shared-bb72c137b2.svg',
   },
   {
     id: '006',
@@ -42,7 +42,7 @@ const resources = [
     title: 'React Router',
     tags: ['react', '库'],
     content: '支持声明式、数据和框架模式的 React 路由与应用开发方案',
-    iconUrl: '/images/resource-icons/original-006.png',
+    iconUrl: '/images/resource-icons/react-router-68b25447ca.svg',
   },
   {
     id: '009',
@@ -53,7 +53,7 @@ const resources = [
     title: 'Nuxt',
     tags: ['nuxt', 'vue'],
     content: '基于 Vue 的全栈应用框架，提供文件路由、服务端渲染和静态生成',
-    iconUrl: '/images/resource-icons/original-009.png',
+    iconUrl: '/images/resource-icons/shared-4f9656671f.svg',
   },
   {
     id: '010',
@@ -63,7 +63,7 @@ const resources = [
     title: 'Next.js',
     tags: ['nextjs'],
     content: '基于 React 的全栈应用框架，支持 App Router、服务端组件与混合渲染',
-    iconUrl: '/images/resource-icons/shared-c28fdd2a4f31.ico',
+    iconUrl: '/images/resource-icons/next-js-f0c749bf4e.svg',
   },
   {
     id: '011',
@@ -74,7 +74,7 @@ const resources = [
     title: 'SolidJS',
     tags: ['solidjs', 'js'],
     content: '采用细粒度响应式和编译优化的 JavaScript 用户界面库',
-    iconUrl: '/images/resource-icons/original-011.png',
+    iconUrl: '/images/resource-icons/shared-7089ba3312.svg',
   },
   {
     id: '012',
@@ -85,7 +85,7 @@ const resources = [
     title: 'Svelte',
     tags: ['svelte', 'js'],
     content: '通过编译生成界面更新代码的组件框架，使用符文表达响应式状态',
-    iconUrl: '/images/resource-icons/shared-65749e563def.png',
+    iconUrl: '/images/resource-icons/shared-532a373855.svg',
   },
   {
     id: '014',
@@ -95,7 +95,7 @@ const resources = [
     title: 'Angular',
     tags: ['angular', 'ts'],
     content: '提供组件、依赖注入、响应式状态与完整工具链的 Web 应用框架',
-    iconUrl: '/images/resource-icons/original-014.png',
+    iconUrl: '/images/resource-icons/shared-cfe2bd45cc.svg',
   },
   {
     id: '015',
@@ -105,7 +105,7 @@ const resources = [
     title: 'Preact',
     tags: ['preact', 'js'],
     content: '轻量级组件 UI 库，提供虚拟 DOM，并支持通过兼容层使用 React 生态',
-    iconUrl: '/images/resource-icons/original-015.ico',
+    iconUrl: '/images/resource-icons/preact-e67bcaefd6.svg',
   },
   {
     id: '019',
@@ -136,7 +136,7 @@ const resources = [
     title: 'SvelteKit',
     tags: ['svelte'],
     content: 'Svelte 的应用框架，提供文件路由、服务端渲染与部署适配器',
-    iconUrl: '/images/resource-icons/shared-65749e563def.png',
+    iconUrl: '/images/resource-icons/shared-532a373855.svg',
   },
   {
     id: '030',
@@ -146,7 +146,7 @@ const resources = [
     title: 'SolidStart',
     tags: ['solidjs'],
     content: 'Solid 的全栈应用框架，提供服务端函数与渲染能力，支持多种路由方案',
-    iconUrl: '/images/resource-icons/solidstart-f79076.png',
+    iconUrl: '/images/resource-icons/shared-7089ba3312.svg',
   },
   {
     id: '031',
@@ -156,7 +156,7 @@ const resources = [
     title: 'TanStack Start',
     tags: ['react'],
     content: '面向 React 和 Solid 的类型安全应用框架，提供服务端渲染、流式传输与服务器函数',
-    iconUrl: '/images/resource-icons/shared-a2193cf6a35b.png',
+    iconUrl: '/images/resource-icons/shared-bddbadd374.svg',
   },
   {
     id: '032',
@@ -166,7 +166,7 @@ const resources = [
     title: 'Remix',
     tags: ['应用框架'],
     content: '基于 Web 标准的全栈 JavaScript 框架，提供路由、服务端处理与界面运行时',
-    iconUrl: '/images/resource-icons/remix-f84ed4.ico',
+    iconUrl: '/images/resource-icons/remix-043572f651.svg',
   },
   {
     id: '033',
@@ -176,7 +176,7 @@ const resources = [
     title: 'Gatsby',
     tags: ['react'],
     content: '基于 React 和 GraphQL 构建内容网站的应用框架',
-    iconUrl: '/images/resource-icons/gatsby-a5e178.png',
+    iconUrl: '/images/resource-icons/gatsby-39a1ec5ef7.svg',
   },
   {
     id: '034',
@@ -187,7 +187,7 @@ const resources = [
     title: 'Docusaurus',
     tags: ['react'],
     content: '基于 React 的文档网站框架，支持版本化文档、博客与国际化',
-    iconUrl: '/images/resource-icons/shared-7fe55819f147.ico',
+    iconUrl: '/images/resource-icons/docusaurus-9a300703f5.svg',
   },
   {
     id: '035',
@@ -209,7 +209,7 @@ const resources = [
     title: 'Umi',
     tags: ['react'],
     content: '面向企业应用的 React 框架，提供路由、构建与插件体系',
-    iconUrl: '/images/resource-icons/umi-bbbe57.svg',
+    iconUrl: '/images/resource-icons/umi-5e96e28b87.svg',
   },
   {
     id: '038',
@@ -219,7 +219,7 @@ const resources = [
     title: 'Fresh',
     tags: ['preact'],
     content: '基于 Preact 的 Web 框架，使用服务端渲染和组件岛架构',
-    iconUrl: '/images/resource-icons/fresh-f810b6.ico',
+    iconUrl: '/images/resource-icons/fresh-d14ad3bb00.svg',
   },
   {
     id: '039',
@@ -229,7 +229,7 @@ const resources = [
     title: 'Ember.js',
     tags: ['javascript'],
     content: '提供路由、组件和约定式开发体验的 JavaScript 应用框架',
-    iconUrl: '/images/resource-icons/ember-js-86fad2.png',
+    iconUrl: '/images/resource-icons/ember-js-a5f4c91dce.svg',
   },
   {
     id: '040',
@@ -239,7 +239,7 @@ const resources = [
     title: 'Alpine.js',
     tags: ['javascript'],
     content: '通过 HTML 属性添加交互与响应式状态的轻量级 JavaScript 框架',
-    iconUrl: '/images/resource-icons/alpine-js-802289.png',
+    iconUrl: '/images/resource-icons/alpine-js-4b45a0492d.svg',
   },
   {
     id: '041',
@@ -249,7 +249,7 @@ const resources = [
     title: 'htmx',
     tags: ['html', '交互'],
     content: '通过 HTML 属性使用请求、替换页面片段和其他浏览器交互',
-    iconUrl: '/images/resource-icons/htmx-dc4762.svg',
+    iconUrl: '/images/resource-icons/htmx-8f875942f6.svg',
   },
   {
     id: '042',
@@ -259,7 +259,7 @@ const resources = [
     title: 'Mithril',
     tags: ['javascript'],
     content: '包含虚拟 DOM、路由和请求能力的轻量级 JavaScript 框架',
-    iconUrl: '/images/resource-icons/mithril-1cad1b.png',
+    iconUrl: '/images/resource-icons/mithril-9edc8a8fa1.svg',
   },
   {
     id: '043',
@@ -269,7 +269,7 @@ const resources = [
     title: 'Backbone.js',
     tags: ['javascript'],
     content: '提供模型、集合、视图和事件的传统 JavaScript 应用库',
-    iconUrl: '/images/resource-icons/backbone-js-7d8684.ico',
+    iconUrl: '/images/resource-icons/backbone-js-976f535185.svg',
   },
   {
     id: '044',
@@ -279,7 +279,7 @@ const resources = [
     title: 'AngularJS',
     tags: ['javascript'],
     content: '官方支持已结束的 Angular 1.x 应用框架，供存量项目查阅维护文档',
-    iconUrl: '/images/resource-icons/angularjs-bde904.ico',
+    iconUrl: '/images/resource-icons/angularjs-7a1455b210.svg',
   },
   {
     id: '045',
@@ -289,7 +289,7 @@ const resources = [
     title: 'Marko',
     tags: ['javascript'],
     content: '支持服务端流式渲染与细粒度响应式的 UI 语言和框架',
-    iconUrl: '/images/resource-icons/marko-48cf6c.png',
+    iconUrl: '/images/resource-icons/marko-0404f2a977.svg',
   },
   {
     id: '046',
@@ -299,7 +299,7 @@ const resources = [
     title: 'Aurelia',
     tags: ['typescript'],
     content: '采用约定、依赖注入与数据绑定构建应用的框架，当前 Aurelia 2 为 RC 阶段',
-    iconUrl: '/images/resource-icons/aurelia-031f7c.png',
+    iconUrl: '/images/resource-icons/aurelia-220b1012b1.svg',
   },
   {
     id: '047',
@@ -309,7 +309,7 @@ const resources = [
     title: 'Analog',
     tags: ['angular'],
     content: '基于 Angular 和 Vite 的全栈应用框架，提供文件路由与服务端渲染',
-    iconUrl: '/images/resource-icons/analog-8f6fe0.ico',
+    iconUrl: '/images/resource-icons/analog-9af65abbaf.svg',
   },
   {
     id: '049',
@@ -319,7 +319,7 @@ const resources = [
     title: 'Knockout',
     tags: ['javascript'],
     content: '采用声明式绑定和可观察对象的 MVVM 界面库',
-    iconUrl: '/images/resource-icons/knockout-e2ec5f.ico',
+    iconUrl: '/images/resource-icons/knockout-2b3936f8f6.webp',
   },
   {
     id: '050',
@@ -329,7 +329,7 @@ const resources = [
     title: 'Riot.js',
     tags: ['javascript'],
     content: '提供自定义标签和紧凑组件模型的轻量级 UI 库',
-    iconUrl: '/images/resource-icons/riot-js-6510a5.png',
+    iconUrl: '/images/resource-icons/riot-js-868e1633d8.svg',
   },
   {
     id: '051',
@@ -349,7 +349,7 @@ const resources = [
     title: 'Stencil',
     tags: ['Web组件'],
     content: '用于生成跨框架 Web Components 的组件编译工具链',
-    iconUrl: '/images/resource-icons/stencil-0d2302.png',
+    iconUrl: '/images/resource-icons/stencil-439cb0b2b1.svg',
   },
   {
     id: '053',
@@ -359,7 +359,7 @@ const resources = [
     title: 'FAST',
     tags: ['Web组件'],
     content: '微软的 Web Components 库与设计系统构建工具',
-    iconUrl: '/images/resource-icons/fast-8d5ebd.ico',
+    iconUrl: '/images/resource-icons/fast-5227439865.svg',
   },
   {
     id: '057',
@@ -370,7 +370,7 @@ const resources = [
     title: 'qiankun',
     tags: ['微前端'],
     content: '基于 single-spa 的微前端框架，提供应用加载、沙箱与样式隔离',
-    iconUrl: '/images/resource-icons/qiankun-43ff03.png',
+    iconUrl: '/images/resource-icons/qiankun-ddb27ecb32.webp',
   },
   {
     id: '058',
@@ -390,7 +390,7 @@ const resources = [
     title: 'micro-app',
     tags: ['微前端'],
     content: '采用类 Web Components 接入应用的微前端框架，当前 1.0 为 RC 阶段',
-    iconUrl: '/images/resource-icons/micro-app-64a6fd.png',
+    iconUrl: '/images/resource-icons/micro-app-10613ae710.png',
   },
   {
     id: '060',
@@ -400,7 +400,7 @@ const resources = [
     title: 'Wujie',
     tags: ['微前端'],
     content: '基于 Web Components 与 iframe 沙箱的微前端框架',
-    iconUrl: '/images/resource-icons/wujie-32ab05.png',
+    iconUrl: '/images/resource-icons/wujie-cee6a2fb8b.webp',
   },
   {
     id: '061',
@@ -410,7 +410,7 @@ const resources = [
     title: 'Garfish',
     tags: ['微前端'],
     content: '提供应用加载、隔离与生命周期管理的微前端框架',
-    iconUrl: '/images/resource-icons/shared-7fc2b22af8cf.png',
+    iconUrl: '/images/resource-icons/shared-13680324dc.webp',
   },
   {
     id: '062',
@@ -421,7 +421,7 @@ const resources = [
     title: 'Module Federation',
     tags: ['微前端'],
     content: '在独立构建之间共享模块的方案及其运行时与构建集成',
-    iconUrl: '/images/resource-icons/module-federation-18e5c2.svg',
+    iconUrl: '/images/resource-icons/module-federation-952e566ad4.svg',
   },
   {
     id: '074',
@@ -431,7 +431,7 @@ const resources = [
     title: 'TanStack Router',
     tags: ['react', '路由'],
     content: '提供类型安全路由、搜索参数与数据加载的路由库',
-    iconUrl: '/images/resource-icons/shared-a2193cf6a35b.png',
+    iconUrl: '/images/resource-icons/shared-bddbadd374.svg',
   },
   {
     id: '148',
@@ -442,7 +442,7 @@ const resources = [
     title: 'Modern.js',
     tags: ['react'],
     content: '面向 React 的渐进式应用框架，提供路由、渲染、构建和部署能力',
-    iconUrl: '/images/resource-icons/shared-7fc2b22af8cf.png',
+    iconUrl: '/images/resource-icons/shared-13680324dc.webp',
   },
   {
     id: '149',
@@ -452,7 +452,7 @@ const resources = [
     title: 'Waku',
     tags: ['react'],
     content: '基于 React Server Components 的轻量级应用框架，当前 1.0 为 RC 阶段',
-    iconUrl: '/images/resource-icons/waku-2a7368.ico',
+    iconUrl: '/images/resource-icons/waku-ce239d9021.svg',
   },
   {
     id: '150',
@@ -462,7 +462,7 @@ const resources = [
     title: 'RedwoodSDK',
     tags: ['react'],
     content: '面向 Cloudflare 的 React 应用框架，支持服务端组件、流式渲染和服务器函数',
-    iconUrl: '/images/resource-icons/redwoodsdk-c300b4.png',
+    iconUrl: '/images/resource-icons/redwoodsdk-0896ae9c37.svg',
   },
   {
     id: '151',
@@ -472,7 +472,7 @@ const resources = [
     title: 'Elm',
     tags: ['框架'],
     content: '用于构建可靠 Web 界面的函数式语言、编译器与应用架构',
-    iconUrl: '/images/resource-icons/elm-bff0aa.ico',
+    iconUrl: '/images/resource-icons/elm-e393d819ff.svg',
   },
 ] as const satisfies readonly Resource[]
 

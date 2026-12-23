@@ -9,7 +9,7 @@ const resources = [
     title: 'i18next',
     tags: ['国际化'],
     content: '跨框架 JavaScript 国际化方案，支持翻译、复数、格式化和插件扩展',
-    iconUrl: '/images/resource-icons/shared-3fe22524a208.png',
+    iconUrl: '/images/resource-icons/shared-d17d7f7c66.svg',
   },
   {
     id: '211',
@@ -19,7 +19,7 @@ const resources = [
     title: 'react-i18next',
     tags: ['国际化'],
     content: 'i18next 的 React 集成，提供 Hooks、组件和异步翻译资源加载',
-    iconUrl: '/images/resource-icons/shared-3fe22524a208.png',
+    iconUrl: '/images/resource-icons/shared-d17d7f7c66.svg',
   },
   {
     id: '212',
@@ -29,7 +29,7 @@ const resources = [
     title: 'Vue I18n',
     tags: ['国际化'],
     content: 'Vue 国际化插件，支持组件消息、复数及日期和数字本地化',
-    iconUrl: '/images/resource-icons/vue-i18n-a7f16b.png',
+    iconUrl: '/images/resource-icons/vue-i18n-577815673e.svg',
   },
   {
     id: '213',
@@ -39,7 +39,7 @@ const resources = [
     title: 'next-intl',
     tags: ['国际化'],
     content: '面向 Next.js 的国际化方案，支持消息翻译、格式化和本地化路由',
-    iconUrl: '/images/resource-icons/next-intl-fbcb25.png',
+    iconUrl: '/images/resource-icons/next-intl-301a13486a.svg',
   },
   {
     id: '214',
@@ -49,7 +49,7 @@ const resources = [
     title: 'next-i18next',
     tags: ['国际化'],
     content: '为 Next.js 集成 i18next 翻译资源、服务端渲染与路由本地化',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '215',
@@ -59,7 +59,7 @@ const resources = [
     title: 'Nuxt I18n',
     tags: ['国际化'],
     content: '基于 Vue I18n 的 Nuxt 国际化模块，支持本地化路由和 SEO',
-    iconUrl: '/images/resource-icons/nuxt-i18n-8266ba.ico',
+    iconUrl: '/images/resource-icons/nuxt-i18n-37ac2b7c75.webp',
   },
   {
     id: '216',
@@ -79,7 +79,7 @@ const resources = [
     title: 'Lingui',
     tags: ['国际化'],
     content: '支持消息提取与编译期宏的 JavaScript 和 TypeScript 国际化库',
-    iconUrl: '/images/resource-icons/lingui-a2f177.ico',
+    iconUrl: '/images/resource-icons/lingui-227bb65455.svg',
   },
   {
     id: '218',
@@ -89,7 +89,7 @@ const resources = [
     title: 'Paraglide JS',
     tags: ['国际化'],
     content: '通过编译生成类型安全翻译函数的国际化库，支持多框架与服务端渲染',
-    iconUrl: '/images/resource-icons/paraglide-js-2fb9fa.png',
+    iconUrl: '/images/resource-icons/paraglide-js-27f2fe09f1.webp',
   },
   {
     id: '219',
@@ -99,7 +99,7 @@ const resources = [
     title: 'ngx-translate',
     tags: ['国际化'],
     content: 'Angular 的运行时翻译库，支持动态切换语言与自定义翻译加载器',
-    iconUrl: '/images/resource-icons/ngx-translate-1afda0.ico',
+    iconUrl: '/images/resource-icons/ngx-translate-bbde7a6774.svg',
   },
   {
     id: '220',
@@ -109,7 +109,7 @@ const resources = [
     title: 'Transloco',
     tags: ['国际化'],
     content: 'Angular 国际化库，支持运行时语言切换、懒加载和翻译管理',
-    iconUrl: '/images/resource-icons/transloco-cc0306.ico',
+    iconUrl: '/images/resource-icons/transloco-ee626c6c4c.webp',
   },
 ] as const satisfies readonly Resource[]
 

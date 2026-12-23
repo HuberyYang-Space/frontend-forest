@@ -10,7 +10,7 @@ const resources = [
     title: 'Ionic',
     tags: ['ionic', '框架'],
     content: '基于 Web 组件的跨平台移动 UI 工具包，可搭配 Angular、React 或 Vue',
-    iconUrl: '/images/resource-icons/original-017.png',
+    iconUrl: '/images/resource-icons/ionic-f68f32bc6c.svg',
   },
   {
     id: '054',
@@ -20,7 +20,7 @@ const resources = [
     title: 'Web Awesome',
     tags: ['Web组件'],
     content: '基于 Web Components 的跨框架 UI 组件库，承接 Shoelace 后续开发',
-    iconUrl: '/images/resource-icons/web-awesome-3caa71.ico',
+    iconUrl: '/images/resource-icons/web-awesome-cfc3637750.svg',
   },
   {
     id: '055',
@@ -72,7 +72,7 @@ const resources = [
     title: 'Ant Design',
     tags: ['react'],
     content: '面向企业应用的 React 组件库与设计体系',
-    iconUrl: '/images/resource-icons/ant-design-a74536.png',
+    iconUrl: '/images/resource-icons/shared-29335eb595.svg',
   },
   {
     id: '088',
@@ -82,7 +82,7 @@ const resources = [
     title: 'Ant Design Vue',
     tags: ['vue', '组件库'],
     content: '面向 Vue 的 Ant Design 组件库',
-    iconUrl: '/images/resource-icons/ant-design-vue-1fdab9.ico',
+    iconUrl: '/images/resource-icons/ant-design-vue-0591c37b81.webp',
   },
   {
     id: '089',
@@ -102,7 +102,7 @@ const resources = [
     title: 'Arco Design React',
     tags: ['react'],
     content: '字节跳动的 React 企业级 UI 组件库',
-    iconUrl: '/images/resource-icons/shared-01719bfc0646.ico',
+    iconUrl: '/images/resource-icons/shared-e773691a50.webp',
   },
   {
     id: '091',
@@ -112,7 +112,7 @@ const resources = [
     title: 'Arco Design Vue',
     tags: ['vue', '组件库'],
     content: '字节跳动的 Vue 3 企业级 UI 组件库',
-    iconUrl: '/images/resource-icons/shared-01719bfc0646.ico',
+    iconUrl: '/images/resource-icons/shared-e773691a50.webp',
   },
   {
     id: '092',
@@ -122,7 +122,7 @@ const resources = [
     title: 'TDesign React',
     tags: ['react'],
     content: '腾讯 TDesign 的 React 企业级组件库',
-    iconUrl: '/images/resource-icons/shared-46a2c4e33540.ico',
+    iconUrl: '/images/resource-icons/shared-7189a9058d.svg',
   },
   {
     id: '093',
@@ -132,7 +132,7 @@ const resources = [
     title: 'TDesign Vue Next',
     tags: ['vue', '组件库'],
     content: '腾讯 TDesign 的 Vue 3 企业级组件库',
-    iconUrl: '/images/resource-icons/shared-46a2c4e33540.ico',
+    iconUrl: '/images/resource-icons/shared-7189a9058d.svg',
   },
   {
     id: '094',
@@ -143,7 +143,7 @@ const resources = [
     title: 'Vant',
     tags: ['vue', '移动端'],
     content: '面向 Vue 的移动端 UI 组件库',
-    iconUrl: '/images/resource-icons/vant-55f840.webp',
+    iconUrl: '/images/resource-icons/vant-2e605e55d0.webp',
   },
   {
     id: '095',
@@ -154,7 +154,7 @@ const resources = [
     title: 'NutUI',
     tags: ['vue', '移动端'],
     content: '京东的移动端 Vue 组件库，支持多端开发；当前 latest 为 4.x Beta 版本',
-    iconUrl: '/images/resource-icons/nutui-a25c64.webp',
+    iconUrl: '/images/resource-icons/nutui-a7dd320bc0.webp',
   },
   {
     id: '096',
@@ -164,7 +164,7 @@ const resources = [
     title: 'Vuetify',
     tags: ['vue', '组件库'],
     content: '采用 Material Design 的 Vue 组件与应用界面框架',
-    iconUrl: '/images/resource-icons/vuetify-0c5916.ico',
+    iconUrl: '/images/resource-icons/vuetify-b6ca3956e7.svg',
   },
   {
     id: '098',
@@ -174,7 +174,7 @@ const resources = [
     title: 'PrimeVue',
     tags: ['vue', '组件库'],
     content: '面向 Vue 的 UI 组件库，支持预设与无样式主题方案',
-    iconUrl: '/images/resource-icons/shared-393f5182b99a.png',
+    iconUrl: '/images/resource-icons/primevue-9b7b42ef8a.svg',
   },
   {
     id: '099',
@@ -184,7 +184,7 @@ const resources = [
     title: 'PrimeReact',
     tags: ['react'],
     content: '面向 React 的 UI 组件库，提供主题与应用界面组件',
-    iconUrl: '/images/resource-icons/shared-393f5182b99a.png',
+    iconUrl: '/images/resource-icons/primereact-527596fb14.svg',
   },
   {
     id: '100',
@@ -194,7 +194,7 @@ const resources = [
     title: 'PrimeNG',
     tags: ['angular'],
     content: '面向 Angular 的 UI 组件库',
-    iconUrl: '/images/resource-icons/shared-393f5182b99a.png',
+    iconUrl: '/images/resource-icons/primeng-e256457216.svg',
   },
   {
     id: '101',
@@ -204,7 +204,7 @@ const resources = [
     title: 'Material UI',
     tags: ['react'],
     content: '实现 Material Design 的 React 组件库',
-    iconUrl: '/images/resource-icons/material-ui-98a9ae.png',
+    iconUrl: '/images/resource-icons/material-ui-c139ded7e9.svg',
   },
   {
     id: '102',
@@ -214,7 +214,7 @@ const resources = [
     title: 'Chakra UI',
     tags: ['react'],
     content: '可组合、注重无障碍和主题能力的 React 组件库',
-    iconUrl: '/images/resource-icons/chakra-ui-f75309.ico',
+    iconUrl: '/images/resource-icons/chakra-ui-b229b546ce.svg',
   },
   {
     id: '103',
@@ -234,7 +234,7 @@ const resources = [
     title: 'Radix UI',
     tags: ['react'],
     content: '面向 React 的无样式可访问组件原语与主题组件',
-    iconUrl: '/images/resource-icons/radix-ui-e5dfbb.png',
+    iconUrl: '/images/resource-icons/radix-ui-43cbebda34.svg',
   },
   {
     id: '105',
@@ -244,7 +244,7 @@ const resources = [
     title: 'shadcn/ui',
     tags: ['react'],
     content: '通过 CLI 获取并持有源码的 React 可组合组件集合',
-    iconUrl: '/images/resource-icons/shadcn-ui-542509.png',
+    iconUrl: '/images/resource-icons/shadcn-ui-056d24625f.svg',
   },
   {
     id: '106',
@@ -254,7 +254,7 @@ const resources = [
     title: 'Headless UI',
     tags: ['react', 'vue'],
     content: '面向 React 与 Vue 的无样式可访问组件',
-    iconUrl: '/images/resource-icons/headless-ui-a67544.ico',
+    iconUrl: '/images/resource-icons/headless-ui-6d4888a96d.svg',
   },
   {
     id: '107',
@@ -264,7 +264,7 @@ const resources = [
     title: 'React Aria',
     tags: ['react'],
     content: 'Adobe 提供的可访问、可组合 React 组件与交互能力',
-    iconUrl: '/images/resource-icons/react-aria-c06120.png',
+    iconUrl: '/images/resource-icons/react-aria-eaa53daea2.svg',
   },
   {
     id: '108',
@@ -274,7 +274,7 @@ const resources = [
     title: 'HeroUI',
     tags: ['react'],
     content: '基于 React Aria 和 Tailwind CSS 的 React 组件库',
-    iconUrl: '/images/resource-icons/heroui-5a956a.svg',
+    iconUrl: '/images/resource-icons/heroui-f3c7a86945.svg',
   },
   {
     id: '109',
@@ -284,7 +284,7 @@ const resources = [
     title: 'Fluent UI React',
     tags: ['react'],
     content: '微软 Fluent 设计系统的 React 组件库',
-    iconUrl: '/images/resource-icons/shared-d7c3684abf12.png',
+    iconUrl: '/images/resource-icons/shared-ec04ea891c.svg',
   },
   {
     id: '110',
@@ -305,7 +305,7 @@ const resources = [
     title: 'NG-ZORRO',
     tags: ['angular'],
     content: 'Ant Design 的 Angular 组件实现',
-    iconUrl: '/images/resource-icons/ng-zorro-12c096.png',
+    iconUrl: '/images/resource-icons/ng-zorro-5e6809eef0.svg',
   },
   {
     id: '112',
@@ -325,7 +325,7 @@ const resources = [
     title: 'Tamagui',
     tags: ['react'],
     content: '面向 React Web 与 React Native 的跨平台样式和组件系统',
-    iconUrl: '/images/resource-icons/tamagui-cad464.png',
+    iconUrl: '/images/resource-icons/tamagui-25d6698d3c.svg',
   },
   {
     id: '114',
@@ -335,7 +335,7 @@ const resources = [
     title: 'Skeleton',
     tags: ['react'],
     content: '以 Tailwind CSS 为基础的应用界面工具集，提供 React 与 Svelte 组件',
-    iconUrl: '/images/resource-icons/skeleton-ea5f6b.ico',
+    iconUrl: '/images/resource-icons/skeleton-a60a2d0851.svg',
   },
   {
     id: '115',
@@ -355,7 +355,7 @@ const resources = [
     title: 'Svelte Material UI',
     tags: ['svelte'],
     content: '面向 Svelte 的 Material Design 组件库',
-    iconUrl: '/images/resource-icons/svelte-material-ui-cc4ba2.png',
+    iconUrl: '/images/resource-icons/svelte-material-ui-70b03bdeb0.webp',
   },
   {
     id: '117',
@@ -365,7 +365,7 @@ const resources = [
     title: 'React Bootstrap',
     tags: ['react'],
     content: '使用 React 组件重新实现 Bootstrap；默认文档为 3.x Beta，另有 2.x 稳定版',
-    iconUrl: '/images/resource-icons/react-bootstrap-c77a4c.png',
+    iconUrl: '/images/resource-icons/react-bootstrap-035acdfcd4.svg',
   },
   {
     id: '121',
@@ -385,7 +385,7 @@ const resources = [
     title: 'Blueprint',
     tags: ['react'],
     content: '面向复杂数据密集型应用的 React UI 组件库',
-    iconUrl: '/images/resource-icons/blueprint-696f52.png',
+    iconUrl: '/images/resource-icons/blueprint-7085229275.svg',
   },
   {
     id: '123',
@@ -405,7 +405,7 @@ const resources = [
     title: 'Semi Design',
     tags: ['react'],
     content: '抖音前端团队的企业级 React 组件库与设计系统',
-    iconUrl: '/images/resource-icons/semi-design-6d1f7f.ico',
+    iconUrl: '/images/resource-icons/semi-design-b6e11a4e8f.svg',
   },
   {
     id: '126',
@@ -415,7 +415,7 @@ const resources = [
     title: 'Base UI',
     tags: ['react'],
     content: '面向 React 的无样式可访问组件原语',
-    iconUrl: '/images/resource-icons/base-ui-0e6244.ico',
+    iconUrl: '/images/resource-icons/base-ui-ae072e8a8e.svg',
   },
   {
     id: '127',
@@ -425,7 +425,7 @@ const resources = [
     title: 'Ark UI',
     tags: ['react', 'vue'],
     content: '面向多种框架的无样式可访问组件库',
-    iconUrl: '/images/resource-icons/ark-ui-5264b6.ico',
+    iconUrl: '/images/resource-icons/ark-ui-85c9e647ca.svg',
   },
   {
     id: '128',
@@ -435,7 +435,7 @@ const resources = [
     title: 'Reka UI',
     tags: ['vue', '无障碍'],
     content: '面向 Vue 的无样式可访问组件原语',
-    iconUrl: '/images/resource-icons/reka-ui-ea1a1d.png',
+    iconUrl: '/images/resource-icons/reka-ui-50bd581cbe.svg',
   },
   {
     id: '129',
@@ -445,7 +445,7 @@ const resources = [
     title: 'shadcn-vue',
     tags: ['vue', '组件库'],
     content: '面向 Vue 的可持有源码组件集合与 CLI',
-    iconUrl: '/images/resource-icons/shadcn-vue-8c5cd5.ico',
+    iconUrl: '/images/resource-icons/shadcn-vue-3b270a90c0.webp',
   },
   {
     id: '130',
@@ -455,7 +455,7 @@ const resources = [
     title: 'Nuxt UI',
     tags: ['vue', 'nuxt'],
     content: 'Nuxt 团队提供的 Vue 组件库，支持 Nuxt 与 Vue 应用',
-    iconUrl: '/images/resource-icons/nuxt-ui-d7afdc.ico',
+    iconUrl: '/images/resource-icons/shared-4f9656671f.svg',
   },
   {
     id: '140',
@@ -465,7 +465,7 @@ const resources = [
     title: 'Framework7',
     tags: ['移动端'],
     content: '构建移动与桌面 Web 应用的 UI 框架，提供多种框架集成',
-    iconUrl: '/images/resource-icons/framework7-47e3c7.png',
+    iconUrl: '/images/resource-icons/framework7-7690553881.svg',
   },
 ] as const satisfies readonly Resource[]
 

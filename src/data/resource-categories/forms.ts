@@ -9,7 +9,7 @@ const resources = [
     title: 'React Hook Form',
     tags: ['表单', '校验'],
     content: '基于 React Hooks 的表单状态与校验库，支持多种 schema 校验器',
-    iconUrl: '/images/resource-icons/react-hook-form-b497f0.png',
+    iconUrl: '/images/resource-icons/react-hook-form-fb4ba032c2.svg',
   },
   {
     id: '190',
@@ -19,7 +19,7 @@ const resources = [
     title: 'TanStack Form',
     tags: ['表单', '校验'],
     content: '支持 React、Vue 等框架的类型安全表单状态与校验方案',
-    iconUrl: '/images/resource-icons/shared-a2193cf6a35b.png',
+    iconUrl: '/images/resource-icons/shared-bddbadd374.svg',
   },
   {
     id: '191',
@@ -29,7 +29,7 @@ const resources = [
     title: 'Formik',
     tags: ['表单', '校验'],
     content: '管理 React 表单值、访问状态、错误、校验和提交的表单库',
-    iconUrl: '/images/resource-icons/formik-7145d2.png',
+    iconUrl: '/images/resource-icons/formik-3023b3eccc.svg',
   },
   {
     id: '192',
@@ -39,7 +39,7 @@ const resources = [
     title: 'VeeValidate',
     tags: ['表单', '校验'],
     content: 'Vue 表单库，提供组件与组合式 API 管理值、校验、错误和提交',
-    iconUrl: '/images/resource-icons/veevalidate-89fb1b.ico',
+    iconUrl: '/images/resource-icons/veevalidate-d4e9153d24.svg',
   },
   {
     id: '193',
@@ -49,7 +49,7 @@ const resources = [
     title: 'Vuelidate',
     tags: ['表单', '校验'],
     content: '基于数据模型的 Vue 表单校验库；目前处于 LTS 模式',
-    iconUrl: '/images/resource-icons/vuelidate-22ca8e.png',
+    iconUrl: '/images/resource-icons/vuelidate-3463c0c2c9.svg',
   },
   {
     id: '194',
@@ -59,7 +59,7 @@ const resources = [
     title: 'FormKit',
     tags: ['表单', '校验'],
     content: '提供表单输入、校验、schema 与主题的表单框架，支持 Vue 和 React 集成',
-    iconUrl: '/images/resource-icons/formkit-f20c61.ico',
+    iconUrl: '/images/resource-icons/formkit-648adc4b52.webp',
   },
   {
     id: '195',
@@ -69,7 +69,7 @@ const resources = [
     title: 'Formily',
     tags: ['表单', '校验'],
     content: '阿里巴巴的 schema 驱动表单方案，支持表单状态管理与多组件体系适配',
-    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
+    iconUrl: '/images/resource-icons/formily-b6939269f1.webp',
   },
   {
     id: '196',
@@ -79,7 +79,7 @@ const resources = [
     title: 'React JSON Schema Form',
     tags: ['表单'],
     content: '根据 JSON Schema 生成 React 表单，支持主题、自定义组件和校验',
-    iconUrl: '/images/resource-icons/shared-7fe55819f147.ico',
+    iconUrl: '/images/resource-icons/react-json-schema-form-9a0241227e.webp',
   },
   {
     id: '197',
@@ -89,7 +89,7 @@ const resources = [
     title: 'JSON Forms',
     tags: ['表单'],
     content: '以 JSON Schema 与 UI Schema 声明表单，支持 React、Angular 和 Vue',
-    iconUrl: '/images/resource-icons/json-forms-ad4504.ico',
+    iconUrl: '/images/resource-icons/json-forms-f77af66bf0.svg',
   },
   {
     id: '198',
@@ -99,7 +99,7 @@ const resources = [
     title: 'FormCreate',
     tags: ['表单'],
     content: '通过 JSON 规则生成具有动态渲染、数据收集和校验能力的 Vue 表单',
-    iconUrl: '/images/resource-icons/formcreate-a20746.png',
+    iconUrl: '/images/resource-icons/formcreate-f23df5938b.webp',
   },
   {
     id: '199',
@@ -109,7 +109,7 @@ const resources = [
     title: 'Vueform',
     tags: ['表单', '校验'],
     content: 'Vue 表单框架，支持动态 schema、校验和可视化表单构建集成',
-    iconUrl: '/images/resource-icons/vueform-3f9ff8.png',
+    iconUrl: '/images/resource-icons/vueform-30c25c6c93.webp',
   },
   {
     id: '200',
@@ -119,7 +119,7 @@ const resources = [
     title: 'Zod',
     tags: ['校验'],
     content: '面向 TypeScript 的 schema 校验库，支持静态类型推导与运行时数据验证',
-    iconUrl: '/images/resource-icons/zod-4fc9d1.webp',
+    iconUrl: '/images/resource-icons/zod-1863cb5890.svg',
   },
   {
     id: '201',
@@ -129,7 +129,7 @@ const resources = [
     title: 'Yup',
     tags: ['校验'],
     content: '用于对象 schema 解析、转换和异步校验的 JavaScript 库',
-    iconUrl: '/images/resource-icons/shared-cd55959582bd.webp',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
   {
     id: '202',
@@ -139,7 +139,7 @@ const resources = [
     title: 'Valibot',
     tags: ['校验'],
     content: '采用模块化 API 的 TypeScript schema 校验库，兼顾类型推导与包体积',
-    iconUrl: '/images/resource-icons/valibot-7a9fc8.png',
+    iconUrl: '/images/resource-icons/valibot-bf109b060b.svg',
   },
   {
     id: '203',
@@ -149,7 +149,7 @@ const resources = [
     title: 'Ajv',
     tags: ['校验'],
     content: '支持 JSON Schema 和 JSON Type Definition 的 JavaScript 校验器',
-    iconUrl: '/images/resource-icons/ajv-1293cb.ico',
+    iconUrl: '/images/resource-icons/ajv-e23d19ec6c.svg',
   },
   {
     id: '204',
@@ -169,7 +169,7 @@ const resources = [
     title: 'Superstruct',
     tags: ['校验'],
     content: '通过可组合的数据结构定义与校验 JavaScript 运行时数据',
-    iconUrl: '/images/resource-icons/superstruct-1c9d64.jpg',
+    iconUrl: '/images/resource-icons/superstruct-7e8fe70f78.webp',
   },
   {
     id: '206',
@@ -179,7 +179,7 @@ const resources = [
     title: 'Vest',
     tags: ['表单', '校验'],
     content: '以类似单元测试的声明方式组织表单校验，支持逐字段与异步校验',
-    iconUrl: '/images/resource-icons/vest-3a528a.ico',
+    iconUrl: '/images/resource-icons/vest-54ba6fddf6.svg',
   },
   {
     id: '207',
@@ -209,7 +209,7 @@ const resources = [
     title: 'React Final Form',
     tags: ['表单', '校验'],
     content: '基于订阅机制的 React 表单状态管理库，可组合接入校验和字段组件',
-    iconUrl: '/images/resource-icons/react-final-form-ac3a33.ico',
+    iconUrl: '/images/resource-icons/react-final-form-205e63b861.webp',
   },
   {
     id: '259',
@@ -219,7 +219,7 @@ const resources = [
     title: 'Regle',
     tags: ['表单', '校验'],
     content: '类型安全、基于模型的 Vue 表单校验库，提供无头组合式 API',
-    iconUrl: '/images/resource-icons/regle-02d55f.ico',
+    iconUrl: '/images/resource-icons/regle-63e5c60730.svg',
   },
   {
     id: '260',
@@ -229,7 +229,7 @@ const resources = [
     title: 'Angular Formly',
     tags: ['表单'],
     content: 'Angular 的动态表单库，可依据 JSON 配置生成表单并接入不同 UI 组件',
-    iconUrl: '/images/resource-icons/angular-formly-3e93cc.png',
+    iconUrl: '/images/resource-icons/angular-formly-d79b32b67a.svg',
   },
   {
     id: '261',
@@ -239,7 +239,7 @@ const resources = [
     title: 'SurveyJS Form Library',
     tags: ['表单', '问卷'],
     content: '根据 JSON 定义生成问卷与动态表单的 JavaScript 库，支持多种前端框架',
-    iconUrl: '/images/resource-icons/surveyjs-form-library-9f09dd.ico',
+    iconUrl: '/images/resource-icons/surveyjs-form-library-54c57df4d0.svg',
   },
   {
     id: '262',
@@ -249,7 +249,7 @@ const resources = [
     title: 'uniforms',
     tags: ['表单'],
     content: '支持多种 schema 和主题的 React 动态表单库',
-    iconUrl: '/images/resource-icons/uniforms-238e6c.png',
+    iconUrl: '/images/resource-icons/uniforms-df9ba84be7.webp',
   },
   {
     id: '263',
@@ -259,7 +259,7 @@ const resources = [
     title: 'Joi',
     tags: ['校验'],
     content: '以声明式 schema 定义 JavaScript 数据规则，支持字段关联与条件校验',
-    iconUrl: '/images/resource-icons/joi-8291f7.png',
+    iconUrl: '/images/resource-icons/joi-9d5e443e62.webp',
   },
   {
     id: '264',
@@ -269,7 +269,7 @@ const resources = [
     title: 'validator.js',
     tags: ['校验'],
     content: '提供邮箱、URL、日期等字符串校验与清理能力的 JavaScript 库',
-    iconUrl: '/images/resource-icons/shared-2ee43237d196.ico',
+    iconUrl: '/images/resource-icons/github-3a6755bb29.svg',
   },
 ] as const satisfies readonly Resource[]
 
