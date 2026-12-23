@@ -4,7 +4,7 @@
 
 ## 资源 Logo · 维护与验收
 
-2026-12-23，用户验收通过。保留现有的本地静态文件、分类按需加载和图片懒加载。页面不依赖外部图标服务。
+2026-12-23，用户验收通过。图标优化 `fcd7a7c` 和许可文件路径修正 `6a963e2` 已随 [Deploy #52](https://github.com/HuberyYang-Space/frontend-forest/actions/runs/51220522156) 发布。保留现有的本地静态文件、分类按需加载和图片懒加载。页面不依赖外部图标服务。
 
 只在 [16 个分类列表](../src/data/resource-categories/) 的 `iconUrl` 配置图标。本地图标存放在 [resource-icons](../public/images/resource-icons/)，相同图案复用同一文件，换图时核对全部引用并更新文件名。优先选可确认品牌的独立矢量标志。复杂图形按实际显示尺寸和体积选择高分辨率位图，不放大小图。维护[出处记录](ff-03-resource-audit.md#图标来源)和[素材许可说明](../public/images/resource-icon-notices.txt)，两者均不参与构建映射或页面加载。
 
@@ -13,6 +13,12 @@
 - **验证**　对照本地生产构建，分别测首次进入、下潜和切换分类的图标请求。Chrome 桌面 1512 × 816 与模拟触屏 390 × 844 逐类解码 411 项通过。独立评审核对了分类配置、素材和离线检查，抽查后对 p5.js 和 Tauri 进一步精修。未改运行时逻辑、懒加载、交互和依赖。
 - **回归**　`pnpm lint`、`pnpm check:icons`、`pnpm test`（25 项）、`pnpm build`、`pnpm test:browser` 通过。离线工具另用正常样本及 7 种异常样本复测。Mac Safari 27.2 本地测试页从当前构建枚举并解码 360 个图标，全部通过。
 - **性能**　Chrome 新旧各 3 次，首屏图标响应体累计字节桌面从 69,196 降至 28,055，模拟触屏从 20,934 降至 7,233。桌面下潜后再切分类，累计请求从 59 增至 60，字节从 793,470 降至 102,941。Chrome 两视口三个阶段的帧间隔 P95 中位数均在 16.7 至 16.8ms。Safari 新旧各 4 次，页面脚本触发相同操作，首屏、下潜、切分类分别从 23.5、18、23.5ms 变为 18.5、18、20ms。本地帧间隔用于排查回退，不代表线上耗时或真机触控体验。
+
+### Logo 发布核验
+
+- [Deploy #51](https://github.com/HuberyYang-Space/frontend-forest/actions/runs/51220125647) 在切换前因根目录新增许可文件被拦截，原站未改变。许可说明移至 `public/images/` 后，使用发布脚本的 `unpack` 与 `check_site` 对实际构建验包通过。今后新增静态文件时先核对[发布目录约束](../.github/scripts/frontend_forest_deploy.py)，避免仅用示例包测试。
+- Deploy #52 的 Linux 部署测试 9 项通过。[正式站](https://forest.huberyyang.site/#/) 全部 404 个文件均返回 HTTP 200，与修正后的构建逐字节一致。Chrome 桌面 1512 × 816、模拟触屏 390 × 844 各遍历 16 类、411 项，全部 360 个图标解码通过。
+- 已核对正式站与回滚目录的身份记录。保留 `/www/.frontend-forest-deploy/releases/51220522156-1`、同名 JSON 和配套脚本，可回退至 Deploy #50。首次失败的上传目录 `incoming/51220125647-1` 已清理。
 
 ## 潮汐花园 · 整站性能
 
