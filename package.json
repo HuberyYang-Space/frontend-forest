@@ -22,6 +22,7 @@
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser/harbor.mjs",
     "check:icons": "node scripts/check-resource-icons.mjs",
+    "check:links": "node scripts/check-resource-links.mjs",
     "lint:fix": "eslint --fix",
     "taze": "npx taze major -r",
     "prepare": "husky",
