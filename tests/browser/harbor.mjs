@@ -699,7 +699,7 @@ async function run() {
     await page.waitForFunction(() => Math.abs(document.querySelector('main').getBoundingClientRect().top - document.querySelector('header').offsetHeight) <= 1)
     assert.equal(await page.locator('#scene').count(), 1)
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    const first = page.locator('article h3 a').first()
+    const first = page.locator('article .go').first()
     await first.evaluate(el => el.addEventListener('click', event => event.preventDefault(), { once: true }))
     await first.tap()
     assert.equal(await page.locator('#visiting').count(), 0)
@@ -766,6 +766,19 @@ async function run() {
     await page.waitForSelector('.content[aria-busy="false"] article')
     await page.close()
   }
+  async function checkResourceLinks(page) {
+    const card = page.locator('#cards article').first()
+    const correct = await card.locator('.logo, h3, p, .langs a, .go').evaluateAll(targets =>
+      targets.every((target) => {
+        const { x, y, width, height } = target.getBoundingClientRect()
+        const hit = document.elementFromPoint(x + width / 2, y + height / 2)
+        const link = target.matches('a')
+        return hit.closest('a') === (link ? target : null)
+          && getComputedStyle(hit).cursor === (link ? 'pointer' : 'default')
+      }),
+    )
+    assert(correct, '条目仅语言和跳转按钮可点击并显示手形指针')
+  }
   async function catalog(page, requests) {
     const count = () => page.locator('#cards article').count()
     await page.waitForSelector('#cards article')
@@ -786,6 +799,15 @@ async function run() {
       ),
       0,
     )
+    const gaps = await page.evaluate(() => {
+      const stats = document.querySelector('.totals').getBoundingClientRect()
+      return [
+        stats.top - document.querySelector('header').getBoundingClientRect().bottom,
+        document.querySelector('.layout aside').getBoundingClientRect().top - stats.bottom,
+      ]
+    })
+    assert.deepEqual(gaps, [40, 40])
+    await checkResourceLinks(page)
     const rail = page.locator('.rail .cat')
     assert.equal(await rail.count(), 16)
     let items = 0
@@ -816,6 +838,9 @@ async function run() {
       assert(Math.abs((await page.evaluate(() => scrollY)) - top) <= 1)
       items += await count()
       urls += await page.locator('.langs a').count()
+      assert(await page.locator('#cards article').evaluateAll(cards =>
+        cards.every(card => card.querySelector('a.go')?.href === card.querySelector('.langs a').href),
+      ), '箭头优先打开中文站点，缺少中文时打开英文站点')
     }
     assert.equal(items, 411)
     assert.equal(urls, 471)
@@ -865,6 +890,7 @@ async function run() {
     await page.locator('.views button').last().click()
     await page.waitForSelector('#cards.rows')
     assert.equal(await page.locator('.views button').last().getAttribute('aria-pressed'), 'true')
+    await checkResourceLinks(page)
     const last = page.locator('article img').last()
     await last.scrollIntoViewIfNeeded()
     await page.waitForFunction(() => {

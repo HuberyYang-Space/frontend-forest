@@ -241,6 +241,7 @@ div:where(.island) {
 }
 :where(.island) article {
   position: relative;
+  cursor: default;
   isolation: isolate;
   border: 1px solid var(--rule);
   background: var(--surface);
@@ -290,15 +291,6 @@ div:where(.island) {
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
-:where(.island) h3 a {
-  display: block;
-}
-:where(.island) h3 a:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--round);
-}
 :where(.island) article p {
   grid-area: info;
   color: var(--sub);
@@ -333,6 +325,7 @@ div:where(.island) {
   display: grid;
   place-items: center;
   transition:
+    rotate 0.25s,
     transform 0.25s,
     background 0.25s,
     color 0.25s;
@@ -383,12 +376,8 @@ div:where(.island) {
 .island .land {
   background: linear-gradient(163deg, #addbff 0%, #c5d9ff 48%, #dcd1ff 100%);
 }
-.island .intro {
-  height: clamp(215px, 19vw, 310px);
-  padding-bottom: 22px;
-}
-.island .intro > div {
-  padding-left: 4%;
+.island main {
+  --rail-overlap: 28px;
 }
 .island h1 {
   font-size: clamp(43px, 4.5vw, 80px);
@@ -413,7 +402,7 @@ div:where(.island) {
   position: relative;
   z-index: 1;
   align-items: center;
-  margin-top: -28px;
+  margin-top: calc(-1 * var(--rail-overlap));
   background: white;
   border: var(--edge);
   border-radius: 20px;
@@ -717,9 +706,9 @@ body:has(.island dialog[open]) {
   :where(.island) .sound:hover {
     border-color: var(--accent);
   }
-  .island article:hover .go {
+  .island .go:hover {
     background: var(--accent);
-    transform: rotate(45deg);
+    rotate: 45deg;
   }
   .island article:hover {
     transform: translateY(-5px);
@@ -778,12 +767,6 @@ body:has(.island dialog[open]) {
   }
   .island .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .island .intro > div {
-    padding: 0;
-  }
-  .island .intro {
-    height: 195px;
   }
   :where(.island) .allcats .cat {
     padding: 0 10px;
@@ -863,8 +846,8 @@ body:has(.island dialog[open]) {
     width: 27px;
     height: 27px;
   }
-  .island .intro {
-    height: 165px;
+  .island main {
+    --rail-overlap: 22px;
   }
   .island h1 {
     font-size: 7.4vw;
@@ -873,7 +856,6 @@ body:has(.island dialog[open]) {
   .island aside {
     padding: 6px;
     border-radius: 17px;
-    margin-top: -22px;
   }
   .island .cat {
     font-size: 14px;
@@ -932,13 +914,9 @@ body:has(.island dialog[open]) {
   }
 }
 :where(.island) .logo,
-:where(.island) .go,
 :where(.island) article p,
 :where(.island) .num {
   pointer-events: none;
-}
-:where(.island) h3 a:active {
-  transform: none;
 }
 @media (max-width: 620px) {
   :where(.island) .all {
@@ -1363,13 +1341,6 @@ div.island .intro p {
   color: #fffaec;
   text-shadow: 0 2px 5px #102a4040;
 }
-div.island .intro {
-  height: clamp(190px, 29svh, 360px);
-  padding: 0 0 18px;
-}
-div.island .intro > div {
-  padding-left: 4%;
-}
 div.island.night #sign #enter {
   background: #ffdc82;
   color: #162d43;
@@ -1417,9 +1388,6 @@ div.island.night header .bar .sound {
   }
   div.island .bar {
     gap: 10px;
-  }
-  div.island .intro > div {
-    padding-left: 0;
   }
 }
 @media (max-height: 580px) {
@@ -1867,14 +1835,13 @@ div.island main .heading .all {
   display: flex;
 }
 div.island .intro {
-  height: clamp(154px, 19.6svh, 224px);
-  padding: 0;
+  /* 分类栏向上覆盖水下背景，额外留出这段高度以保持统计行上下等距。 */
+  padding-bottom: var(--rail-overlap);
   justify-content: center;
   text-align: center;
 }
 div.island .intro > div {
-  padding: 0;
-  margin: 0;
+  padding-block: 40px;
 }
 :where(.island) .totals,
 :where(.island) .totals span {
@@ -2260,9 +2227,6 @@ div.island .return:focus-visible svg {
     --control-height: 37px;
     min-width: 37px;
     padding: 0;
-  }
-  div.island .intro {
-    height: clamp(152px, 20svh, 185px);
   }
   :where(.island) .totals {
     gap: 14px;

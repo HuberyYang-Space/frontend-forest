@@ -27,9 +27,7 @@ const pastels = [
     <div class="logo">
       <ForestImage :src="item.iconUrl" />
     </div>
-    <h3>
-      <a :href="item.url.zh || item.url.en" target="_blank" rel="noopener">{{ item.title }}</a>
-    </h3>
+    <h3>{{ item.title }}</h3>
     <p :title="item.content">
       {{ item.content }}
     </p>
@@ -49,6 +47,12 @@ const pastels = [
         :aria-label="`${item.title} English`"
       >EN</a>
     </div>
-    <span class="go"><ForestIcon name="arrow" /></span>
+    <a
+      class="go"
+      :href="item.url.zh || item.url.en"
+      target="_blank"
+      rel="noopener"
+      :aria-label="`打开 ${item.title}`"
+    ><ForestIcon name="arrow" /></a>
   </article>
 </template>
