@@ -7,6 +7,7 @@ import AutoImport from 'unplugin-auto-import/vite'
 import { defineConfig } from 'vite'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import VueRouter from 'vue-router/vite'
+import { pwa } from './scripts/pwa.ts'
 import { resourceCategories } from './src/data/resource-categories.ts'
 
 function isHomeModule(id: string) {
@@ -83,6 +84,7 @@ function searchIndex(mode: string): Plugin {
 export default defineConfig(({ mode }) => {
   return {
     plugins: [
+      pwa(),
       VueRouter({ dts: 'src/route-map.d.ts', caseSensitive: false }),
       vue(),
       homePreload,

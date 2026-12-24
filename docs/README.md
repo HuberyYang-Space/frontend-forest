@@ -159,3 +159,9 @@
 - 站点使用 Vue、TypeScript、Vite 和 Element Plus，构建为静态站点。部署流程见 [GitHub Actions](../.github/workflows/deploy.yml)。
 - 接手时资源清单收录 27 项资源，分为「框架与生态」和「打包/构建工具」；[当前资源目录](../src/data/resource-categories/)的规模见上节。[现有搜索](../src/components/BaseSearchEngine.vue)会打开外部搜索引擎。
 - 接手时用现有依赖执行 `eslint .` 和 `vue-tsc` 均通过。隔离副本的默认构建报文件监听 `EMFILE`，启用 `CHOKIDAR_USEPOLLING=true` 后成功生成 `dist/index.html`。
+
+## 2026-12-24 桌面安装与启动图
+
+浏览器使用 `public/icon.svg`，安装图标使用 `brand/` 的纸感贴纸原图。`pnpm build` 生成带内容指纹的清单和 20 组横竖屏 iOS 启动图，并执行 `scripts/check-pwa.mjs`。不注册 Service Worker，不新增网页启动层。
+
+本地 `pnpm lint` 和 `pnpm build` 通过。Chrome 159 可解析清单，普通打开未请求启动图。`pnpm test`（25 项）和 `pnpm test:browser` 通过，覆盖搜索、导航、滚动恢复。发布脚本的目录交换依赖 Linux，须在部署工作流复验。iOS 主屏冷启动待真机验证。
